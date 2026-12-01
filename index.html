@@ -1,0 +1,2316 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<title>Appli EER (bêta)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="theme-color" content="#0f2a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EER bêta">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>
+:root{
+  color-scheme: dark;
+  --bg: #0d1b1e;
+  --panel: #12262a;
+  --panel-2: #173135;
+  --line: #24444a;
+  --ink: #e8f1f0;
+  --ink-dim: #9db3b1;
+  --ink-faint: #6f8886;
+  --teal: #2ea89a;
+  --teal-bright: #4fd0c0;
+  --amber: #d9a441;
+  --amber-soft: #3a3122;
+  --red: #d9634a;
+  --red-soft: #3a2420;
+  --blue: #5b8fd9;
+  --citrate: #b98cd6;
+  --hnf: #5b8fd9;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background: radial-gradient(ellipse at top, #103235 0%, var(--bg) 55%);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+  padding-bottom: 4rem;
+  min-height:100vh;
+}
+::selection{ background: var(--teal); color:#062022; }
+
+/* ---------- Header ---------- */
+header.top{
+  padding: 1.4rem 1.2rem 1rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap: .8rem;
+  border-bottom: 1px solid var(--line);
+}
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:.6rem;
+}
+.brand .mark{
+  font-family: var(--serif);
+  font-style:italic;
+  font-size: 2rem;
+  color: var(--teal-bright);
+  letter-spacing:.01em;
+}
+.brand h1{
+  font-family: var(--serif);
+  font-weight:400;
+  font-size:1.05rem;
+  margin:0;
+  color: var(--ink-dim);
+  letter-spacing:.01em;
+}
+.brand .sub{
+  font-size:.72rem;
+  color: var(--ink-faint);
+  display:block;
+  margin-top:.15rem;
+}
+.mode-switch{
+  display:flex;
+  background: var(--panel);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:3px;
+  gap:2px;
+}
+.mode-switch button{
+  border:none;
+  background:transparent;
+  color: var(--ink-faint);
+  font-family: var(--sans);
+  font-size:.78rem;
+  padding:.45rem .95rem;
+  border-radius:999px;
+  cursor:pointer;
+  transition: all .18s ease;
+  font-weight:500;
+}
+.mode-switch button.active{
+  background: var(--teal);
+  color:#052322;
+}
+.mode-switch button:not(.active):hover{ color: var(--ink); }
+
+/* ---------- Tabs ---------- */
+nav.tabs{
+  max-width:1180px;
+  margin: 0 auto;
+  display:flex;
+  gap: .3rem;
+  padding: .8rem 1.2rem 0;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+nav.tabs::-webkit-scrollbar{display:none;}
+nav.tabs button{
+  flex: 0 0 auto;
+  background:none;
+  border:none;
+  color: var(--ink-faint);
+  font-family: var(--sans);
+  font-size: .82rem;
+  padding: .6rem .85rem .8rem;
+  cursor:pointer;
+  border-bottom: 2px solid transparent;
+  white-space:nowrap;
+  transition: color .15s ease;
+}
+nav.tabs button:hover{ color: var(--ink); }
+nav.tabs button.active{
+  color: var(--teal-bright);
+  border-bottom-color: var(--teal-bright);
+}
+
+main{
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.4rem 1.2rem 2rem;
+}
+.view{ display:none; animation: fade .25s ease; }
+.view.active{ display:block; }
+@keyframes fade{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;} }
+
+/* ---------- shared building blocks ---------- */
+.panel{
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+.panel h2{
+  font-family: var(--serif);
+  font-weight:400;
+  font-size: 1.15rem;
+  margin: 0 0 .9rem;
+  color: var(--ink);
+}
+.panel h3{
+  font-size:.78rem;
+  text-transform: none;
+  letter-spacing:.01em;
+  color: var(--teal-bright);
+  margin: 1.1rem 0 .5rem;
+  font-weight:600;
+}
+.panel h3:first-child{ margin-top:0; }
+.grid2{ display:grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid3{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+@media (max-width: 780px){ .grid2, .grid3{ grid-template-columns: 1fr; } }
+
+label.field{
+  display:block;
+  margin-bottom: .85rem;
+}
+label.field .lbl{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  font-size:.76rem;
+  color: var(--ink-dim);
+  margin-bottom:.3rem;
+}
+label.field .lbl .unit{ color: var(--ink-faint); font-size:.72rem; }
+input[type=number], input[type=text], select{
+  width:100%;
+  background: var(--panel-2);
+  border:1px solid var(--line);
+  color: var(--ink);
+  padding: .5rem .6rem;
+  border-radius:6px;
+  font-family: var(--mono);
+  font-size: .92rem;
+  outline:none;
+  transition: border-color .15s;
+}
+input:focus, select:focus{ border-color: var(--teal); }
+select{ font-family: var(--sans); }
+.seg{
+  display:flex;
+  gap:.35rem;
+  flex-wrap:wrap;
+}
+.seg button{
+  flex:1 1 auto;
+  background: var(--panel-2);
+  border:1px solid var(--line);
+  color: var(--ink-dim);
+  padding: .48rem .5rem;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:.8rem;
+  font-family:var(--sans);
+  transition: all .15s;
+  min-width: 90px;
+  text-align:center;
+}
+.seg button.on{
+  background: rgba(46,168,154,.18);
+  border-color: var(--teal);
+  color: var(--teal-bright);
+  font-weight:600;
+}
+.seg button .mach{ display:block; font-size:.64rem; font-weight:400; color:var(--ink-faint); margin-top:.1rem; }
+.platform-badge{ background:var(--panel-2); border:1px solid var(--line); border-radius:6px; padding:.5rem .6rem; font-size:.82rem; color:var(--ink-dim); }
+.platform-badge b{ color:var(--teal-bright); }
+.hint{ font-size:.74rem; color: var(--ink-faint); margin-top: .25rem; line-height:1.45; }
+.pedago{
+  display:none;
+  background: var(--panel-2);
+  border-left: 2px solid var(--teal);
+  padding: .55rem .7rem;
+  border-radius: 0 6px 6px 0;
+  font-size: .78rem;
+  color: var(--ink-dim);
+  margin-top: .4rem;
+  line-height:1.5;
+}
+body.mode-pedago .pedago{ display:block; }
+body.mode-pedago label.field{ margin-bottom: 1.2rem; }
+
+/* results */
+.results{
+  background: linear-gradient(160deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--teal);
+  border-radius:10px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom:1rem;
+}
+.results h2{ color: var(--teal-bright); }
+.reslist{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+  gap: .7rem;
+}
+.res-card{
+  background: rgba(0,0,0,.18);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding: .65rem .75rem;
+}
+.res-card .k{ font-size:.68rem; color: var(--ink-faint); text-transform:uppercase; letter-spacing:.04em; }
+.res-card .v{ font-family: var(--mono); font-size: 1.35rem; color: var(--ink); margin-top:.15rem; }
+.res-card .v .u{ font-size:.68rem; color: var(--ink-dim); margin-left:.2rem; }
+.res-card.warn{ border-color: var(--amber); }
+.res-card.warn .v{ color: var(--amber); }
+.res-card.danger{ border-color: var(--red); }
+.res-card.danger .v{ color: var(--red); }
+.res-card.accent{ border-color: var(--teal); }
+.res-card.accent .v{ color: var(--teal-bright); }
+
+.banner{
+  border-radius:8px;
+  padding: .7rem .9rem;
+  font-size:.82rem;
+  margin-bottom: .8rem;
+  display:flex;
+  gap:.6rem;
+  align-items:flex-start;
+}
+.banner .ic{ font-size:1rem; line-height:1.4; }
+.banner.info{ background: rgba(46,168,154,.1); border:1px solid var(--teal); color: var(--ink); }
+.banner.warn{ background: var(--amber-soft); border:1px solid var(--amber); color: #f0d9ab; }
+.banner.danger{ background: var(--red-soft); border:1px solid var(--red); color: #f2c3b6; }
+
+.table-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:8px; }
+table{ width:100%; border-collapse:collapse; font-size:.83rem; }
+th, td{ text-align:left; padding:.5rem .6rem; border-bottom: 1px solid var(--line); vertical-align:top; }
+th{ color: var(--ink-faint); font-weight:600; font-size:.72rem; text-transform:uppercase; letter-spacing:.03em; }
+tr:last-child td{ border-bottom:none; }
+td.num{ font-family: var(--mono); }
+
+.tag{
+  display:inline-block;
+  font-size:.68rem;
+  padding: .15rem .5rem;
+  border-radius:999px;
+  border:1px solid var(--line);
+  color: var(--ink-dim);
+  margin-right:.3rem;
+}
+.tag.citrate{ border-color: var(--citrate); color: var(--citrate); }
+.tag.hnf{ border-color: var(--hnf); color: var(--hnf); }
+
+.lex-item{
+  border-bottom: 1px solid var(--line);
+  padding: .8rem 0;
+}
+.lex-item:last-child{ border-bottom:none; }
+.lex-item dt{
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--teal-bright);
+  margin-bottom:.25rem;
+}
+.lex-item dd{ margin:0; color: var(--ink-dim); font-size:.86rem; line-height:1.55; }
+.lex-item dd .formula, .acc-body .formula{ font-family: var(--mono); color: var(--ink); display:block; margin: .35rem 0; font-size:.9rem;}
+
+.algo{
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow:hidden;
+  margin-bottom: 1rem;
+}
+.algo-head{
+  background: var(--panel-2);
+  padding:.7rem .9rem;
+  font-weight:600;
+  font-size:.88rem;
+  color: var(--ink);
+  border-bottom:1px solid var(--line);
+}
+.algo-body{ padding: .8rem .9rem; }
+.step{
+  display:flex;
+  gap:.6rem;
+  margin-bottom:.65rem;
+  align-items:flex-start;
+}
+.step .num{
+  flex:0 0 auto;
+  width:1.35rem; height:1.35rem;
+  border-radius:50%;
+  background: var(--panel-2);
+  border:1px solid var(--teal);
+  color: var(--teal-bright);
+  font-size:.7rem;
+  display:flex; align-items:center; justify-content:center;
+  font-family: var(--mono);
+}
+.step .txt{ font-size:.84rem; color: var(--ink-dim); padding-top:.1rem; }
+.step .txt b{ color: var(--ink); }
+
+.formula-box{
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius:8px;
+  padding: .8rem 1rem;
+  font-family: var(--mono);
+  font-size: .95rem;
+  color: var(--teal-bright);
+  margin: .6rem 0;
+  overflow-x:auto;
+}
+
+.discord{
+  border-left: 3px solid var(--amber);
+  background: var(--panel-2);
+  border-radius: 0 8px 8px 0;
+  padding: .8rem 1rem;
+  margin-bottom: .9rem;
+}
+.discord.ok{ border-left-color: var(--teal); }
+.discord .title{ font-weight:600; color: var(--ink); font-size:.9rem; margin-bottom:.3rem; }
+.discord .title .badge{ font-size:.66rem; padding:.1rem .45rem; border-radius:4px; margin-left:.5rem; font-weight:600; }
+.discord.ok .badge{ background: rgba(46,168,154,.2); color: var(--teal-bright); }
+.discord:not(.ok) .badge{ background: var(--amber-soft); color: var(--amber); }
+.discord p{ font-size:.83rem; color: var(--ink-dim); margin:.3rem 0; line-height:1.55; }
+.discord .src{ font-size:.7rem; color: var(--ink-faint); margin-top:.4rem; }
+
+details.acc{
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: .6rem;
+  overflow:hidden;
+}
+details.acc summary{
+  padding: .7rem .9rem;
+  cursor:pointer;
+  font-size:.86rem;
+  font-weight:600;
+  color: var(--ink);
+  background: var(--panel-2);
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+details.acc summary::-webkit-details-marker{ display:none; }
+details.acc summary:after{ content:'+'; color: var(--teal-bright); font-size:1.1rem; }
+details.acc[open] summary:after{ content:'–'; }
+details.acc .acc-body{ padding: .8rem .9rem; font-size:.84rem; color: var(--ink-dim); line-height:1.6; }
+
+details.chapter{
+  border: 1px solid var(--teal);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  overflow:hidden;
+  background: var(--panel);
+}
+details.chapter summary{
+  padding: .9rem 1.1rem;
+  cursor:pointer;
+  font-family: var(--serif);
+  font-size:1.15rem;
+  color: var(--teal-bright);
+  background: linear-gradient(160deg, var(--panel-2), var(--panel));
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+details.chapter summary::-webkit-details-marker{ display:none; }
+details.chapter summary:after{ content:'+'; color: var(--teal-bright); font-size:1.3rem; }
+details.chapter[open] summary:after{ content:'–'; }
+details.chapter .chapter-body{ padding: 1rem 1.1rem 0.2rem; }
+
+.footer-note{
+  text-align:center;
+  font-size:.72rem;
+  color: var(--ink-faint);
+  margin-top: 2rem;
+  padding-top:1rem;
+  border-top: 1px solid var(--line);
+}
+mark{ background: rgba(217,164,65,.25); color:#f0d9ab; padding:0 .15rem; border-radius:3px; }
+.small{ font-size:.78rem; color:var(--ink-dim); }
+.mb0{margin-bottom:0;}
+.brand{align-items:center}
+.brand .logos{display:flex;gap:8px;flex:none}
+.brand .logos img{width:46px;height:46px;border-radius:11px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+#beta-banner{position:sticky;top:0;z-index:60;background:#b3261e;color:#fff;text-align:center;font:600 13px/1.35 var(--sans);padding:8px 12px calc(8px);padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+#beta-modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px}
+#beta-modal .box{max-width:440px;background:var(--panel);border:2px solid #d9634a;border-radius:16px;padding:20px;color:var(--ink);font:15px/1.5 var(--sans)}
+#beta-modal h2{margin:0 0 8px;color:#ff8a70;font-size:1.15rem}
+#beta-modal button{margin-top:14px;width:100%;background:#d9634a;color:#fff;border:0;border-radius:10px;padding:12px;font:700 15px var(--sans)}
+.sar-foot{max-width:1180px;margin:2.5rem auto 1rem;padding:1rem 1.2rem 2rem;border-top:1px solid var(--line);text-align:center;font:12px/1.6 var(--sans);color:var(--ink-faint)}
+.sar-foot .logos{display:flex;justify-content:center;gap:14px;margin-bottom:12px}
+.sar-foot .logos img{width:72px;height:72px;border-radius:16px;object-fit:contain;background:#fff;padding:5px}
+.sar-foot a{color:var(--teal-bright)}
+</style>
+
+<div id="beta-banner" role="alert">⚠️ VERSION BÊTA en cours de modification — ne pas utiliser pour la prise en charge des patients</div>
+<div id="beta-modal" role="dialog" aria-modal="true" aria-labelledby="beta-t" hidden><div class="box">
+  <h2 id="beta-t">⚠️ Version bêta — ne pas utiliser</h2>
+  <p>Cette application est <b>en cours de développement et de vérification</b>. Ses calculs et contenus peuvent contenir des erreurs.</p>
+  <p><b>Ne pas l'utiliser pour prescrire ou prendre en charge un patient.</b> Se référer aux protocoles du service et à l'avis du senior.</p>
+  <button type="button" id="beta-ok">J'ai compris — consultation seulement</button>
+</div></div>
+<script>(function(){var m=document.getElementById('beta-modal');try{if(sessionStorage.getItem('eerBetaOk')==='1')return;}catch(e){}m.hidden=false;document.getElementById('beta-ok').onclick=function(){m.hidden=true;try{sessionStorage.setItem('eerBetaOk','1');}catch(e){}};})();</script>
+<header class="top">
+  <div class="brand">
+    <span class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></span>
+    <div>
+      <h1>Prescription &amp; guide d'épuration extra-rénale</h1>
+      <span class="sub">D'après le guide EER — I. MESLI, 2025 · NAR</span>
+    </div>
+  </div>
+  <div class="mode-switch" role="group" aria-label="Niveau d'affichage">
+    <button id="btn-mode-expert" class="active" onclick="setMode('expert')">Expert</button>
+    <button id="btn-mode-pedago" onclick="setMode('pedago')">Pédagogique</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+
+<main id="views"></main>
+<footer class="sar-foot">
+  <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
+  <b style="color:#ff8a70">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
+  D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
+  Version 0.9-bêta du 01/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a>
+</footer>
+
+<script>
+// ============================================================
+// DONNEES CLINIQUES — Guide EER (I. Mesli, 2025) + confrontation littérature
+// Usage pédagogique et d'aide à la prescription — ne remplace pas
+// le protocole de service ni le jugement clinique.
+// ============================================================
+
+const SOLUTES = [
+  // ---- Prismaflex / PrisMax (Baxter/Vantive) ----
+  { nom:"Hemosol B0", K:0, Na:140, Ca:1.75, Mg:0.5, Cl:109.5, P:0, lactate:3, HCO3:32, SID:29.75,
+    machine:"Prismaflex / PrisMax", roles:["reinjection","dialysat"],
+    usage:"Hyperkaliémie menaçante. Relais rapide vers Biphozyl/Phoxilium dès correction." },
+  { nom:"Phoxilium", K:4, Na:140, Ca:1.25, Mg:0.6, Cl:115.9, P:1.2, lactate:0, HCO3:30, SID:29.95,
+    machine:"Prismaflex / PrisMax", roles:["reinjection","dialysat"],
+    usage:"Soluté de 1ʳᵉ intention dans la grande majorité des cas (apporte du phosphate)." },
+  { nom:"Biphozyl", K:4, Na:140, Ca:0, Mg:0.75, Cl:122, P:1, lactate:0, HCO3:22, SID:22.75,
+    machine:"Prismaflex / PrisMax", roles:["reinjection","dialysat"],
+    usage:"Soluté de 1ʳᵉ intention. Sans calcium — compatible citrate. HCO3 plus bas (22) : utile si alcalose au citrate." },
+  { nom:"Prismasate / PrismaSol BGK 4/2,5", K:4, Na:140, Ca:1.25, Mg:0.5, Cl:113, P:0, lactate:3, HCO3:32, SID:32.75,
+    machine:"Prismaflex / PrisMax", roles:["reinjection","dialysat"],
+    usage:"Une même chimie vendue sous deux noms selon l'usage : « Prismasate » quand branchée en dialysat, « PrismaSol » quand branchée en réinjection. Fait partie d'une gamme combinatoire de plusieurs poches. <b>Décodage du nom « BGK 4/2,5 » :</b> B = tampon Bicarbonate, G = contient du Glucose (dextrose), K = concentration de potassium, exprimée ici en <b>mEq/L</b> (convention historique de la gamme) — donc « 4 » = 4 mEq/L = <b>4 mmol/L</b> de K⁺ (monovalent, mEq = mmol). Le nombre après le « / » est la concentration de <b>calcium</b>, également en mEq/L — donc « 2,5 » = 2,5 mEq/L = <b>1,25 mmol/L</b> de Ca²⁺ (divalent, mEq = 2 × mmol, d'où la conversion). HCO3 fixé pour cette poche précise à 32 mmol/L (il existe une autre poche de la gamme, notée « B22 », fixée à 22 mmol/L). Proche de Phoxilium, sans le phosphate. Permet de titrer le K/Ca du bain de dialysat indépendamment du soluté de réinjection choisi par ailleurs." },
+  { nom:"Prismasate / PrismaSol BGK 2/0", K:2, Na:140, Ca:0, Mg:0.5, Cl:108, P:0, lactate:3, HCO3:32, SID:34.5,
+    machine:"Prismaflex / PrisMax", roles:["reinjection","dialysat"],
+    usage:"Variante sans calcium de la même gamme (voir BGK 4/2,5 ci-dessus pour le décodage du nom) — ici « 2 » = 2 mEq/L = 2 mmol/L de K⁺, et « 0 » = 0 mmol/L de Ca²⁺ (poche calcium-free). HCO3 fixé à 32 mmol/L pour cette poche. Utile comme bain de dialysat compatible avec une anticoagulation citrate." },
+  { nom:"Regiocit", K:0, Na:140, Ca:0, Mg:0, Cl:86, P:0, citrate:18, SID:54,
+    machine:"Prismaflex / PrisMax", roles:["citrate"],
+    usage:"Pré-dilution citratée = PPS. C'est l'anticoagulant régional, pas un soluté de substitution au sens strict." },
+  { nom:"Prismocitrate 10/2", Na:136, citrate:10, citricAcid:2, SID:null,
+    machine:"Prismaflex / PrisMax", roles:["citrate"],
+    usage:"Solution historique (Gambro), antérieure au Regiocit : combine citrate trisodique (10 mmol/L) et acide citrique (2 mmol/L), ce qui limite l'alcalose par rapport à l'ACD-A tout en assurant l'anticoagulation et la réinjection en une seule poche. Il existe aussi une variante « Prismocitrate 18/0 » (citrate 18 mmol/L, sans acide citrique), équivalente au Regiocit, utilisée avec un dialysat dédié (Prism0cal B22, aujourd'hui proche du Biphozyl). Composition en Cl⁻ non retrouvée avec certitude — se référer à la RCP locale avant utilisation.<br><br><b>Impact clinique 10/2 vs 18/0 :</b> à débit de citrate équivalent, le 18/0 corrige mieux l'acidose métabolique que le 10/2 (pH médian 7,42 vs 7,28 à 24 h dans l'étude de Jacobs et al.), du fait d'un débit de chlore plus élevé sous 10/2 (25,9 vs 14,3 mmol/L de sang) qui abaisse le strong ion difference. L'acide citrique du 10/2 amortit à l'inverse le pouvoir alcalinisant du citrate — utile en cas d'alcalose, mais insuffisant pour corriger une acidose franche. Le 10/2 apporte en plus une charge en dextrose (124 mmol/L, absente du 18/0), à intégrer dans le bilan calorique (onglet Nutrition &amp; EER). <b>En pratique</b> : 18/0/Regiocit par défaut chez le patient acidotique (situation la plus fréquente en réa) ; 10/2 si alcalose ou déjà beaucoup de bicarbonate apporté par ailleurs — le levier principal du pilotage acido-basique reste la solution de réinjection/dialysat associée (bicarbonatée vs saline), pas le soluté citraté seul." },
+  // ---- Fresenius multiFiltrate / multiFiltratePRO ----
+  { nom:"multiBic (sans potassium)", K:0, Na:140, Ca:1.5, Mg:0.5, Cl:109, P:0, HCO3:35, SID:33,
+    machine:"Fresenius multiFiltrate", roles:["reinjection","dialysat"],
+    usage:"Équivalent fonctionnel de Hemosol B0/Phoxilium côté Fresenius : solution polyvalente (réinjection en CVVH, dialysat en CVVHD/CVVHDF) hors contexte citrate. Existe en 4 versions selon le potassium : sans potassium (composition confirmée ci-contre), 2, 3 et 4 mmol/L de potassium (RCP correspondantes, composition non reprise ici). Pas de variante identifiée selon la concentration en calcium — contrairement à la gamme Prismasate/PrismaSol de Baxter, multiBic ne varie qu'au niveau du potassium." },
+  { nom:"multiPlus", SID:null,
+    machine:"Fresenius multiFiltrate", roles:["reinjection","dialysat"],
+    usage:"Solution phosphatée de la gamme Fresenius, avec un magnésium plus élevé — l'équivalent conceptuel du Phoxilium côté Fresenius. Composition chiffrée non retrouvée avec certitude dans les sources consultées — se référer à la RCP locale avant utilisation." },
+  { nom:"Citrate de sodium 4 % (Ci-Ca)", Na:420, citrate:136, Cl:0, SID:null,
+    machine:"Fresenius multiFiltrate", roles:["citrate"],
+    usage:"Contrairement au Regiocit (pré-dilué à 18 mmol/L et perfusé en grand volume via la pompe PPS), le système Ci-Ca de Fresenius utilise ce citrate concentré, administré par une pompe à seringue dédiée directement pré-filtre, à une dose cible d'environ 3–4 mmol de citrate par litre de sang traité. Architecture différente : 3 solutions séparées (citrate concentré + dialysat calcium-free + CaCl2), à ne pas confondre avec le système à pré-dilution unique du Prismaflex." },
+  { nom:"Ci-Ca Dialysate K4", K:4, Na:133, Ca:0, Mg:0.75, Cl:118.5, P:0, HCO3:20, SID:19.25,
+    machine:"Fresenius multiFiltrate", roles:["dialysat"],
+    usage:"Dialysat sans calcium dédié au Ci-Ca CVVHD — la compensation calcique se fait exclusivement via l'infusion séparée de CaCl2 (jamais dans ce bain). HCO3 volontairement bas (20 mmol/L) car le citrate métabolisé apporte l'équivalent d'un tampon supplémentaire. Il existe une variante « K4 Plus » contenant du phosphate (voir ci-dessous) — à ne pas confondre avec les dialysats classiques à 35 mmol/L utilisés en CVVHD avec anticoagulation systémique." },
+  { nom:"Ci-Ca Dialysate K2", K:2, Na:133, Ca:0, Mg:0.75, Cl:116.5, P:0, HCO3:20, SID:19.25,
+    machine:"Fresenius multiFiltrate", roles:["dialysat"],
+    usage:"Variante à potassium plus bas (2 mmol/L) du Ci-Ca Dialysate K4. Il existe une variante « K2 Plus » contenant du phosphate (voir ci-dessous)." },
+  { nom:"Ci-Ca Dialysate K4 Plus", K:4, Na:133, Ca:0, Mg:1.0, Cl:117.75, P:1.25, HCO3:20, SID:20.25,
+    machine:"Fresenius multiFiltrate", roles:["dialysat"],
+    usage:"Variante phosphatée du Ci-Ca Dialysate K4 (1,25 mmol/L de phosphate, sous forme de dihydrogénophosphate) — utile pour prévenir/corriger l'hypophosphatémie associée aux dialysats phosphate-free en EER prolongée, sans avoir à supplémenter à part. Magnésium légèrement plus élevé (1,0 vs 0,75 mmol/L) que la version sans phosphate." },
+  { nom:"Ci-Ca Dialysate K2 Plus", K:2, Na:133, Ca:0, Mg:1.0, Cl:115.75, P:1.25, HCO3:20, SID:20.25,
+    machine:"Fresenius multiFiltrate", roles:["dialysat"],
+    usage:"Variante phosphatée du Ci-Ca Dialysate K2 (1,25 mmol/L de phosphate) — même logique que le K4 Plus, avec un potassium plus bas (2 mmol/L)." }
+];
+
+// Définitions des catégories de membranes par cut-off — pour clarifier une terminologie
+// notoirement confuse dans la littérature (les bornes ci-dessous sont indicatives).
+const CUTOFF_CATEGORIES = [
+  { id:"standard", nom:"High-flux (standard)", bornes:"≈ 20–40 kDa",
+    def:"Catégorie des filtres de routine. Laissent passer l'eau, les électrolytes et les petites/moyennes molécules (urée, créatinine, jusqu'à la β2-microglobuline pour les plus perméables) tout en retenant l'albumine (66 kDa). C'est la catégorie de référence pour l'EER courante — ST150, oXiris et Ultraflux AV1000S en font partie." },
+  { id:"mco", nom:"Medium cut-off (MCO, « cut-off moyen »)", bornes:"≈ 40–50 kDa",
+    def:"Catégorie intermédiaire, plus perméable que le high-flux standard : laisse passer des molécules plus grosses comme la myoglobine (17 kDa, mais souvent complexée) et les chaînes légères libres (22–45 kDa selon kappa/lambda), tout en limitant la fuite d'albumine grâce à un profil de tamisage plus abrupt que les vrais high cut-off. EMiC2 et Theranova en font partie." },
+  { id:"hco", nom:"High cut-off (HCO)", bornes:"≈ 60–65 kDa",
+    def:"Catégorie la plus perméable, proche du seuil de l'albumine elle-même (66 kDa). Meilleure clairance des grosses molécules (myoglobine, chaînes légères) que le MCO, mais au prix d'une fuite albuminique significative nécessitant souvent une compensation. septeX, HCO1100 et Theralite en font partie — usage devenu plus rare, le MCO offrant un compromis efficacité/perte protéique jugé plus favorable dans la littérature récente." },
+  { id:"adsorbant", nom:"Adsorbant pur", bornes:"n/a — pas de filtration",
+    def:"Catégorie à part : ne filtre rien (pas de membrane à pores), capture les molécules par adsorption sur une surface poreuse interne considérable. CytoSorb en est le représentant — s'ajoute en série à une membrane de CVVH/CVVHD, il ne la remplace pas." }
+];
+
+const MEMBRANES = [
+  { nom:"ST 150", type:"Standard (high-flux)", tech:"AN69ST (AN69 + traitement de surface polyéthylèneimine/PEI)", cutoffKda:40, cutoff:"≈ 40 kDa (SC 0,1)", category:"standard", surface:"1,5 m²", machine:"Prismaflex / PrisMax",
+    detail:"Membrane de référence du service. Le traitement PEI ne sert pas qu'à la biocompatibilité : il confère une capacité d'<b>adsorption propre</b> pour des molécules de haut poids comme la myoglobine et la β2-microglobuline — le ST150 n'est donc pas inerte pour la rhabdomyolyse, même s'il reste nettement moins efficace qu'un cut-off moyen/haut. Si épuration insuffisante malgré post-dilution appropriée, changer la membrane même si PTM/ΔP corrects — probable colmatage ou thrombose débutante non encore visible sur les pressions." },
+  { nom:"oXiris", type:"Adsorbante (base AN69ST)", tech:"AN69ST + PEI renforcé + héparine greffée en surface (structure à 3 couches)", cutoffKda:40, cutoff:"≈ 40 kDa — identique au ST150 (même membrane de base)", category:"standard", surface:"1,5 m²", machine:"Prismaflex / PrisMax",
+    detail:"Ce n'est pas un cut-off supérieur au ST150 : c'est le même AN69ST avec une couche adsorbante (endotoxines/cytokines) et un greffage héparine en plus. Indiqué en choc septique/hyperinflammation pour l'hémoadsorption, ou si CI au citrate et à l'anticoagulation systémique. Grande prudence médicamenteuse (ATB ++). Prudence, voire contre-indication selon les équipes, en cas de TIH (héparine de surface, même si non systémique)." },
+  { nom:"CytoSorb", type:"Adsorbant pur (hors catégorie — ne filtre rien)", tech:"Billes de polystyrène-divinylbenzène poreuses, revêtement polyvinylpyrrolidone", cutoffKda:57, cutoff:"Adsorption jusqu'à ≈ 55–60 kDa", category:"adsorbant", surface:"≈ 45 000 m² (surface interne)", machine:"Prismaflex / PrisMax",
+    detail:"Pas de filtration : ni épuration des petites toxines/électrolytes par ce biais, ni perte patient additionnelle (volume entrant = volume sortant). Indications officielles du fabricant : cytokines, myoglobine, bilirubine, et (en peropératoire de CEC) ticagrélor/rivaroxaban. À monter en série avec une membrane de CVVH/CVVHD si IRénA associée. Cartouche universelle, également compatible avec la plateforme Fresenius (voir tableau ci-dessous)." },
+  { nom:"Ultraflux AV1000S", type:"Standard (high-flux) — équivalent Fresenius du ST150", tech:"Fresenius Polysulfone", cutoffKda:30, cutoff:"≈ 30 kDa", category:"standard", surface:"1,8 m²", machine:"Fresenius multiFiltrate",
+    detail:"C'est le filtre standard de la gamme Ultraflux (même famille que l'AV400S/AV600S, juste une surface différente) utilisé pour la CVVH/CVVHD/CVVHDF de routine sur multiFiltrate — l'équivalent fonctionnel du ST150 côté Fresenius, mais pas la même membrane (polysulfone vs AN69ST) ni le même mode d'adsorption. Élimine les molécules jusqu'à ≈30 kDa tout en retenant l'albumine." },
+  { nom:"EMiC 2 (Ultraflux)", type:"Cut-off moyen (« medium cut-off »)", tech:"Polysulfone", cutoffKda:45, cutoff:"45 kDa (SC β2-microglobuline 0,9 ; SC albumine 0,01)", category:"mco", surface:"1,8 m²", machine:"Fresenius multiFiltrate",
+    detail:"Validé spécifiquement par Fresenius pour le <b>Ci-Ca CVVHD</b> (diffusion) — c'est là que le gain est le plus net, car la diffusion seule via un filtre standard épure très mal la myoglobine. Clairance de la myoglobine, des chaînes légères et de l'IL-6/IL-8 nettement supérieure à un filtre standard (Ultraflux AV1000S), sans la perte albuminique importante des vrais « high cut-off ». Grande prudence médicamenteuse (ATB ++). Non compatible Prismaflex/PrisMax (cassettes propriétaires différentes)." },
+  { nom:"CytoSorb", type:"Adsorbant pur (hors catégorie — ne filtre rien)", tech:"Billes de polystyrène-divinylbenzène poreuses, revêtement polyvinylpyrrolidone", cutoffKda:57, cutoff:"Adsorption jusqu'à ≈ 55–60 kDa", category:"adsorbant", surface:"≈ 45 000 m² (surface interne)", machine:"Fresenius multiFiltrate",
+    detail:"Identique à la version listée dans le tableau Prismaflex/PrisMax ci-dessus — cartouche universelle, montée en série avec l'AV1000S ou l'EMiC2 selon le contexte." },
+  { nom:"Theranova", type:"Cut-off moyen (« medium cut-off »)", tech:"Polyarylethersulfone, membrane asymétrique triple couche", cutoffKda:45, cutoff:"Profil de tamisage proche de l'EMiC2 (grosses molécules moyennes)", category:"mco", surface:"Selon modèle (400/500/600)", machine:"Générateur d'hémodialyse classique",
+    detail:"Alternative à l'EMiC2, conceptuellement équivalente, mais pensée pour un générateur d'HD standard plutôt que pour une plateforme de CRRT dédiée. Pertinent uniquement si l'HDI du service est réalisée sur un générateur d'HD classique plutôt que sur Prismaflex/multiFiltrate en mode intermittent." },
+  { nom:"septeX / HCO1100 / Theralite", type:"« High cut-off » (HCO) — cut-off réellement plus large que l'EMiC2/Theranova", tech:"Membranes Gambro/Baxter dédiées", cutoffKda:62, cutoff:"≈ 60–65 kDa", category:"hco", surface:"Selon modèle", machine:"Générateur d'hémodialyse classique",
+    detail:"Clairance de la myoglobine et des chaînes légères libres supérieure à l'EMiC2/Theranova, mais au prix d'une perte albuminique importante (jusqu'à 40 g/séance) nécessitant souvent une compensation. D'un usage historique en réanimation ; de moins en moins utilisées au profit du cut-off moyen (EMiC2/Theranova), qui apporte un bénéfice clinique comparable avec beaucoup moins de perte protéique." }
+];
+
+const LEXIQUE = [
+  { terme:"Fraction de filtration (FF)", def:"Proportion du plasma traversant le filtre qui est effectivement retirée sous forme d'ultrafiltrat. Reflète la « concentration » du sang dans le filtre — plus elle est élevée, plus le risque de colmatage (hémoconcentration locale) augmente. Le guide propose deux formes : une simplifiée (utilisée dans son exemple chiffré de l'annexe) et une avec hématocrite, retenue par défaut dans ce calculateur. Elles divergent nettement dès un hématocrite « normal » de réanimation (pas seulement en cas d'Hte extrême) : la version avec hématocrite exige un Qsg plus élevé pour une même FF cible, car elle ne compte que le débit plasmatique réel (Qsg×(1−Hte)) plutôt que le débit sanguin total.",
+    formule:"Simplifiée : FF = UF / (Qsg + pré)\nAvec hématocrite (retenue par défaut ici) :\nFF = UF / [Qsg×(1−Hte/100) + pré×Hte/100]" },
+  { terme:"Débit d'effluent / dose de dialyse", def:"Somme de tous les débits qui sortent du filtre sous forme de liquide épuré : pré-dilution + post-dilution + perte patient (PP). C'est la dose prescrite ; la dose réellement délivrée est toujours un peu inférieure (arrêts machine, procédures)." },
+  { terme:"Pré-dilution / Post-dilution", def:"Le soluté de substitution (ou le citrate) peut être réinjecté avant le filtre (pré-dilution, dilue le sang et réduit le colmatage mais dilue aussi l'épuration) ou après (post-dilution, génère l'épuration réelle mais concentre davantage le sang dans le filtre)." },
+  { terme:"Cut-off (point de coupure)", def:"Masse moléculaire (en Da) pour laquelle la membrane retient au moins 90 % des molécules de poids ≥ à cette valeur — c'est-à-dire la masse pour laquelle le coefficient de tamisage (SC) vaut 0,1." },
+  { terme:"Coefficient de tamisage (Sieving coefficient, SC)", def:"Rapport entre la concentration d'un soluté dans l'ultrafiltrat et sa concentration plasmatique avant filtration : SC = [ultrafiltrat] / [plasma]. SC = 1 → passage libre. SC = 0 → ne passe pas." },
+  { terme:"PTM — Pression transmembranaire", def:"Reflète la difficulté à extraire l'ultrafiltrat à travers la membrane (clairance diminuée, défaillance fonctionnelle). Une PTM élevée oriente vers un colmatage (clogging) : dépôts de fibrine, de protéines (« protein cake ») et d'éléments figurés obstruant les pores.",
+    formule:"PTM = (P pré-filtre + P veineuse) / 2 − P effluent" },
+  { terme:"ΔP — Perte de charge", def:"Reflète une difficulté de circulation du sang dans le filtre (défaillance mécanique). Une ΔP élevée (ou qui augmente vite, +30 mmHg en 4h) oriente vers une thrombose (clotting) : obstruction des capillaires par des caillots — regarder la face veineuse du filtre.",
+    formule:"ΔP = P pré-filtre − P veineuse" },
+  { terme:"SID — Strong Ion Difference", def:"Différence des ions forts, déterminant majeur du pH plasmatique (approche de Stewart). Physiologique ≈ 39 mEq/L. Utile pour comprendre pourquoi certains solutés/citrate génèrent une alcalose ou une acidose.",
+    formule:"SID = Na + K + Ca + Mg − Cl − lactate" },
+  { terme:"Clairance machine", def:"Estimation de la clairance effective délivrée par le circuit, à distinguer de la clairance rénale native.",
+    formule:"Clairance = [Qsg / (Qsg + pré)] × (pré + post + PP)" },
+  { terme:"Recirculation", def:"Fraction du sang déjà épuré qui repasse immédiatement dans le circuit sans avoir rejoint la circulation systémique — diminue l'efficacité réelle. Majorée par l'inversion des voies du cathéter (jusqu'à 30–40 % du Qsg) et par l'hypovolémie sévère." },
+  { terme:"Perte patient (« UF »)", def:"Volume net retiré au patient (au-delà de la restitution du soluté de substitution), par abus de langage souvent appelé « UF ». Ne doit pas excéder la vitesse de remplissage vasculaire (« vascular refilling ») sous peine d'hypoperfusion rénale et systémique." },
+  { terme:"Compensation calcique", def:"Apport de calcium systémique (CaCl₂) destiné à compenser la chélation du calcium par le citrate. Distincte de la « cible citrate » qui, elle, pilote l'anticoagulation dans le circuit (calcémie ionisée post-filtre)." },
+  { terme:"Régime de sécurité", def:"Réglage de repli en cas d'alarme non comprise ou d'interruption machine : Qsg réduit (50–80 mL/mn) et arrêt de toute convection (pré + post + PP à 0), le temps de comprendre la situation." }
+];
+
+// Médicaments — épuration en EER (à corréler aux dosages plasmatiques)
+const DRUGS = {
+  epures: ["Amoxicilline","Augmentin","Cloxacilline","Céfazoline","Ceftazidime","Tazocilline","Méropénem","Imipénem","Amikacine","Gentamicine","Fluconazole","Aciclovir","Lévétiracétam"],
+  peu_epures: ["Linézolide","Ertapénem","Voriconazole","Noradrénaline","Adrénaline","Dobutamine","Milrinone","Propofol","Midazolam","Sufentanil","Morphine","Dexmédétomidine","HNF","Énoxaparine","Aspirine","Clopidogrel","Ticagrélor","Prasugrel","AOD (dabigatran un peu plus que les autres)","Paracétamol","Néfopam","Ciclosporine","Tacrolimus","Mycophénolate (Cellcept)"],
+  vigilance: [
+    { nom:"Vancomycine", note:"⚠️ Le guide la classe parmi les molécules peu épurées — la littérature indique le contraire : la vancomycine est significativement épurée en CVVH/CVVHD/CVVHDF à haut débit, en particulier avec membranes high-flux/AN69, avec un effet adsorption notable sur AN69-ST pouvant capter jusqu'à ~1/3 de la dose initiale. Conséquence pratique : dosages plasmatiques rapprochés indispensables, risque de sous-dosage et d'échec thérapeutique si la dose n'est pas majorée." }
+  ],
+  adsorption: [{ nom:"Caspofungine", note:"Adsorption marquée sur membranes AN69 ++ : doubler la dose." }]
+};
+
+// Nutrition et EER
+// Données alignées sur l'appli Nutrition NAR (dépôt Iliesmesli/Nutrition-en-neuro-r-animation-CHU-BDX,
+// version du 24/09/2026 — protocole NAR 2026 / RFE SFAR/HAS 2026).
+// Phases cliniques : apports TOTAUX (non nutritionnels inclus). plafond:true = valeur maximale, pas une cible.
+const NUT_PHASES = {
+  aigue: { label:"Choc / défaillance multiviscérale", short:"Choc / DMV", sub:"Catécholamines, ventilation et/ou sédation profonde", kcalMin:10, kcalMax:10, protMin:0.4, protMax:0.4, plafond:true },
+  stabilisee: { label:"Stabilisation", short:"Stabilisation", sub:"Défaillances en résolution, sevrage VM/sédation, amines faibles ou sevrées", kcalMin:20, kcalMax:20, protMin:0.9, protMax:0.9, plafond:true },
+  rehabilitation: { label:"Réhabilitation", short:"Réhabilitation", sub:"Peu défaillant, mobilisation/exercice, reprise PO", kcalMin:20, kcalMax:25, protMin:1.2, protMax:1.5 },
+  postop: { label:"Post-opératoire", short:"Post-op", sub:"Chirurgie à risque intermédiaire ou élevé", kcalMin:20, kcalMax:25, protMin:1.0, protMax:1.3 }
+};
+// Fonction rénale : ne modifie la cible protéique qu'en phase de réhabilitation (RFE SFAR/HAS 2026, R2.5.3–R2.5.4)
+const NUT_RENAL = {
+  normale: { label:"Normale" },
+  ira: { label:"IRenA sans EER", protRehab:0.9 },
+  eerc: { label:"EERc", protRehab:1.5 },
+  hdi: { label:"HDI", protRehab:1.5 }
+};
+let NUT_PHASE_STATE = { phaseKey:'stabilisee', renal:'eerc', ratio:1, propofolConc:1 };
+
+const DEBIT_PRODUCTS = {
+  enterale: [
+    { id: "fresubin_intensive", nom: "Fresubin Intensive", kcalPerMl: 1.22, protPer100ml: 10, osmolarite: 600, note: "Défaillance aiguë" },
+    { id: "nutrison_pem", nom: "Nutrison Prot NRJ Multifibres", kcalPerMl: 1.5, protPer100ml: 7.5, osmolarite: 390, note: "Phase stabilisée" },
+    { id: "sondalis_t", nom: "Sondalis T Energy", kcalPerMl: 1.55, protPer100ml: 6, osmolarite: 389, note: "Diarrhée sous NE" },
+    { id: "sondalis_2kcal", nom: "Sondalis 2 kcal Fibres", kcalPerMl: 2.0, protPer100ml: 10, osmolarite: 395, note: "Restriction hydrique (RH)" },
+    { id: "peptamen_hn", nom: "Peptamen HN", kcalPerMl: 1.33, protPer100ml: 6.6, osmolarite: 350, note: "Malabsorptions" },
+    { id: "fresubin_megareal", nom: "Fresubin Megareal Fibres", kcalPerMl: 1.4, protPer100ml: 6.9, osmolarite: 300, note: "Intolérance digestive avec nécessité HC/HP et fibres" }
+  ],
+  parenterale: [
+    { id: "olimel_n12", nom: "Olimel N12", kcalPerMl: 0.95, protPer100ml: 7.6, osmolarite: 1130, note: "Phase aiguë, besoins protéiques accrus, sans électrolytes (VVC)" },
+    { id: "smofkabiven_e", nom: "Smofkabiven E", kcalPerMl: 1.1, protPer100ml: 5.1, osmolarite: 1500, note: "Phase stabilisée, avec électrolytes (VVC)" },
+    { id: "periolimel_n4e", nom: "Periolimel N4E", kcalPerMl: 0.70, protPer100ml: 2.5, osmolarite: 760, note: "Voie veineuse périphérique, osmolarité < 900 mosM" }
+  ]
+};
+
+const NUTRITION = {
+  pertes: "Toutes les vitamines hydrosolubles (dont B1, B9, B12, C), carnitine, cuivre, fer, sélénium.",
+  autresRisques: [
+    { therapie:"Diurétiques", risque:"Thiamine (B1), sélénium" },
+    { therapie:"IPP", risque:"B12, fer" },
+    { therapie:"Antiépileptiques", risque:"B9, B12, vitamine D" }
+  ],
+  routine: [
+    { nom:"Cernevit", dose:"5 mL/j IVL 2 h", condition:"Tant que NE < 1500 kcal/j" },
+    { nom:"Nutryelt", dose:"10 mL/j IVL 2 h", condition:"Tant que NE < 1500 kcal/j" },
+    { nom:"Vitamine B1", dose:"100–300 mg/j jusqu'à J3–J5", condition:"Tout patient de réanimation" },
+    { nom:"Sélénium", dose:"100 µg/j pendant 5 j (max 2 sem.)", condition:"Patient grave" }
+  ],
+  eerc: [
+    { nom:"Cernevit", dose:"10 mL/j" },
+    { nom:"Nutryelt", dose:"20 mL/j" },
+    { nom:"Vitamine B1", dose:"200 mg/j" },
+    { nom:"Sélénium", dose:"100 µg/j" }
+  ],
+  dosages: "Pas de dosages plasmatiques en routine. Si EERc > 15 jours ou NPE prolongée : doser B1, B9, B12, Se, Cu, Fe."
+};
+
+// Discordances / points de vigilance vs littérature récente et grandes guidelines
+const DISCORDANCES = [
+  {
+    titre: "« CVVHD au citrate » sur Prismaflex/PrisMax : une CVVHDF qui ne dit pas son nom",
+    statut: "vigilance",
+    texte: "Le guide propose une CVVHD au citrate avec une cible de 3,8–4,1 mM, valeurs issues du protocole Ci-Ca de Fresenius (citrate trisodique 4 %, 136 mmol/L, en petit volume). Baxter ne propose pas de citrate concentré : sur PrisMax, le citrate passe par la PBP sous forme de Regiocit (18 mmol/L), soit environ 7,5 fois plus de volume. Ce volume entre avant le filtre et est ultrafiltré à travers la membrane pour tenir le bilan : il crée une hémofiltration en pré-dilution. Exemple : Qsg 150 mL/mn et cible 4 mM donnent environ 2 L/h de PBP, une FF d'environ 24 % et une clairance réduite d'environ 25 % par la dilution. Le mode affiché « CVVHD » est donc en réalité une CVVHDF, dont la part convective est imposée par le citrate et non réglée. Sur Baxter, prescrire franchement en CVVHDF (Regiocit en PBP, dialysat sans calcium, ± réinjection post-filtre). Utiliser le citrate 4 % Fresenius sur PrisMax sortirait de l'usage prévu par le fabricant : pompe externe non asservie, volume hors bilan, charge sodée, module calcium intégré inutilisable.",
+    source: "Fiche produit Regiocit (Baxter) ; protocole Ci-Ca CVVHD (Fresenius) ; formule de FF avec hématocrite et clairance machine du guide."
+  },
+  {
+    titre: "Nutrition sous EER : cibles du guide vs RFE SFAR/HAS 2026 (protocole nutrition NAR 2026)",
+    statut: "vigilance",
+    texte: "Le guide EER proposait des cibles propres à l'EER : 25 kcal/kg/j et 1,5–1,7 g/kg/j de protéines en EERc (30–35 kcal/kg/j en récupération), 1,3–1,5 g/kg/j en HDI. La RFE SFAR/HAS 2026, reprise dans le protocole nutrition NAR 2026, raisonne d'abord par phase clinique avec des plafonds qui incluent les apports non nutritionnels : ≤ 10 kcal/kg/j et ≤ 0,4 g/kg/j en choc, ≤ 20 kcal/kg/j et ≤ 0,9 g/kg/j en stabilisation. L'EER ne relève la cible protéique qu'en réhabilitation (1,5 g/kg/j en EERc comme en HDI). Le poids nutritionnel est le poids réel sec, ou le poids ajusté (PI 25 × T²) si IMC > 30. L'onglet Nutrition applique désormais ces règles, et le calcul du citrate suit la formule RFE (50 % du citrate reçu par le patient). La supplémentation en micronutriments sous EERc est celle du protocole : Cernevit 10 mL/j, Nutryelt 20 mL/j, B1 200 mg/j, sélénium 100 µg/j.",
+    source: "RFE SFAR/HAS 2026 (nutrition en soins critiques, R2.5.3–R2.5.4) ; protocole nutrition NAR 2026 (appli Nutrition, version du 24/09/2026)."
+  },
+  {
+    titre: "Correction : la pré-dilution citrate (PPS) doit être indexée au débit sang, pas au poids",
+    statut: "vigilance",
+    texte: "Une version antérieure de ce calculateur estimait la PPS citrate par une règle fixe (« ≈ 15 mL/kg/h »), reprise telle quelle du guide de service. Cette approximation n'est valable que dans le contexte précis où elle a été établie (CVVH pur, dose ~35 mL/kg/h) : elle ne généralise pas à d'autres réglages (CVVHDF avec répartition dialysat/convection, FF ou cible citrate différentes), où elle peut sous- ou sur-estimer fortement la PPS et fausser en cascade le débit de post-dilution affiché. La fiche produit Regiocit est explicite : le débit de PPS doit être <b>indexé au débit sang (Qsg)</b> pour atteindre une concentration cible de citrate dans le sang, selon PPS = Qsg × [citrate]/([citrate Regiocit, 18 mM] − [citrate]). Le calculateur résout désormais cette relation conjointement avec la formule de FF, au lieu d'appliquer un ratio fixe au poids.",
+    source: "FDA Healthcare Provider Fact Sheet — Regiocit ; Morabito et al., Hemodial Int 2013 (PMC3363785) ; protocole Medanta ICCU (PMC11443258)."
+  },
+  {
+    titre: "Épuration de la myoglobine en CVVH : ne pas surestimer le bénéfice d'une membrane standard",
+    statut: "vigilance",
+    texte: "Point complémentaire à la stratégie « EMiC2 pour la rhabdomyolyse » : l'essai pilote randomisé ReplaceRhabdo (Weidhase et al., 2025, 15 patients) a comparé CVVH, CVVHD avec filtre high cut-off (CVVHD-HCO) et CVVHD haute-perméabilité + CytoSorb (CVVHD-CS) — le CVVH classique reste inférieur aux deux autres bras pour l'épuration de la myoglobine. Une étude antérieure (Guzman et al., 2013) avait même conclu à une élimination « négligeable » de la myoglobine malgré une hémofiltration à haut volume avec un filtre pourtant assez perméable (cutoff 65 kDa). Sur Prismaflex/PrisMax en CVVH (ST150 uniquement disponible), augmenter la post-dilution et le Qsg en parallèle (pour maintenir la FF ≈ 20–25 % et limiter la chute du coefficient de tamisage avec le colmatage) reste la meilleure option disponible, mais le gain clinique attendu est modeste comparé à un vrai cut-off moyen/haut en CVVHD ou en HDI.",
+    source: "Weidhase et al., BMC Nephrol 2025 (ReplaceRhabdo) ; Guzman et al., Blood Purif 2013 ; Gubensek et al., Crit Care 2021."
+  },
+  {
+    titre: "Cohérence interne du guide : formule de FF simplifiée vs formule avec hématocrite",
+    statut: "vigilance",
+    texte: "Ce n'est pas un désaccord avec la littérature externe, mais un point de cohérence interne à signaler. Le guide propose la formule simplifiée FF = UF/(Qsg+pré) dans son exemple chiffré de l'annexe (résultat : Qsg ≈ 128 mL/mn pour un patient de 70 kg), et la formule avec hématocrite FF = UF/[Qsg×(1−Hte/100) + pré×Hte/100] comme variante « surtout si hématocrite extrême ». En reprenant l'exemple du guide avec un hématocrite de 30 % — une valeur banale en réanimation, pas extrême — la formule avec hématocrite donne Qsg ≈ 195 mL/mn, soit un écart de plus de 50 %. Ce calculateur applique la formule avec hématocrite par défaut, conformément à la demande explicite du service ; elle est en outre plus prudente (Qsg plus élevé pour une FF cible donnée, donc moins de risque de colmatage). Mais l'écart mérite d'être connu avant de comparer un calcul de cet outil à un calcul « à la main » fait avec la formule simplifiée de l'annexe.",
+    source: "Calcul dérivé directement des deux formules figurant dans le guide (vérifié dans le fichier source)."
+  },
+  {
+    titre: "Dose d'épuration prescrite (30–35 mL/kg/h)",
+    statut: "ok",
+    texte: "Concordant. KDIGO 2012 (et les grandes séries depuis, RENAL/ATN) recommandent une dose délivrée de 20–25 mL/kg/h. Prescrire 30–35 mL/kg/h pour absorber le temps d'arrêt machine (colmatage, procédures, imagerie) est la pratique standard — plusieurs cohortes récentes (Japon notamment) montrent une surmortalité quand la dose délivrée reste chroniquement sous 20 mL/kg/h.",
+    source: "KDIGO AKI Guideline 2012 ; Ronco 2000 ; Okamoto et al., AJKD 2024 ; CRRTnet 2023."
+  },
+  {
+    titre: "Seuil de perte patient « &gt; 250 mL/h » associé à une surmortalité",
+    statut: "vigilance",
+    texte: "Simplification à nuancer. La littérature indexe ce seuil au poids plutôt qu'en valeur absolue : l'analyse secondaire de l'essai RENAL (Murugan 2019, JAMA Netw Open) situe le seuil de surmortalité à un débit de perte nette (NUF) &gt; 1,75 mL/kg/h, et des travaux plus récents sur l'AKI septique abaissent ce seuil à ~1,0–1,2 mL/kg/h. Pour un patient de 70 kg, cela correspond à environ 70–125 mL/h — nettement inférieur au seuil absolu de 250 mL/h cité. Le message reste juste (ne pas dépasser la vitesse de remplissage vasculaire), mais le chiffre gagnerait à être rapporté au poids plutôt qu'en absolu, surtout chez les patients de faible poids.",
+    source: "Murugan et al., JAMA Netw Open 2019 (RENAL) ; Naorungroj et al., NDT 2021 ; étude AKI septique, Ren Fail 2025."
+  },
+  {
+    titre: "Vancomycine classée « peu ou pas épurée »",
+    statut: "vigilance",
+    texte: "Discordant avec la littérature. La vancomycine est en réalité significativement clairée en CRRT à haut débit (CVVH 62–262 %, CVVHD 90–540 % d'augmentation de clairance selon les séries), et les membranes AN69-ST (comme sur les circuits standard du service) adsorbent en plus une fraction non négligeable de la dose. La classer avec les molécules « non épurées » (aux côtés de la daptomycine, du linézolide) expose à un sous-dosage. Recommandation pratique : dosages plasmatiques rapprochés et ne pas hésiter à majorer/rapprocher les doses en cas de CRRT à haut débit.",
+    source: "Böhler 1999 ; Onichimowski 2020 (adsorption AN69-ST) ; DelDot 2004 (CVVHDF)."
+  },
+  {
+    titre: "Cut-off de l'EMiC 2 (45 kDa) et terminologie « medium cut-off »",
+    statut: "ok",
+    texte: "Concordant, avec une précision : le cut-off de 45 kDa est une valeur stable dans la littérature récente (pas vraiment « variable selon les sources » comme le suggérait une première lecture) ; c'est surtout la terminologie qui varie entre auteurs (« high cut-off » vs « medium cut-off » vs « intermediate cut-off »), l'EMiC2 étant aujourd'hui plutôt classé comme « medium cut-off » par rapport aux vrais high cut-off comme le septeX/HCO1100 (≈60–65 kDa), plus perméables mais associés à une perte albuminique nettement supérieure.",
+    source: "Review « Middle cut-off membranes in AKI », J Nephrol 2023 ; Fabbrini et al., Crit Care 2014."
+  },
+  {
+    titre: "Moment d'initiation de l'EER (« ne pas trop attendre »)",
+    statut: "vigilance",
+    texte: "À nuancer avec les essais randomisés récents. AKIKI (2016), IDEAL-ICU (2018), STARRT-AKI (2020) et AKIKI-2 (2021) convergent : une stratégie d'attente guidée par les critères cliniques/biologiques classiques (et non une initiation accélérée dès le stade KDIGO 2–3) n'est pas associée à une surmortalité, et AKIKI-2 suggère même qu'attendre davantage (au-delà des critères usuels) n'apporte pas de bénéfice net et expose à plus de complications liées au cathéter/à l'EER elle-même. Le message du guide (ne pas attendre les complications aiguës menaçantes) reste valide, mais ne doit pas être lu comme un argument pour une initiation « précoce » au sens des essais négatifs.",
+    source: "AKIKI, NEJM 2016 ; IDEAL-ICU, NEJM 2018 ; STARRT-AKI, NEJM 2020 ; AKIKI-2, Lancet 2021."
+  },
+  {
+    titre: "Choix du site de cathéter (Jug D &gt; Fémoral &gt; Jug G, sous-clavière évitée)",
+    statut: "ok",
+    texte: "Concordant avec Cathedia (Parienti et al., JAMA 2008) et les données de sténose veineuse : la sous-clavière est associée à un risque de sténose élevé (rapporté à environ 40 % dans certaines séries), pénalisant pour un futur abord de FAV — d'où sa relégation en dernier recours. La fémorale reste une option raisonnable chez le patient de corpulence non obèse, avec surveillance rapprochée du risque infectieux.",
+    source: "Parienti et al., JAMA 2008 (Cathedia) ; KDIGO 2012."
+  },
+  {
+    titre: "Cibles de fraction de filtration (&lt;20–25 % en HNF, &lt;40–45 % en citrate)",
+    statut: "ok",
+    texte: "Concordant avec les recommandations de bonne pratique (SFAR/SRLF, fabricants) qui situent la FF cible sous 20–25 % en anticoagulation systémique/absence d'anticoagulation, et acceptent une FF plus élevée sous citrate du fait de la pré-dilution qui limite l'hémoconcentration intra-filtre malgré la post-dilution ajoutée.",
+    source: "SFAR — Actualités en épuration extra-rénale, 2017 ; RFE SRLF/SFAR 2021."
+  },
+  {
+    titre: "Cibles citrate (2,5–3 mM) et calcémie ionisée post-filtre (0,25–0,35 mM)",
+    statut: "ok",
+    texte: "Concordant avec les protocoles de citrate régional publiés (dont ceux utilisant Regiocit) qui ciblent une calcémie ionisée post-filtre de 0,25–0,35 mM comme reflet de l'anticoagulation, et une calcémie ionisée systémique de 1,0–1,2 mM comme reflet de la compensation calcique.",
+    source: "Protocoles citrate régional (Prismocitrate/Regiocit), essais RICH, KDIGO 2012 (anticoagulation)."
+  }
+];
+
+// Alarmes — arbres de décision
+const ALARMES = [
+  {
+    titre:"Alarme non comprise / interruption machine",
+    steps:[
+      "Mettre en <b>régime de sécurité</b> immédiatement : Qsg 50–80 mL/mn, arrêt de toute convection (pré + post + PP à 0).",
+      "Chercher la cause avant de relancer : dysfonction cathéter (toujours évoquée devant une alarme de P<sub>art</sub> ou P<sub>vein</sub>), vérifier tout le circuit.",
+      "Limiter à <b>2 by-pass d'alarme maximum</b> — au-delà, investiguer plus avant plutôt que de forcer la reprise.",
+      "Si reprise, vérifier la calcémie ionisée patient <b>avant</b> tout nouveau branchement si citrate."
+    ]
+  },
+  {
+    titre:"PTM élevée (pression transmembranaire) → suspicion de colmatage",
+    steps:[
+      "PTM = (P<sub>pré-filtre</sub> + P<sub>veineuse</sub>)/2 − P<sub>effluent</sub> — reflète une clairance diminuée (défaillance <b>fonctionnelle</b>).",
+      "Penser au « clogging » : dépôts de fibrine, protéines (protein cake), éléments figurés dans les pores.",
+      "Si épuration insuffisante malgré une post-dilution appropriée : <b>changer la membrane</b> même si PTM/ΔP restent corrects — un colmatage ou une thrombose débutante peut ne pas encore se traduire sur les pressions.",
+      "Discuter la diminution de la FF si état pro-coagulant associé (ex. fibrinogène élevé) et le dosage d'AT3 si HNF et colmatage récidivant."
+    ]
+  },
+  {
+    titre:"ΔP élevée (perte de charge) → suspicion de thrombose",
+    steps:[
+      "ΔP = P<sub>pré-filtre</sub> − P<sub>veineuse</sub> — reflète une circulation altérée (défaillance <b>mécanique</b>).",
+      "Regarder en priorité la <b>face veineuse</b> du filtre : obstruction des capillaires par des caillots.",
+      "Vigilance si progression &gt; 30 mmHg en 4h : risque de thrombose brutale du filtre imminente.",
+      "Anticiper le changement de set plutôt que d'attendre la thrombose complète (perte de sang dans le filtre, interruption de l'EER)."
+    ]
+  }
+];
+
+// Complications métaboliques du citrate — onglet dédié
+const CITRATE_COMPLICATIONS = [
+  {
+    titre:"Alcalose métabolique au citrate (pH &gt; 7,50–7,55)",
+    steps:[
+      "Mécanisme : charge en Na (citrate bien métabolisé, donc surdosage sans accumulation) augmentant le SID plasmatique — apports de citrate excessifs ou clairance insuffisante des complexes Ci-Ca.",
+      "1. Diminuer l'apport en citrate : <b>diminuer le Qsg</b> en maintenant FF &lt; 40 % (et Qsg &gt; 100 mL/mn), et diminuer la cible [citrate] si Ca post-filtre trop bas.",
+      "2. Augmenter la clairance : augmenter le débit de post-dilution (CVVH) ou de dialysat (CVVHD).",
+      "3. Utiliser des solutés chlorés (substitution avec HCO3 22 &gt; 32, ex. Biphozyl ; perfusion de Mg sous forme MgCl₂).",
+      "4. Changer le filtre si baisse d'épuration associée (↑ urée/créat, ↑ PTM…)."
+    ]
+  },
+  {
+    titre:"Compensation calcique &lt; 70 % (citrate)",
+    steps:[
+      "Évoque une membrane colmatée ou thrombosée : clairance du filtre altérée → les complexes citrate-calcium ne sont plus filtrés mais sont métabolisés, rendant le calcium disponible.",
+      "Vérifier PTM/ΔP et l'aspect du filtre (face veineuse).",
+      "Anticiper un changement de membrane si le contexte s'y prête."
+    ]
+  },
+  {
+    titre:"Compensation calcique &gt; 130–140 % (citrate)",
+    steps:[
+      "Évoque une accumulation de citrate par insuffisance de métabolisme (cycle de Krebs ralenti) : le calcium systémique reste chélaté.",
+      "Vérifier le ratio Ca<sub>tot</sub>/Ca<sub>i</sub> (prudence si &lt; 2,5 mais en augmentation, ou Ca<sub>tot</sub> &gt; 3 mM).",
+      "Rechercher une cause : insuffisance hépatocellulaire sévère (surtout avec hypoglycémies), lactates &gt; 6 mM ou ne s'améliorant pas, intoxication metformine/paracétamol, PRIS.",
+      "Si syndrome d'accumulation confirmé : <b>arrêter le citrate mais poursuivre l'EER</b> pour éliminer les complexes (± augmenter la dose de dialyse)."
+    ]
+  },
+  {
+    titre:"Syndrome d'intoxication (accumulation symptomatique) au citrate",
+    steps:[
+      "À distinguer de la simple « surcharge/overload » (alcalose ci-dessus) : la surcharge est un phénomène bénin lié à un surdosage avec métabolisme intact, qui se corrige en réduisant l'apport de citrate. L'intoxication reflète, elle, un <b>métabolisme défaillant</b> — situation plus grave, qui impose l'arrêt du citrate (Schwarzer et al., Crit Care 2017).",
+      "Signes cliniques évocateurs (à rechercher activement, ils ne sont pas systématiques) : tétanie, spasmes, convulsions, hypocoagulabilité systémique inexpliquée, hypotension réfractaire, troubles du rythme cardiaque pouvant aller jusqu'à l'arrêt cardiaque si l'hypocalcémie ionisée est sévère.",
+      "Confirmation biologique (critères SARCA) : ratio Ca<sub>tot</sub>/Ca<sub>i</sub> &gt; 2,5, OU ratio &gt; 2,25 associé à au moins un des éléments suivants : besoins croissants en compensation calcique, calcémie ionisée systémique en baisse, acidose métabolique associée.",
+      "Piège biologique classique : le calcium total est <b>augmenté</b> (il inclut le calcium chélaté au citrate) alors que le calcium ionisé est <b>diminué</b> — ne pas se fier au calcium total seul pour juger de la calcémie utile.",
+      "Conduite à tenir : <b>arrêter le citrate</b> (relais HNF ou aucune anticoagulation selon contexte) tout en <b>poursuivant l'EER</b> pour épurer les complexes citrate-calcium déjà formés — l'arrêt complet de l'EER retarderait leur élimination."
+    ]
+  }
+];
+
+// ============================================================
+// APPLICATION EER — logique, calculateur, rendu
+// ============================================================
+
+const TABS = [
+  { id:"prescription", label:"Prescription" },
+  { id:"bases",         label:"Bases & lexique" },
+  { id:"sevrage",       label:"Démarrage & sevrage" },
+  { id:"membranes",     label:"Membranes & solutés" },
+  { id:"citrate",       label:"Citrate" },
+  { id:"complications-citrate", label:"Complications du citrate" },
+  { id:"alarmes",       label:"Alarmes" },
+  { id:"nutrition",     label:"Nutrition & EER" },
+  { id:"medicaments",   label:"Médicaments & toxiques" },
+  { id:"litterature",   label:"Repères littérature" }
+];
+
+function fmt(n, d=0){
+  if(!isFinite(n)) return "—";
+  return n.toLocaleString('fr-FR', {minimumFractionDigits:d, maximumFractionDigits:d});
+}
+
+// État partagé : derniers réglages calculés dans l'onglet Prescription,
+// réutilisés par le calculateur de calories du citrate (onglet Nutrition).
+let RX_STATE = { available:false };
+
+// ---------------- Boot ----------------
+function boot(){
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = TABS.map(t => `<button id="tabbtn-${t.id}" onclick="switchTab('${t.id}')">${t.label}</button>`).join('');
+
+  const viewsEl = document.getElementById('views');
+  viewsEl.innerHTML = TABS.map(t => `<section class="view" id="view-${t.id}"></section>`).join('');
+
+  document.getElementById('view-prescription').innerHTML = renderPrescription();
+  document.getElementById('view-bases').innerHTML = renderBases();
+  document.getElementById('view-sevrage').innerHTML = renderSevrage();
+  document.getElementById('view-membranes').innerHTML = renderMembranes();
+  document.getElementById('view-citrate').innerHTML = renderCitrate();
+  document.getElementById('view-complications-citrate').innerHTML = renderComplicationsCitrate();
+  document.getElementById('view-alarmes').innerHTML = renderAlarmes();
+  document.getElementById('view-nutrition').innerHTML = renderNutrition();
+  document.getElementById('view-medicaments').innerHTML = renderMedicaments();
+  document.getElementById('view-litterature').innerHTML = renderLitterature();
+
+  switchTab('prescription');
+  attachPrescriptionEvents();
+  recompute();
+  attachNutritionEvents();
+  attachNutPhaseEvents();
+  syncNutritionCitrateCalc(true);
+}
+
+function attachNutritionEvents(){
+  ['in-nut-height','in-nut-weight','in-nut-qsg','in-nut-ff','in-nut-citrate','in-nut-propofol','in-nut-g25','in-nut-g5','in-nut-g10','in-nut-g30','in-nut-feed-rate','in-nut-feed-kcal','in-nut-feed-prot'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', computeNutritionCitrateCalories);
+  });
+}
+
+function switchTab(id){
+  TABS.forEach(t=>{
+    document.getElementById(`tabbtn-${t.id}`).classList.toggle('active', t.id===id);
+    document.getElementById(`view-${t.id}`).classList.toggle('active', t.id===id);
+  });
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function setMode(mode){
+  document.body.classList.toggle('mode-pedago', mode==='pedago');
+  document.body.classList.toggle('mode-expert', mode==='expert');
+  document.getElementById('btn-mode-expert').classList.toggle('active', mode==='expert');
+  document.getElementById('btn-mode-pedago').classList.toggle('active', mode==='pedago');
+}
+
+// ============================================================
+// PRESCRIPTION — calculateur double-vitesse
+// ============================================================
+function renderPrescription(){
+  return `
+  <div class="banner info"><span class="ic">ℹ️</span><span>Outil d'aide à la prescription basé sur le guide EER du service. Ne se substitue pas au protocole de service ni au jugement clinique. Toute valeur calculée doit être confrontée à la situation réelle du patient (hémodynamique, filtre, alarmes machine).</span></div>
+
+  <div class="panel">
+    <h2>1 — Patient &amp; objectif</h2>
+    <div class="grid3">
+      <label class="field">
+        <span class="lbl">Poids de prescription <span class="unit">kg</span></span>
+        <input type="number" id="in-weight" value="70" min="30" max="200" step="1">
+        <div class="pedago">Poids prédit pour la taille (PPT) ou <b>poids ajusté</b> (PPT + 30–40 % de l'excès de masse grasse) chez le patient obèse — pas le poids réel brut.</div>
+      </label>
+      <label class="field">
+        <span class="lbl">Hématocrite <span class="unit">%</span></span>
+        <input type="number" id="in-hte" value="30" min="10" max="60" step="1">
+        <div class="pedago">Utilisé dans la formule de FF retenue ici (avec hématocrite), plus fiable que la formule simplifiée si l'Hte est extrême.</div>
+      </label>
+      <label class="field">
+        <span class="lbl">Mode d'EER</span>
+        <div class="seg" id="seg-mode">
+          <button data-v="cvvh" class="on">CVVH<span class="mach">Prismaflex</span></button>
+          <button data-v="cvvhdf">CVVHDF<span class="mach">Prismaflex</span></button>
+          <button data-v="cvvhd">CVVHD<span class="mach">multiFiltrate</span></button>
+          <button data-v="hdi">HDI<span class="mach">Générateur</span></button>
+        </div>
+        <div class="pedago">CVVH : convection pure (pré/post-dilution). CVVHDF : mixte. Les deux se font sur <b>Prismaflex/PrisMax</b>, avec le citrate Regiocit en PBP. CVVHD : diffusion pure, faite sur <b>multiFiltrate</b> avec le Ci-Ca (citrate 4 % concentré en petit volume). Sur Prismaflex, une « CVVHD au citrate » serait en réalité une CVVHDF, car le Regiocit en PBP est ultrafiltré. HDI : hémodialyse intermittente.</div>
+      </label>
+    </div>
+    <div class="grid3">
+      <label class="field">
+        <span class="lbl">Anticoagulation</span>
+        <div class="seg" id="seg-anticoag">
+          <button data-v="citrate" class="on">Citrate</button>
+          <button data-v="hnf">HNF</button>
+          <button data-v="aucune">Aucune</button>
+        </div>
+      </label>
+      <label class="field" id="wrap-dose">
+        <span class="lbl">Dose prescrite <span class="unit">mL/kg/h</span></span>
+        <input type="number" id="in-dose" value="30" min="15" max="50" step="0.5">
+        <div class="pedago">Cible : 30–35 mL/kg/h prescrits pour obtenir 20–25 mL/kg/h réellement délivrés (le débit d'effluent = débit de filtration = débit d'ultrafiltration).</div>
+      </label>
+      <label class="field" id="wrap-ff">
+        <span class="lbl">FF cible <span class="unit">%</span></span>
+        <input type="number" id="in-ff" value="40" min="5" max="50" step="1">
+        <div class="pedago">&lt; 20–25 % en HNF/sans anticoagulation ; &lt; 40–45 % en citrate (la pré-dilution citratée limite l'hémoconcentration intra-filtre). Le Qsg est ici calculé avec la formule <b>hématocrite</b> (voir note en bas de page) : à FF cible identique, elle demande un Qsg plus élevé que la formule simplifiée de l'annexe du guide.</div>
+      </label>
+    </div>
+    <div class="grid3">
+      <label class="field" id="wrap-pp">
+        <span class="lbl">Perte patient souhaitée <span class="unit">mL/h</span></span>
+        <input type="number" id="in-pp" value="0" min="0" max="500" step="10">
+        <div class="pedago">Ne doit pas excéder la vitesse de remplissage vasculaire. Le seuil littérature associé à une surmortalité est <b>indexé au poids</b> (≈ 1,0–1,75 mL/kg/h selon les séries), pas une valeur absolue fixe.</div>
+      </label>
+      <label class="field" id="wrap-predil-strategy">
+        <span class="lbl">Répartition (HNF / aucune)</span>
+        <div class="seg" id="seg-predil">
+          <button data-v="tout_post" class="on">Tout en post</button>
+          <button data-v="tiers_pre">1/3 pré + 2/3 post</button>
+        </div>
+      </label>
+      <label class="field" id="wrap-citrate-target">
+        <span class="lbl">Cible [citrate] <span class="unit">mmol/L de sang</span></span>
+        <input type="number" id="in-citrate" value="3" min="1.5" max="4.5" step="0.05">
+        <div class="pedago">Initiale usuelle : 2,5–3 mM (CVVH/CVVHDF). En CVVHD, le guide propose une cible initiale plus haute (3,8–4,1 mM) — voir onglet « Citrate ».</div>
+      </label>
+    </div>
+    <div class="grid3" id="wrap-qd-split-row">
+      <label class="field" id="wrap-qd-split">
+        <span class="lbl">Part du dialysat (CVVHDF) <span class="unit">% de la dose totale</span></span>
+        <input type="number" id="in-qd-split" value="50" min="0" max="100" step="5">
+        <div class="pedago">La dose totale (mL/kg/h) se répartit entre débit de dialysat (diffusion) et débit de pré+post-dilution (convection). 50/50 est un point de départ raisonnable et courant ; la FF n'est calculée que sur la part convective (le dialysat ne concentre pas le sang, donc ne compte pas dans la FF).</div>
+      </label>
+    </div>
+    <label class="field" id="wrap-hyperk" style="max-width:340px;">
+      <span class="lbl">Contexte hyperkaliémie menaçante ?</span>
+      <div class="seg" id="seg-hyperk">
+        <button data-v="non" class="on">Non</button>
+        <button data-v="oui">Oui</button>
+      </div>
+      <div class="pedago">Oriente vers Hemosol B0 (K 0 mM) en 1ʳᵉ intention, avec relais rapide vers Biphozyl/Phoxilium dès correction.</div>
+    </label>
+  </div>
+
+  <div class="results" id="results-panel"></div>
+
+  <div class="panel" id="verif-panel">
+    <h2>Vérifier un réglage déjà en cours sur la machine</h2>
+    <p class="pedago">Indépendant du calcul théorique ci-dessus : entrez ici les débits <b>actuellement affichés sur la machine</b> pour connaître la FF réellement en cours.</p>
+    <div class="grid3">
+      <label class="field">
+        <span class="lbl">Qsg machine <span class="unit">mL/mn</span></span>
+        <input type="number" id="in-verif-qsg" value="150" min="0" step="1">
+      </label>
+      <label class="field">
+        <span class="lbl">Débit pré-dilution machine <span class="unit">mL/h</span></span>
+        <input type="number" id="in-verif-pre" value="0" min="0" step="10">
+      </label>
+      <label class="field">
+        <span class="lbl">Débit post-dilution machine <span class="unit">mL/h</span></span>
+        <input type="number" id="in-verif-post" value="0" min="0" step="10">
+      </label>
+    </div>
+    <label class="field" style="max-width:220px;">
+      <span class="lbl">Perte patient machine <span class="unit">mL/h</span></span>
+      <input type="number" id="in-verif-pp" value="0" min="0" step="10">
+    </label>
+    <div id="verif-results"></div>
+    <p class="pedago">Utilise le même poids et le même hématocrite que renseignés plus haut, et la même formule (avec hématocrite).</p>
+  </div>
+
+  <div class="panel" id="hdi-panel" style="display:none;">
+    <h2>Paramètres spécifiques HDI</h2>
+    <div class="grid2">
+      <div>
+        <h3>Machine</h3>
+        <table>
+          <tr><td>Qsg</td><td class="num">250–350 mL/mn</td></tr>
+          <tr><td>Qd</td><td class="num">Qsg × 1,5 à 2 (500–800 mL/mn)</td></tr>
+          <tr><td>Conductivité (Na)</td><td>Natrémie + 5 mM (tolérance), ou iso-natrémique</td></tr>
+          <tr><td>Bicarbonate (tampon)</td><td>Ajustable 20–40 mM · HCO3⁻ cible = HCO3⁻ dialysat − 10 à 15 mM</td></tr>
+          <tr><td>Température</td><td>36 °C (35 °C si instabilité hémodynamique)</td></tr>
+          <tr><td>Profil UF</td><td>Descendant (meilleure tolérance hémodynamique)</td></tr>
+          <tr><td>Durée</td><td>4 à 6 h</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Bicarbonate selon contexte</h3>
+        <table>
+          <tr><td>Acidose sévère (HCO3⁻ &lt; 15 mM)</td><td class="num">régler 35–40 mM</td></tr>
+          <tr><td>Risque d'alcalose (HCO3⁻ 20–22 mM)</td><td class="num">régler 28–30 mM</td></tr>
+        </table>
+        <h3>Anticoagulation machine</h3>
+        <table>
+          <tr><td>Lovenox</td><td class="num">2000–4000 UI</td></tr>
+          <tr><td>Calciparine</td><td class="num">5000 UI</td></tr>
+        </table>
+        <h3>Objectifs</h3>
+        <p class="small">Urémie inter-dialytique &lt; 20–25 mM · Kt/V &gt; 3,9/semaine, ou &gt; 3 séances/semaine &gt; 3h avec Qsg &gt; 200 et Qd &gt; 500.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Membrane &amp; soluté suggérés</h2>
+    <div class="grid2">
+      <div class="field">
+        <span class="lbl">Machine (imposée par le mode)</span>
+        <div id="platform-badge" class="platform-badge"></div>
+      </div>
+      <label class="field">
+        <span class="lbl">Contexte particulier</span>
+        <select id="in-context">
+          <option value="standard">Aucun — standard</option>
+          <option value="rhabdo">Rhabdomyolyse / myélome (chaînes légères)</option>
+          <option value="septic">Choc septique — hémoadsorption souhaitée</option>
+          <option value="ci-citrate-ci-systemique">CI citrate ET CI anticoagulation systémique</option>
+        </select>
+      </label>
+    </div>
+    <div id="suggestion-box"></div>
+  </div>
+
+  <div class="panel" id="citrate-ca-panel">
+    <h2>Adaptation du citrate et de la compensation calcique</h2>
+    <div class="reslist" id="citrate-ca-starting"></div>
+    <div class="grid2" style="margin-top:1rem;">
+      <label class="field">
+        <span class="lbl">Calcémie ionisée post-filtre <span class="unit">mmol/L</span></span>
+        <input type="number" id="in-ica-postfiltre" min="0" max="2" step="0.01" placeholder="ex. 0,30">
+      </label>
+      <label class="field">
+        <span class="lbl">Calcémie ionisée patient (systémique) <span class="unit">mmol/L</span></span>
+        <input type="number" id="in-ica-patient" min="0" max="2" step="0.01" placeholder="ex. 1,15">
+      </label>
+    </div>
+    <div id="citrate-ca-result"></div>
+    <p class="pedago" id="citrate-ca-protocol-note"></p>
+  </div>
+
+  <div class="panel" id="rappel-panel">
+    <h3>Rappel — formule utilisée pour le débit sang</h3>
+    <div class="formula-box">FF = UF / [Qsg×(1−Hte/100) + pré×Hte/100]<br>→ Qsg = [ UF/FF − pré×Hte/100 ] / (1−Hte/100)</div>
+    <p class="small">C'est la formule <b>avec hématocrite</b>, retenue par défaut dans ce calculateur à la demande du service — c'est elle qui produit tous les résultats ci-dessus.</p>
+    <details class="acc">
+      <summary>Formule simplifiée de l'annexe du guide (non utilisée par défaut ici)</summary>
+      <div class="acc-body">
+        <div class="formula-box">Qsg = UF / FF − pré</div>
+        <p>Exemple du guide : patient 70 kg, CVVH en HNF, sans perte patient. UF = 30 mL/kg/h = 2100 mL/h. Pré-dilution = 2100/3 = 700 mL/h. FF cible &lt; 25 %.<br>
+        Qsg = 2100/0,25 − 700 = 8400 − 700 = 7700 mL/h → 7700/60 ≈ <b>128 mL/mn</b> (formule simplifiée).</p>
+        <p>Avec la formule avec hématocrite (Hte 30 %), ce même exemple donne <b>≈ 195 mL/mn</b> — un écart net, pas seulement en Hte extrême. La pré-dilution étant un liquide acellulaire qui dilue le sang, le débit « plasma-équivalent » réellement filtré est Qsg×(1−Hte) + pré, plus faible que Qsg + pré utilisé par la formule simplifiée. Pour une même FF cible, la formule avec hématocrite est donc plus prudente : elle impose un Qsg plus élevé, ce qui protège davantage du colmatage.</p>
+      </div>
+    </details>
+  </div>
+  `;
+}
+
+function attachPrescriptionEvents(){
+  document.querySelectorAll('#seg-mode button, #seg-anticoag button, #seg-predil button, #seg-hyperk button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      if(btn.parentElement.id === 'seg-mode') onModeChange(btn.dataset.v);
+      recompute();
+    });
+  });
+  ['in-weight','in-hte','in-dose','in-ff','in-pp','in-citrate','in-qd-split','in-verif-qsg','in-verif-pre','in-verif-post','in-verif-pp','in-ica-postfiltre','in-ica-patient'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', recompute);
+  });
+  document.getElementById('in-context').addEventListener('change', recompute);
+}
+
+const PLATFORM_BY_MODE = { cvvh:'prismaflex', cvvhdf:'prismaflex', cvvhd:'fresenius', hdi:'autre' };
+const PLATFORM_LABEL = {
+  prismaflex: '<b>Prismaflex / PrisMax</b> (Baxter) · citrate Regiocit en PBP',
+  fresenius: '<b>multiFiltrate</b> (Fresenius) · Ci-Ca : citrate 4 % + CaCl₂',
+  autre: '<b>Générateur d\'hémodialyse</b>'
+};
+// Cible citrate par défaut selon la machine : 3 mM (Prismaflex) / 4 mM (Ci-Ca multiFiltrate)
+let LAST_MODE = 'cvvh';
+function onModeChange(newMode){
+  const el = document.getElementById('in-citrate');
+  const wasCiCa = LAST_MODE === 'cvvhd', isCiCa = newMode === 'cvvhd';
+  if(isCiCa && !wasCiCa && parseFloat(el.value) === 3) el.value = 4;
+  if(!isCiCa && wasCiCa && parseFloat(el.value) === 4) el.value = 3;
+  LAST_MODE = newMode;
+}
+
+function getSeg(id){
+  return document.querySelector(`#${id} button.on`).dataset.v;
+}
+
+function recompute(){
+  const weight = parseFloat(document.getElementById('in-weight').value) || 70;
+  const hte = (parseFloat(document.getElementById('in-hte').value) || 30) / 100;
+  const mode = getSeg('seg-mode');
+  const anticoag = getSeg('seg-anticoag');
+  const doseTarget = parseFloat(document.getElementById('in-dose').value) || 32;
+  let ffTarget = parseFloat(document.getElementById('in-ff').value) || 30;
+  const ppTarget = parseFloat(document.getElementById('in-pp').value) || 0;
+  const predilStrategy = getSeg('seg-predil');
+  const citrateTarget = parseFloat(document.getElementById('in-citrate').value) || 3;
+  const hyperk = getSeg('seg-hyperk') === 'oui';
+  // Compartimentage NAR : CVVH/CVVHDF sur Prismaflex/PrisMax, CVVHD sur multiFiltrate (Ci-Ca), HDI sur générateur
+  const platform = PLATFORM_BY_MODE[mode];
+  document.getElementById('platform-badge').innerHTML = PLATFORM_LABEL[platform];
+
+  // auto-suggest FF default when anticoag changes (only nudge if user hasn't likely customized — simple heuristic: always show hint, don't force)
+  document.getElementById('wrap-ff').querySelector('.pedago');
+
+  // show/hide mode-specific blocks
+  document.getElementById('hdi-panel').style.display = (mode==='hdi') ? '' : 'none';
+  document.getElementById('wrap-citrate-target').style.display = (anticoag==='citrate' && mode!=='hdi') ? '' : 'none';
+  document.getElementById('wrap-predil-strategy').style.display = (anticoag!=='citrate' && (mode==='cvvh'||mode==='cvvhdf')) ? '' : 'none';
+  document.getElementById('wrap-ff').style.display = (mode!=='hdi' && mode!=='cvvhd') ? '' : 'none';
+  document.getElementById('wrap-pp').style.display = (mode!=='hdi') ? '' : 'none';
+  document.getElementById('wrap-dose').style.display = (mode!=='hdi') ? '' : 'none';
+  document.getElementById('verif-panel').style.display = (mode==='cvvh'||mode==='cvvhdf') ? '' : 'none';
+  document.getElementById('rappel-panel').style.display = (mode==='cvvh'||mode==='cvvhdf') ? '' : 'none';
+  document.getElementById('wrap-qd-split-row').style.display = (mode==='cvvhdf') ? '' : 'none';
+  document.getElementById('citrate-ca-panel').style.display = (anticoag==='citrate' && mode!=='hdi') ? '' : 'none';
+  computeCitrateAdaptation(mode);
+
+  let html = '';
+  const ppWarnPerKg = ppTarget / weight; // mL/kg/h
+  const ppWarn = ppWarnPerKg > 1.75;
+  const ppCaution = ppWarnPerKg > 1.0 && ppWarnPerKg <= 1.75;
+  RX_STATE = { available:false };
+
+  if(mode === 'hdi'){
+    html += `<h2>Résultats — HDI</h2>
+    <div class="reslist">
+      <div class="res-card accent"><div class="k">Qsg</div><div class="v">250–350<span class="u">mL/mn</span></div></div>
+      <div class="res-card accent"><div class="k">Qd</div><div class="v">500–800<span class="u">mL/mn</span></div></div>
+      <div class="res-card"><div class="k">Durée séance</div><div class="v">4–6<span class="u">h</span></div></div>
+    </div>
+    <p class="pedago">Paramètres détaillés dans le panneau « Paramètres spécifiques HDI » ci-dessous.</p>`;
+  } else if(mode === 'cvvhd'){
+    const qd = doseTarget * weight; // mL/h
+    const qsgMlMn = qd / 20; // per guide formula
+    html += `<h2>Résultats — CVVHD</h2>
+    <div class="reslist">
+      <div class="res-card accent"><div class="k">Débit dialysat (Qd)</div><div class="v">${fmt(qd)}<span class="u">mL/h</span></div></div>
+      <div class="res-card accent"><div class="k">Débit sang (Qsg)</div><div class="v">${fmt(qsgMlMn)}<span class="u">mL/mn</span></div></div>
+      <div class="res-card"><div class="k">Perte patient</div><div class="v">${fmt(ppTarget)}<span class="u">mL/h</span></div></div>
+    </div>
+    <p class="pedago">L'épuration dépend essentiellement du Qd et peu du Qsg (FF &lt; 5 %, non pertinente). Respecter le couplage Qsg–Qd : monter proportionnellement plus le Qsg qu'le Qd → alcalose ; l'inverse → acidose.</p>`;
+    if(anticoag==='citrate'){
+      const tscMlH = qsgMlMn * 60 * citrateTarget / (136 - citrateTarget);
+      html += `<div class="reslist" style="margin-top:.6rem;">
+        <div class="res-card"><div class="k">Citrate 4 % (estimation)</div><div class="v">${fmt(tscMlH)}<span class="u">mL/h</span></div></div>
+        <div class="res-card"><div class="k">Dialysat</div><div class="v" style="font-size:1rem;">Ci-Ca K2 / K4<span class="u">(Plus si phosphore bas)</span></div></div>
+      </div>
+      <div class="banner info"><span class="ic">ℹ️</span><span><b>Ci-Ca CVVHD sur multiFiltrate</b> : cible citrate initiale <b>3,8–4,1 mmol/L de sang</b>, compensation calcique initiale <b>1,7–1,9 mmol par L d'effluent</b>. Le logiciel Ci-Ca calcule lui-même les débits de citrate et de CaCl₂ à partir du Qsg et du Qd : le débit de citrate ci-dessus n'est qu'un ordre de grandeur. Apport calorique du citrate : voir l'onglet Nutrition &amp; EER.</span></div>`;
+    }
+  } else {
+    // CVVH or CVVHDF — convective dosing with FF+hematocrite
+    const doseTotal = doseTarget * weight; // mL/h, target total effluent (dose KDIGO)
+    const qdSplitPct = mode === 'cvvhdf' ? (parseFloat(document.getElementById('in-qd-split').value) || 0) : 0;
+    const qd = doseTotal * (qdSplitPct / 100); // mL/h, dialysat (CVVHDF only)
+    const ufTotal = doseTotal - qd; // mL/h, part convective à répartir en pré/post/PP
+    const ff = ffTarget / 100;
+    let pre = 0, post = 0, qsgMlH = 0;
+
+    if(anticoag === 'citrate'){
+      // PPS indexée au Qsg (fiche Regiocit), pas au poids : PPS = Qsg × k, k = Ct/(Cs-Ct)
+      const citrateStock = 18; // mmol/L, Regiocit
+      const k = citrateTarget / (citrateStock - citrateTarget);
+      // Résolution couplée de FF = UF/[Qsg(1-Hte)+pré×Hte] avec pré = Qsg×k :
+      // Qsg = (UF/FF) / [ (1-Hte) + k×Hte ]
+      const denom = (1 - hte) + k * hte;
+      qsgMlH = denom > 0 ? ((ufTotal - ppTarget) / ff) / denom : 0;
+      if(qsgMlH < 0 || !isFinite(qsgMlH)) qsgMlH = 0;
+      pre = qsgMlH * k;
+      post = Math.max(ufTotal - pre - ppTarget, 0);
+    } else {
+      if(predilStrategy === 'tiers_pre'){
+        pre = ufTotal / 3;
+        post = ufTotal - pre - ppTarget;
+      } else {
+        pre = 0;
+        post = ufTotal - ppTarget;
+      }
+      post = Math.max(post, 0);
+      const ufRealTmp = pre + post + ppTarget;
+      qsgMlH = ((ufRealTmp / ff) - (pre * hte)) / (1 - hte);
+      if(qsgMlH < 0 || !isFinite(qsgMlH)) qsgMlH = 0;
+    }
+    const qsgMlMn = qsgMlH / 60;
+    const ufReal = pre + post + ppTarget; // mL/h, part convective réelle (sert au calcul de FF)
+    // recompute realized FF for display (should match target)
+    const ffReal = ufReal / (qsgMlH*(1-hte) + pre*hte) * 100;
+
+    html += `<h2>Résultats — ${mode==='cvvh'?'CVVH':'CVVHDF'} <span class="tag ${anticoag==='citrate'?'citrate':(anticoag==='hnf'?'hnf':'')}">${anticoag==='citrate'?'Citrate':(anticoag==='hnf'?'HNF':'Sans anticoagulation')}</span></h2>
+    <div class="reslist">
+      <div class="res-card accent"><div class="k">Débit sang (Qsg)</div><div class="v">${fmt(qsgMlMn)}<span class="u">mL/mn</span></div></div>
+      ${mode==='cvvhdf' ? `<div class="res-card accent"><div class="k">Débit dialysat (Qd)</div><div class="v">${fmt(qd)}<span class="u">mL/h</span></div></div>` : ''}
+      <div class="res-card"><div class="k">Pré-dilution${anticoag==='citrate'?' (PPS citrate)':''}</div><div class="v">${fmt(pre)}<span class="u">mL/h</span></div></div>
+      <div class="res-card"><div class="k">Post-dilution</div><div class="v">${fmt(post)}<span class="u">mL/h</span></div></div>
+      <div class="res-card"><div class="k">Débit effluent total</div><div class="v">${fmt(ufReal+qd)}<span class="u">mL/h</span></div></div>
+      <div class="res-card ${ffReal>45?'danger':''}"><div class="k">FF réalisée</div><div class="v">${fmt(ffReal,1)}<span class="u">%</span></div></div>
+      <div class="res-card ${ppWarn?'danger':(ppCaution?'warn':'')}"><div class="k">Perte patient</div><div class="v">${fmt(ppTarget)}<span class="u">mL/h</span></div></div>
+    </div>
+    <p class="pedago" style="margin-top:.6rem;">
+      ${mode==='cvvhdf' ? `Dose totale = ${fmt(doseTotal)} mL/h, répartie ${fmt(qdSplitPct,0)}% dialysat / ${fmt(100-qdSplitPct,0)}% convection → Qd = ${fmt(qd)} mL/h ; part convective (pré+post+PP) = ${fmt(ufTotal)} mL/h.<br>` : ''}
+      ${anticoag==='citrate'
+        ? `Pré-dilution (PPS) = Qsg × [citrate]/(18−[citrate]) — indexée au débit sang, comme prescrit sur la fiche Regiocit, et non au poids. Avec Qsg = ${fmt(qsgMlMn)} mL/mn et cible ${fmt(citrateTarget,2)} mM : PPS = ${fmt(qsgMlH)} × ${fmt(citrateTarget/(18-citrateTarget),3)} = ${fmt(pre)} mL/h. Post-dilution = part convective visée − PPS − perte patient. La valeur de PPS reste une estimation à recaler sur celle réellement affichée par la machine une fois branchée (post = effluent − PPS réel).`
+        : (predilStrategy==='tiers_pre'
+            ? `Répartition 1/3 pré + 2/3 post : Pré-dilution = part convective / 3 ; Post-dilution = part convective − pré − perte patient.`
+            : `Répartition « tout en post » : Pré-dilution = 0 ; Post-dilution = part convective − perte patient.`)
+      }<br>
+      Qsg = [ UF/FF − pré×Hte/100 ] / (1−Hte/100) = [ ${fmt(ufReal)}/${fmt(ffTarget,0)}% − ${fmt(pre)}×${fmt(hte*100,0)}% ] / (1−${fmt(hte*100,0)}%) = ${fmt(qsgMlH)} mL/h → <b>${fmt(qsgMlMn)} mL/mn</b>
+    </p>`;
+
+    if(ppTarget > 0){
+      if(ppWarn){
+        html += `<div class="banner danger"><span class="ic">⚠️</span><span>Perte patient = ${fmt(ppWarnPerKg,2)} mL/kg/h — au-delà du seuil littérature (~1,75 mL/kg/h, analyse RENAL) associé à une surmortalité. À rediscuter selon la tolérance hémodynamique.</span></div>`;
+      } else if(ppCaution){
+        html += `<div class="banner warn"><span class="ic">⚠️</span><span>Perte patient = ${fmt(ppWarnPerKg,2)} mL/kg/h — dans la zone de vigilance (&gt; 1,0 mL/kg/h) rapportée par certaines séries récentes (AKI septique). À moduler selon la tolérance.</span></div>`;
+      }
+    }
+    if(anticoag!=='citrate' && predilStrategy==='tiers_pre' && pre > ufReal/3 + 1){
+      html += `<div class="banner warn"><span class="ic">⚠️</span><span>En HNF, la pré-dilution ne doit pas dépasser 1/3 du débit d'effluent (maximum).</span></div>`;
+    }
+  }
+
+  document.getElementById('results-panel').innerHTML = html;
+  renderSuggestion(anticoag, hyperk, document.getElementById('in-context').value, mode, platform);
+  recomputeVerif(weight, hte, ffTarget, mode, anticoag, citrateTarget);
+  syncNutritionCitrateCalc(true);
+}
+
+function recomputeVerif(weight, hte, ffTarget, mode, anticoag, citrateTarget){
+  const qsgMlMn = parseFloat(document.getElementById('in-verif-qsg').value) || 0;
+  const pre = parseFloat(document.getElementById('in-verif-pre').value) || 0;
+  const post = parseFloat(document.getElementById('in-verif-post').value) || 0;
+  const pp = parseFloat(document.getElementById('in-verif-pp').value) || 0;
+  const qsgMlH = qsgMlMn * 60;
+  const ufReal = pre + post + pp;
+  const denom = qsgMlH*(1-hte) + pre*hte;
+  const ffReal = denom > 0 ? (ufReal / denom) * 100 : NaN;
+  const ppPerKg = weight > 0 ? pp / weight : NaN;
+  // Clairance machine = [Qsg / (Qsg + pré)] × (pré + post + PP) — cf. Lexique
+  const clairanceMlH = (qsgMlH + pre) > 0 ? (qsgMlH / (qsgMlH + pre)) * ufReal : NaN;
+  const clairanceMlMn = clairanceMlH / 60;
+
+  let html = `<div class="reslist" style="margin-top:.8rem;">
+    <div class="res-card ${ffReal>45?'danger':(ffReal>30?'warn':'accent')}"><div class="k">FF actuellement en cours</div><div class="v">${fmt(ffReal,1)}<span class="u">%</span></div></div>
+    <div class="res-card accent"><div class="k">Clairance machine</div><div class="v">${fmt(clairanceMlMn,1)}<span class="u">mL/mn</span></div></div>
+    <div class="res-card"><div class="k">Débit effluent total</div><div class="v">${fmt(ufReal)}<span class="u">mL/h</span></div></div>
+    <div class="res-card"><div class="k">Perte patient</div><div class="v">${fmt(ppPerKg,2)}<span class="u">mL/kg/h</span></div></div>
+  </div>
+  <p class="pedago" style="margin-top:.5rem;">Clairance = [ Qsg / (Qsg + pré-dilution) ] × (pré-dilution + post-dilution + perte patient) — formule du guide (voir Lexique).</p>`;
+  if(isFinite(ffTarget) && isFinite(ffReal) && Math.abs(ffReal - ffTarget) > 5){
+    html += `<div class="banner warn"><span class="ic">⚠️</span><span>La FF réellement en cours (${fmt(ffReal,1)}%) s'écarte de plus de 5 points de la FF cible théorique (${fmt(ffTarget,0)}%) calculée plus haut — vérifier la cohérence des réglages.</span></div>`;
+  }
+  document.getElementById('verif-results').innerHTML = html;
+
+  if(anticoag==='citrate' && mode!=='hdi' && qsgMlMn > 0 && isFinite(ffReal)){
+    RX_STATE = { available:true, mode, qsgMlMn, ffPct:ffReal, citrateTarget, weight };
+  } else {
+    RX_STATE = { available:false };
+  }
+}
+
+function computeCitrateAdaptation(mode){
+  const isCvvhd = mode === 'cvvhd';
+  const pf = parseFloat(document.getElementById('in-ica-postfiltre').value);
+  const pt = parseFloat(document.getElementById('in-ica-patient').value);
+
+  document.getElementById('citrate-ca-starting').innerHTML = `
+    <div class="res-card accent"><div class="k">Citrate — réglage de départ</div><div class="v" style="font-size:1.05rem;">${isCvvhd?'4 mmol/L':'3 mmol/L'}</div></div>
+    <div class="res-card accent"><div class="k">Compensation calcique — réglage de départ</div><div class="v" style="font-size:1.05rem;">${isCvvhd?'1,7 mmol/L par L de dialysat effluent':'120 %'}</div></div>`;
+
+  let html = '';
+
+  if(!isNaN(pf)){
+    let d, alert=false, cible=false;
+    if(isCvvhd){
+      if(pf > 0.40){ d='+ 0,2 mmol/L'; alert=true; }
+      else if(pf >= 0.35){ d='+ 0,1 mmol/L'; }
+      else if(pf >= 0.25){ d='pas de changement'; cible=true; }
+      else if(pf >= 0.20){ d='− 0,1 mmol/L'; }
+      else { d='− 0,2 mmol/L'; alert=true; }
+    } else {
+      if(pf < 0.1){ d='− 0,4 mmol/L'; alert=true; }
+      else if(pf < 0.3){ d='− 0,2 mmol/L'; }
+      else if(pf <= 0.4){ d='pas de changement'; cible=true; }
+      else if(pf <= 0.5){ d='+ 0,2 mmol/L'; }
+      else { d='+ 0,4 mmol/L'; alert=true; }
+    }
+    html += `<div class="res-card ${alert?'danger':(cible?'accent':'warn')}"><div class="k">Citrate</div><div class="v" style="font-size:1.05rem;">${d}</div></div>`;
+    if(alert) html += `<div class="banner danger" style="margin-top:.5rem;"><span class="ic">⚠️</span><span>Calcémie post-filtre hors zone habituelle — prévenir le médecin.</span></div>`;
+  }
+
+  if(!isNaN(pt)){
+    let d, alert=false, cible=false;
+    if(isCvvhd){
+      if(pt > 1.35){ d='− 0,4 mmol/L (par L de dialysat effluent)'; alert=true; }
+      else if(pt >= 1.21){ d='− 0,2 mmol/L'; }
+      else if(pt >= 1.12){ d='pas de changement'; cible=true; }
+      else if(pt >= 1.00){ d='+ 0,2 mmol/L'; }
+      else { d='+ 0,4 mmol/L'; alert=true; }
+    } else {
+      if(pt < 0.85){ d="arrêt du citrate, maintenir l'EER"; alert=true; }
+      else if(pt < 0.90){ d='+ 20 %'; }
+      else if(pt < 1.00){ d='+ 10 %'; }
+      else if(pt < 1.10){ d='+ 5 %'; }
+      else if(pt <= 1.20){ d='pas de changement'; cible=true; }
+      else if(pt <= 1.30){ d='− 5 %'; }
+      else if(pt <= 1.40){ d='− 10 %'; }
+      else if(pt <= 1.50){ d='− 20 %'; alert=true; }
+      else { d='arrêt de la supplémentation'; alert=true; }
+    }
+    html += `<div class="res-card ${alert?'danger':(cible?'accent':'warn')}"><div class="k">Compensation calcique</div><div class="v" style="font-size:1.05rem;">${d}</div></div>`;
+    if(alert) html += `<div class="banner danger" style="margin-top:.5rem;"><span class="ic">⚠️</span><span>Calcémie systémique hors zone habituelle — prévenir le médecin / discuter avec le senior.</span></div>`;
+  }
+
+  document.getElementById('citrate-ca-result').innerHTML = html ? `<div class="reslist" style="margin-top:.8rem;">${html}</div>` : '';
+
+  const preConnectWarn = (!isNaN(pt) && pt < 1.1)
+    ? `<br><br>⚠️ <b>Avant tout branchement</b> (et non en cours de traitement) : si la calcémie ionisée patient est &lt; 1,1 mmol/L, corriger avant de débuter par <b>2 g de gluconate de calcium en IVD</b>, sur voie veineuse périphérique (VVP) ou centrale (VVC).`
+    : `<br><br><b>Avant tout branchement</b>, vérifier la calcémie ionisée patient : si &lt; 1,1 mmol/L, corriger avant de débuter par <b>2 g de gluconate de calcium en IVD</b>, sur voie veineuse périphérique (VVP) ou centrale (VVC).`;
+
+  document.getElementById('citrate-ca-protocol-note').innerHTML = (isCvvhd
+    ? "Tables d'adaptation CVVHD : protocole Ci-Ca (Fresenius) — cible iCa post-filtre 0,25–0,34 mM, cible iCa patient 1,12–1,20 mM."
+    : "Tables d'adaptation CVVH/CVVHDF (Prismaflex/PrisMax, Regiocit) : protocole du service — cible iCa post-filtre 0,3–0,4 mM, cible iCa patient 1,10–1,20 mM.") + preConnectWarn;
+}
+
+
+function renderSuggestion(anticoag, hyperk, context, mode, platform){
+  let membraneSug, soluteSug, note='';
+  const modeLabel = mode==='cvvh'?'CVVH':(mode==='cvvhdf'?'CVVHDF':(mode==='cvvhd'?'CVVHD':'HDI'));
+
+  if(context === 'rhabdo'){
+    if(platform === 'prismaflex'){
+      if(mode === 'cvvh'){
+        membraneSug = "ST 150 (standard)";
+        note = "Sur Prismaflex/PrisMax, l'EMiC2 n'est pas une option (filtre Fresenius, plateforme multiFiltrate uniquement). En convection pure, augmenter la <b>post-dilution</b> tout en augmentant le <b>Qsg en parallèle</b> pour garder la FF ≈ 20–25 % (préserve le coefficient de tamisage de la myoglobine, qui s'effondre sinon avec le colmatage). À noter : même à haut volume, la littérature montre une élimination souvent modeste avec un filtre standard — ne pas surestimer le bénéfice clinique de ce seul réglage.";
+      } else if(mode === 'cvvhd' || mode === 'cvvhdf'){
+        membraneSug = "ST 150 — envisager CytoSorb en série";
+        note = "Sur Prismaflex/PrisMax, seule la part convective de la CVVHDF apporte un peu d'épuration de la myoglobine : la diffusion épure très mal la myoglobine (molécule trop grosse pour un cut-off ~40 kDa), quel que soit le réglage. Sans accès à une membrane à cut-off moyen/haut (EMiC2, Theranova — hors Prismaflex), l'option réaliste est d'ajouter une cartouche <b>CytoSorb en série</b> : c'est exactement la stratégie « CVVHD-CS » testée dans l'essai ReplaceRhabdo (2025), avec des résultats meilleurs qu'un CVVH seul. Maximiser la post-dilution. Si la myoglobine est la priorité, la CVVHD Ci-Ca sur multiFiltrate avec EMiC2 est plus efficace.";
+      } else {
+        membraneSug = "ST 150 + CytoSorb en série, ou générateur d'HD classique si disponible";
+        note = "Sur Prismaflex/PrisMax, l'HDI reste limitée par le même cut-off qu'en continu. Si votre unité a accès à un générateur d'hémodialyse classique équipé d'un dialyseur cut-off moyen/haut (Theranova, septeX…), c'est l'option la plus efficace (clairances de 77–93 mL/mn rapportées, très supérieures au continu).";
+      }
+    } else if(platform === 'fresenius'){
+      if(mode === 'cvvh'){
+        membraneSug = "Ultraflux standard (ex. AV1000S) — pas d'EMiC2 en convection pure";
+        note = "Fresenius valide l'EMiC2 spécifiquement pour le <b>Ci-Ca CVVHD</b>, pas pour la convection pure. En CVVH, comme sur toute membrane standard, augmenter post-dilution et Qsg en parallèle (FF ≈ 20–25 %) reste l'option disponible, avec un bénéfice clinique probablement modeste.";
+      } else if(mode === 'cvvhd' || mode === 'cvvhdf'){
+        membraneSug = "EMiC 2 (Ultraflux)";
+        note = "C'est l'indication de référence de l'EMiC2 : validé par Fresenius pour le Ci-Ca CVVHD, avec la meilleure clairance de myoglobine/chaînes légères en mode diffusif parmi les options courantes, sans la perte albuminique importante des vrais high cut-off.";
+      } else {
+        membraneSug = "EMiC 2, ou dialyseur cut-off moyen/haut si générateur d'HD classique disponible";
+        note = "L'hémodialyse intermittente atteint de loin les meilleures clairances de myoglobine (77–93 mL/mn rapportés, très supérieures au continu) — à privilégier si l'hémodynamique le permet.";
+      }
+    } else { // autre / non précisé
+      if(mode === 'cvvh'){
+        membraneSug = "Membrane high-flux standard de votre plateforme";
+        note = "En convection pure, quelle que soit la membrane standard disponible, le principe reste le même : augmenter post-dilution et Qsg en parallèle pour garder la FF ≈ 20–25 % (préserve le coefficient de tamisage, qui s'effondre avec le colmatage). Le bénéfice clinique d'une membrane à cut-off moyen (type EMiC2/Theranova) reste supérieur si votre plateforme le permet.";
+      } else if(mode === 'cvvhd' || mode === 'cvvhdf'){
+        membraneSug = "Membrane à cut-off moyen si disponible (type EMiC2, Theranova) — sinon membrane standard";
+        note = "En mode diffusif, une membrane standard (~40 kDa avec SC 0,1) épure très mal la myoglobine quel que soit le réglage. Le gain le plus net vient d'un vrai changement de membrane vers un cut-off moyen (EMiC2, Theranova) ou de l'ajout d'une cartouche d'hémoadsorption (CytoSorb, montable sur tout circuit) en série.";
+      } else {
+        membraneSug = "Dialyseur cut-off moyen/haut si générateur d'HD classique disponible (Theranova, septeX…)";
+        note = "L'hémodialyse intermittente avec un tel dialyseur atteint de loin les meilleures clairances de myoglobine (77–93 mL/mn rapportés) — nettement supérieures à tout mode continu (8–10 mL/mn).";
+      }
+    }
+  } else if(context === 'septic'){
+    if(platform === 'prismaflex'){
+      membraneSug = "oXiris"; note = "Hémoadsorption pour choc septique (cytokines, endotoxines), compatible Prismaflex/PrisMax. CytoSorb (montable sur tout circuit, y compris avec une membrane ST150) est une alternative/complément en série. Prudence voire CI si TIH (héparine de surface).";
+    } else {
+      membraneSug = "CytoSorb en série (avec la membrane standard de votre plateforme)"; note = "L'équivalent direct de l'oXiris (membrane héparinée adsorbante) n'existe pas hors écosystème Prismaflex/PrisMax : le CytoSorb, montable sur n'importe quel circuit, est l'option d'hémoadsorption la plus universelle pour le choc septique.";
+    }
+  } else if(context === 'ci-citrate-ci-systemique'){
+    if(platform === 'prismaflex'){
+      membraneSug = "oXiris"; note = "Membrane héparinée en surface, utilisable sans anticoagulation systémique ni citrate. Prudence voire CI si TIH.";
+    } else {
+      membraneSug = "Aucun équivalent direct"; note = "Hors Prismaflex/PrisMax, pas d'équivalent direct à l'oXiris (membrane héparinée adsorbante). Les leviers restent indirects : maximiser la pré-dilution (réduit l'hémoconcentration intra-filtre), viser une FF basse, rincer régulièrement au NaCl, et accepter une durée de vie de filtre plus courte.";
+    }
+  } else {
+    membraneSug = platform === 'prismaflex' ? "ST 150 (standard)" : (platform === 'fresenius' ? "Ultraflux standard (ex. AV1000S)" : "Membrane high-flux standard de votre plateforme");
+    note = "Si épuration insuffisante malgré post-dilution appropriée, changer la membrane même si PTM/ΔP restent corrects.";
+  }
+
+  // Contexte "CI citrate + CI anticoagulation systémique" : le citrate est contre-indiqué par
+  // définition — on ne doit jamais suggérer un soluté citraté ici, quel que soit le réglage
+  // "Anticoagulation" laissé par ailleurs sur la fiche de prescription.
+  const citrateBarre = (context === 'ci-citrate-ci-systemique');
+
+  if(platform === 'fresenius'){
+    if(hyperk){
+      soluteSug = "multiBic sans potassium (K 0 mM)";
+    } else if(anticoag==='citrate' && !citrateBarre){
+      soluteSug = "Citrate de sodium 4 % (pompe dédiée) + Ci-Ca Dialysate K2/K4 + CaCl2 séparé";
+    } else {
+      soluteSug = "multiBic (K 2 ou 4 selon kaliémie)";
+    }
+  } else if(platform === 'prismaflex'){
+    if(hyperk){
+      soluteSug = "Hemosol B0 (K 0 mM)";
+    } else if(anticoag==='citrate' && !citrateBarre){
+      soluteSug = "Regiocit (PPS) + Phoxilium ou Biphozyl en post-dilution";
+    } else {
+      soluteSug = "Phoxilium ou Biphozyl";
+    }
+  } else { // autre / non précisé
+    if(hyperk){
+      soluteSug = "Solution sans potassium de votre plateforme (ex. Hemosol B0, multiBic sans K)";
+    } else if(anticoag==='citrate' && !citrateBarre){
+      soluteSug = "Solution citratée de votre plateforme (ex. Regiocit, citrate 4 % Ci-Ca, Prismocitrate) + soluté de réinjection/dialysat associé";
+    } else {
+      soluteSug = "Solution de réinjection/dialysat standard de votre plateforme";
+    }
+  }
+  document.getElementById('suggestion-box').innerHTML = `
+    <div class="reslist" style="margin-top:.6rem;">
+      <div class="res-card accent"><div class="k">Membrane — ${modeLabel}</div><div class="v" style="font-size:1rem;">${membraneSug}</div></div>
+      <div class="res-card accent"><div class="k">Soluté</div><div class="v" style="font-size:1rem;">${soluteSug}</div></div>
+    </div>
+    <p class="pedago">${note}${hyperk?' Relais rapide vers un soluté avec potassium dès correction de la kaliémie — le soluté entré en début de set ne peut être changé sans restituer le patient, et conditionne la compensation calcique calculée par la machine (citrate). Détail des solutés dans l\'onglet « Membranes & solutés ».':''}</p>
+    ${citrateBarre && anticoag==='citrate' ? `<div class="banner danger"><span class="ic">⛔</span><span>Le sélecteur « Anticoagulation » est resté sur « Citrate », mais ce contexte signifie que le citrate est contre-indiqué — le soluté suggéré ci-dessus l'exclut donc volontairement, quel que soit ce réglage.</span></div>` : ''}
+  `;
+}
+
+// ============================================================
+// BASES & LEXIQUE
+// ============================================================
+function renderBases(){
+  return `
+  <div class="panel">
+    <h2>Cathéter (KTD)</h2>
+    <p class="small">Canon de fusil réniforme. Ordre de préférence : <b>Jugulaire droite</b> (15 cm, 11–13F) &gt; <b>Fémorale</b> (25 cm, 13–15F) &gt; <b>Jugulaire gauche</b> (20 cm, 11–13F).</p>
+    <p class="small">Pas de sous-clavière sauf dernier recours (≈ 40 % de sténoses, préjudiciable si FAV ultérieure). Jamais d'inversion des voies (sauf peut-être à 5h de vie du KT, quelques heures seulement) : recirculation ↑ (30 %), risque embolique.</p>
+    <p class="small mb0">Test de perméabilité des deux voies avant chaque branchement.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Contre-indications au citrate</h2>
+    <div class="banner danger">
+      <span class="ic">⛔</span>
+      <span>
+        <b>Faillite du cycle de Krebs :</b> insuffisance hépatocellulaire sévère (surtout si hypoglycémies ++), lactate &gt; 6 mM ou ne s'améliorant pas, intoxication metformine ou paracétamol, syndrome de PRIS.<br>
+        <b>Hypercapnie non contrôlée.</b>
+      </span>
+    </div>
+    <p class="hint">Détail des mécanismes (pourquoi ces situations bloquent le métabolisme du citrate) dans l'onglet « Citrate ».</p>
+  </div>
+
+  <div class="panel">
+    <h2>Surveillance</h2>
+    <div class="table-scroll"><table style="min-width:480px;">
+      <tr><th>Paramètre</th><th>Rythme</th></tr>
+      <tr><td>GDS machine et patient</td><td>Toutes les 30 mn jusqu'à stabilité (3–4h), puis toutes les 6h à l'équilibre</td></tr>
+      <tr><td>Ionogramme plasmatique</td><td>≥ 1/jour</td></tr>
+      <tr><td>Ratio Ca<sub>tot</sub>/Ca<sub>i</sub> (&lt; 2,5)</td><td>1/jour — rapproché à /4h si lactatémie ne baisse pas ou insuffisance hépatocellulaire</td></tr>
+    </table></div>
+    <p class="hint">Prudence si le ratio reste &lt; 2,5 mais augmente, ou si Ca<sub>tot</sub> &gt; 3 mM, ou compensation calcique &gt; 130 %.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Lexique</h2>
+    <p class="hint">Cliquez sur un terme pour afficher sa définition.</p>
+    ${LEXIQUE.map(l => `
+    <details class="acc">
+      <summary>${l.terme}</summary>
+      <div class="acc-body">${l.def}${l.formule ? `<span class="formula">${l.formule.replace(/\n/g,'<br>')}</span>`:''}</div>
+    </details>`).join('')}
+  </div>
+  `;
+}
+
+// ============================================================
+// DEMARRAGE & SEVRAGE
+// ============================================================
+function renderSevrage(){
+  return `
+  <div class="panel">
+    <h2>Avant le branchement</h2>
+    <p class="small">Calcémie ionisée <b>normale</b> avant branchement obligatoire (indispensable si citrate). Deux personnes nécessaires ; médecin présent au premier branchement. Test de perméabilité des deux voies du cathéter.</p>
+    <p class="small mb0">Pas de convection au démarrage (ni substitution ni perte patient) — Qsg 80 mL/mn, puis monter par paliers de 20 jusqu'à la cible. En hémofiltration : démarrer la convection une fois le Qsg cible atteint, pour éviter l'hémoconcentration dans le filtre.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Quand démarrer l'EER</h2>
+    <div class="banner info"><span class="ic">▶️</span><span>Ne pas trop attendre les complications aiguës menaçantes : hyperkaliémie menaçante, acidose sévère, OAP réfractaire…</span></div>
+    <p class="hint">Les essais randomisés récents (AKIKI, STARRT-AKI, AKIKI-2 — détail dans l'onglet Repères littérature) montrent qu'une stratégie d'attente guidée par ces critères classiques n'est pas associée à une surmortalité par rapport à une initiation plus précoce.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Critères de sevrage / arrêt</h2>
+    <div class="banner info">
+      <span class="ic">⏹️</span>
+      <span>
+        <b>Diurèse</b> &gt; 400–500 mL/j sans diurétique, ou &gt; 2 L/j avec diurétique<br>
+        <b>Indice d'urée urinaire</b> &gt; 1,35 mmol/kg/j<br>
+        <b>Clairance mesurée</b> &gt; 12 mL/mn<br>
+        <b>Créatininurie</b> &gt; 5,2 mmol/j
+      </span>
+    </div>
+    <p class="hint">Un seul critère présent suffit à discuter l'arrêt — à mettre en balance avec le contexte clinique global (reprise de diurèse récente vs ancienne, trajectoire, autres défaillances). Penser à doser les antibiotiques restants et à les repasser en IVSE si possible avant l'arrêt.</p>
+  </div>
+  `;
+}
+
+// ============================================================
+// MEMBRANES & SOLUTES
+// ============================================================
+function renderMembranes(){
+  const roleLabel = { reinjection:"Réinjection (CVVH)", dialysat:"Dialysat (CVVHD/HDI)", citrate:"Citrate (anticoagulant)" };
+  const machineGroups = [
+    { machine:"Prismaflex / PrisMax", sub:"Baxter / Vantive" },
+    { machine:"Fresenius multiFiltrate", sub:"multiFiltrate / multiFiltratePRO" }
+  ];
+  const membraneOrder = ["Prismaflex / PrisMax", "Fresenius multiFiltrate", "Générateur d'hémodialyse classique"];
+
+  const soluteTableFor = (machine, role) => {
+    const rows = SOLUTES.filter(s => s.machine===machine && s.roles && s.roles.includes(role));
+    if(!rows.length) return '';
+    return `
+    <h3>${roleLabel[role]}</h3>
+    <div class="table-scroll"><table style="min-width:680px;">
+      <tr><th>Soluté</th><th>K</th><th>Na</th><th>Ca</th><th>Mg</th><th>Cl</th><th>P</th><th>HCO3</th><th>SID</th></tr>
+      ${rows.map(s=>`<tr>
+        <td><b>${s.nom}</b></td>
+        <td class="num">${s.K ?? '—'}</td>
+        <td class="num">${s.Na ?? '—'}</td>
+        <td class="num">${s.Ca ?? '—'}</td>
+        <td class="num">${s.Mg ?? '—'}</td>
+        <td class="num">${s.Cl ?? '—'}</td>
+        <td class="num">${s.P ?? '—'}</td>
+        <td class="num">${s.HCO3 ?? '—'}${s.citrate?` (cit. ${s.citrate}${s.citricAcid?`+ac.cit.${s.citricAcid}`:''})`:''}</td>
+        <td class="num">${s.SID ?? '—'}</td>
+      </tr>`).join('')}
+    </table></div>`;
+  };
+
+  return `
+  <div class="panel">
+    <h2>Catégories de membranes — clarifier la terminologie</h2>
+    <p class="hint">Les termes « high-flux », « medium cut-off » et « high cut-off » sont souvent utilisés de façon imprécise dans la littérature. Voici les bornes retenues ici, du moins perméable au plus perméable :</p>
+    ${CUTOFF_CATEGORIES.map(c=>`
+    <div class="discord ok" style="border-left-color: var(--teal);">
+      <div class="title">${c.nom} <span class="hint" style="display:inline; margin-left:.4rem;">${c.bornes}</span></div>
+      <p>${c.def}</p>
+    </div>`).join('')}
+  </div>
+
+  ${membraneOrder.map(machine => {
+    const rows = MEMBRANES.filter(m=>m.machine===machine).sort((a,b)=>a.cutoffKda-b.cutoffKda);
+    if(!rows.length) return '';
+    return `
+  <div class="panel">
+    <h2>Membranes — ${machine}</h2>
+    <div class="table-scroll"><table style="min-width:640px;">
+      <tr><th>Membrane</th><th>Catégorie</th><th>Cut-off</th></tr>
+      ${rows.map(m=>`<tr><td><b>${m.nom}</b></td><td>${m.type}</td><td class="num">${m.cutoff}</td></tr>`).join('')}
+    </table></div>
+    <div style="margin-top:1rem;">
+      ${rows.map(m=>`<details class="acc"><summary>${m.nom}</summary><div class="acc-body"><p class="hint" style="margin:0 0 .5rem;">${m.tech} · ${m.surface}</p>${m.detail}</div></details>`).join('')}
+    </div>
+  </div>`;
+  }).join('')}
+  <div class="banner info"><span class="ic">ℹ️</span><span>Le CytoSorb apparaît dans les deux tableaux ci-dessus : c'est la seule cartouche universelle, montable en série sur n'importe quel circuit. Aucune autre membrane n'est interchangeable entre les deux écosystèmes (poches/cassettes propriétaires).</span></div>
+
+  ${machineGroups.map(g => `
+  <div class="panel">
+    <h2>Solutés — ${g.machine} <span class="hint" style="display:inline; margin-left:.4rem;">${g.sub}</span></h2>
+    ${soluteTableFor(g.machine, 'reinjection')}
+    ${soluteTableFor(g.machine, 'dialysat')}
+    ${soluteTableFor(g.machine, 'citrate')}
+    <p class="hint" style="margin-top:.8rem;">Valeurs en mM. SID = Na+K+Ca+Mg−Cl (le citrate n'est volontairement pas soustrait — voir onglet Citrate pour pourquoi cela compte).</p>
+    <div class="banner warn" style="margin-top:.6rem;"><span class="ic">⚠️</span><span>Le soluté entré dans la machine en début de set ne peut être modifié en cours de traitement : il faut restituer pour en changer — important car la machine en tient compte pour adapter la compensation calcique (citrate).</span></div>
+    <div style="margin-top:1rem;">
+      ${SOLUTES.filter(s=>s.machine===g.machine).map(s=>`<details class="acc"><summary>${s.nom}</summary><div class="acc-body">${s.usage}</div></details>`).join('')}
+    </div>
+  </div>
+  `).join('')}
+  `;
+}
+
+// ============================================================
+// CITRATE
+// ============================================================
+function renderCitrate(){
+  return `
+  <details class="chapter" open>
+    <summary>Cours</summary>
+    <div class="chapter-body">
+  <div class="panel">
+    <h2>Principe de l'anticoagulation régionale au citrate</h2>
+    <p class="small">Le citrate est un <b>chélateur du calcium</b> (et du magnésium). Deux citrates trisodiques libèrent 6 Na⁺ et récupèrent 3 Ca²⁺ pour former un complexe citrate-calcium, ce qui abaisse localement la calcémie ionisée dans le circuit et bloque la cascade de la coagulation <i>uniquement dans le filtre</i> — d'où le caractère « régional » de l'anticoagulation, sans effet systémique si bien conduite.</p>
+    <p class="small">Le citrate est administré en <b>pré-dilution</b>, sur la PPS (Pré-Pompe Sang). Sur Prismaflex/PrisMax, toujours prescrire le citrate sur la PPS et régler la pré-dilution classique à 0 %, sinon la machine utilise la même poche pour la pré- et la post-dilution.</p>
+    <p class="small">40 à 60 % des complexes citrate-calcium sont épurés lors de leur passage à travers la membrane — le reste rejoint la circulation systémique et doit être compensé.</p>
+    <h3>Métabolisme</h3>
+    <p class="small">Foie (60 %), muscle (30 %), rein (10 %). Le citrate s'accumule dans toute situation où le cycle de Krebs est ralenti.</p>
+    <h3>Contre-indications à retenir</h3>
+    <div class="banner danger"><span class="ic">⛔</span><span><b>Metformine</b> (en intoxication, pas en prise régulière) : inhibe le complexe I de la chaîne mitochondriale. <b>PRIS</b> (Propofol-Related Infusion Syndrome) : inhibe les complexes II et IV. <b>Paracétamol</b> (intoxication) : insuffisance hépatique aiguë sévère, inhibition de la chaîne respiratoire mitochondriale (complexe non identifié). <b>Hypercapnie non contrôlée</b>, <b>insuffisance hépatocellulaire sévère</b>, <b>lactate &gt; 6 mM</b> ou ne s'améliorant pas.</span></div>
+  </div>
+
+  <div class="panel">
+    <h2>Pour aller plus loin — l'approche de Stewart et le SID</h2>
+    <p class="small">L'approche traditionnelle (Henderson-Hasselbalch) explique le pH par le couple HCO3⁻/CO2. L'approche de Stewart (1981), plus utile pour comprendre les désordres liés au citrate ou aux solutés de réanimation, part d'un autre principe : le pH n'est pas directement piloté par le HCO3⁻, mais par trois variables réellement <b>indépendantes</b> — le HCO3⁻ et le pH n'étant que des variables <b>dépendantes</b>, qui s'ajustent en conséquence.</p>
+    <div id="svg-stewart-vars" style="margin:1rem 0;">
+      <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:560px; height:auto; display:block; margin:0 auto;">
+        <rect x="10" y="20" width="150" height="60" rx="8" fill="#173135" stroke="#2ea89a" stroke-width="1.5"/>
+        <text x="85" y="45" text-anchor="middle" fill="#4fd0c0" font-size="16" font-family="monospace" font-weight="bold">SID</text>
+        <text x="85" y="65" text-anchor="middle" fill="#9db3b1" font-size="10">Na+K+Ca+Mg−Cl−lact.</text>
+
+        <rect x="245" y="20" width="150" height="60" rx="8" fill="#173135" stroke="#2ea89a" stroke-width="1.5"/>
+        <text x="320" y="45" text-anchor="middle" fill="#4fd0c0" font-size="16" font-family="monospace" font-weight="bold">PCO2</text>
+        <text x="320" y="65" text-anchor="middle" fill="#9db3b1" font-size="10">pression partielle en CO2</text>
+
+        <rect x="480" y="20" width="150" height="60" rx="8" fill="#173135" stroke="#2ea89a" stroke-width="1.5"/>
+        <text x="555" y="45" text-anchor="middle" fill="#4fd0c0" font-size="16" font-family="monospace" font-weight="bold">Atot</text>
+        <text x="555" y="65" text-anchor="middle" fill="#9db3b1" font-size="10">albumine + phosphate</text>
+
+        <text x="320" y="105" text-anchor="middle" fill="#6f8886" font-size="11">variables indépendantes</text>
+
+        <line x1="85" y1="80" x2="300" y2="150" stroke="#d9a441" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="320" y1="80" x2="320" y2="150" stroke="#d9a441" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="555" y1="80" x2="340" y2="150" stroke="#d9a441" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#d9a441"/>
+          </marker>
+        </defs>
+
+        <rect x="195" y="155" width="250" height="55" rx="8" fill="#12262a" stroke="#d9a441" stroke-width="1.5"/>
+        <text x="320" y="180" text-anchor="middle" fill="#f0d9ab" font-size="15" font-family="monospace" font-weight="bold">pH · [H+] · HCO3−</text>
+        <text x="320" y="198" text-anchor="middle" fill="#9db3b1" font-size="10">variables dépendantes</text>
+      </svg>
+    </div>
+    <p class="small">Les trois variables indépendantes :</p>
+    <ul>
+      <li class="small"><b>SID (Strong Ion Difference)</b> — différence entre cations et anions forts (totalement dissociés) : SID = (Na + K + Ca + Mg) − (Cl + lactate). Physiologique ≈ 39–42 mEq/L. Une baisse du SID acidifie ; une hausse alcalinise.</li>
+      <li class="small"><b>PCO2</b> — comme dans l'approche classique.</li>
+      <li class="small"><b>A<sub>tot</sub></b> — concentration totale des acides faibles non volatils, essentiellement l'albumine et le phosphate.</li>
+    </ul>
+    <p class="small">Le principe d'électroneutralité impose que la somme des charges positives égale la somme des charges négatives dans le plasma. C'est ce qui permet de représenter visuellement les ions sous forme de deux colonnes (cations à gauche, anions à droite) de même hauteur totale — un « diagramme de Gamble » :</p>
+    <div id="svg-gamblegram" style="margin:1rem 0;">
+      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:400px; height:auto; display:block; margin:0 auto;">
+        <text x="100" y="20" text-anchor="middle" fill="#9db3b1" font-size="12">Cations</text>
+        <text x="300" y="20" text-anchor="middle" fill="#9db3b1" font-size="12">Anions</text>
+
+        <rect x="55" y="30" width="90" height="150" fill="#2ea89a" opacity="0.85"/>
+        <text x="100" y="110" text-anchor="middle" fill="#052322" font-size="12" font-weight="bold">Na⁺ (140)</text>
+
+        <rect x="55" y="180" width="90" height="10" fill="#4fd0c0"/>
+        <rect x="55" y="190" width="90" height="8" fill="#5b8fd9"/>
+        <rect x="55" y="198" width="90" height="6" fill="#b98cd6"/>
+        <text x="100" y="215" text-anchor="middle" fill="#9db3b1" font-size="9">K, Ca, Mg</text>
+
+        <rect x="255" y="30" width="90" height="120" fill="#d9634a" opacity="0.85"/>
+        <text x="300" y="95" text-anchor="middle" fill="#2a0d08" font-size="12" font-weight="bold">Cl⁻ (104)</text>
+
+        <rect x="255" y="150" width="90" height="30" fill="#d9a441" opacity="0.9"/>
+        <text x="300" y="169" text-anchor="middle" fill="#2a1f08" font-size="11" font-weight="bold">HCO3⁻ (24)</text>
+
+        <rect x="255" y="180" width="90" height="16" fill="#e8f1f0" opacity="0.85"/>
+        <text x="300" y="192" text-anchor="middle" fill="#12262a" font-size="9">Atot (albumine, P)</text>
+
+        <rect x="255" y="196" width="90" height="8" fill="#9db3b1"/>
+        <text x="300" y="215" text-anchor="middle" fill="#9db3b1" font-size="9">anions indosés</text>
+
+        <line x1="145" y1="204" x2="255" y2="204" stroke="#6f8886" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="200" y="245" text-anchor="middle" fill="#4fd0c0" font-size="11" font-family="monospace">SID = hauteur Na (+K,Ca,Mg) − hauteur Cl</text>
+        <text x="200" y="262" text-anchor="middle" fill="#9db3b1" font-size="9">Le reste (HCO3, Atot, anions indosés) comble l'écart pour l'électroneutralité</text>
+      </svg>
+    </div>
+    <p class="small">Ce diagramme aide à comprendre plusieurs situations rencontrées en EER :</p>
+    <ul>
+      <li class="small">Une perfusion de NaCl 0,9 % (Cl aussi concentré que le Na, donc SID = 0 dans la poche) dilue le SID plasmatique → <b>acidose hyperchlorémique de dilution</b>.</li>
+      <li class="small">Le citrate métabolisé libère des charges Na⁺ sans Cl⁻ correspondant → <b>augmente le SID</b> → tendance à l'alcalose si le citrate est en excès (cf. onglet Complications du citrate).</li>
+      <li class="small">Une hypoalbuminémie sévère (A<sub>tot</sub> bas) <b>alcalinise</b> à SID constant — l'albumine étant un acide faible, sa raréfaction lève une part de l'acidité qu'elle apportait.</li>
+    </ul>
+    <p class="hint">Sources : Stewart PA, Can J Physiol Pharmacol 1983 ; Kellum JA, Crit Care 2000 ; LITFL — Strong Ion Difference (litfl.com).</p>
+  </div>
+    </div>
+  </details>
+
+  <details class="chapter">
+    <summary>Gestion</summary>
+    <div class="chapter-body">
+  <div class="panel">
+    <h2>Le carré calcium — ne pas confondre les deux calcémies</h2>
+    <div class="grid2">
+      <div>
+        <h3>Anticoagulation</h3>
+        <p class="small">Pilotée sur la <b>calcémie ionisée machine (post-filtre)</b>. Cible <b>0,3 mM</b> (0,25–0,35). Reflète l'efficacité de la chélation du calcium par le citrate dans le circuit.</p>
+      </div>
+      <div>
+        <h3>Compensation calcique</h3>
+        <p class="small">Pilotée sur la <b>calcémie ionisée patient (systémique)</b>. Objectif <b>1,1–1,2 mM</b>. Compense les complexes citrate-calcium éliminés dans l'effluent (40–60 %) — apportée par une seringue de CaCl₂ pur, connectée au plus près du patient sur une voie dédiée.</p>
+      </div>
+    </div>
+    <p class="hint">Réglage : on programme un pourcentage, et la machine adapte le débit en fonction du soluté de substitution utilisé. Démarrer à 110–120 % pour éviter la chute liée au délai de relargage du calcium complexé, puis adapter selon la calcémie ionisée patient.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Adaptations selon le mode d'EER</h2>
+    <table>
+      <tr><th>Mode</th><th>Machine · citrate</th><th>Cible [citrate] initiale</th><th>Compensation calcique initiale</th></tr>
+      <tr><td>CVVH / CVVHDF</td><td>Prismaflex/PrisMax · Regiocit 18 mM en PBP</td><td class="num">2,5 – 3 mM</td><td class="num">110 – 120 %</td></tr>
+      <tr><td>CVVHD</td><td>multiFiltrate · citrate 4 % (Ci-Ca)</td><td class="num">3,8 – 4,1 mM</td><td class="num">1,7 – 1,9 mM</td></tr>
+    </table>
+    <p class="small">En CVVH/CVVHDF, la pré-dilution citratée (PPS) participe directement au débit convectif — augmenter la cible [citrate] revient donc aussi à augmenter la part de pré-dilution dans la FF. En CVVHD, la diffusion assure l'essentiel de la clairance et la cible [citrate] peut être montée plus haut sans le même impact sur la FF, ce qui explique la cible initiale plus élevée pour ce mode.</p>
+    <p class="hint">Le calculateur de l'onglet « Prescription » propose 3 mM en CVVH/CVVHDF et 4 mM en CVVHD. Pourquoi la CVVHD n'est pas faite sur Prismaflex : voir l'onglet Repères littérature.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Ce que dit vraiment la littérature sur le lien iCa post-filtre / anticoagulation</h2>
+    <p class="small">Le guide (comme la plupart des protocoles) présente la calcémie ionisée post-filtre comme un reflet direct et fiable de l'anticoagulation dans le circuit. La figure classique reliant iCa post-filtre et temps de coagulation activé (ACT) est protégée par le droit d'auteur des ouvrages qui la publient — nous ne pouvons pas la reproduire ici. Le tableau ci-dessous résume plutôt ce que montrent les études publiées sur cette relation, qui est plus nuancée qu'il n'y paraît :</p>
+    <div class="table-scroll"><table style="min-width:560px;">
+      <tr><th>Étude</th><th>Design</th><th>Résultat</th></tr>
+      <tr><td>Kreuzer et al., 2010 (pédiatrique)</td><td>Corrélation iCa post-filtre / ACT</td><td class="small">iCa post-filtre ≤ 0,30 mmol/L prédit un ACT &gt; 120 s avec une sensibilité élevée — c'est l'origine du seuil classique de 0,30 mmol/L.</td></tr>
+      <tr><td>Khadzhynov et al., 2020 (rétrospectif, 1070 patients)</td><td>iCa post-filtre cible 0,25–0,35 mmol/L, citrate 4 mM</td><td class="small">Aucune corrélation forte retrouvée entre l'iCa post-filtre et la durée de vie du filtre jusqu'au colmatage.</td></tr>
+      <tr><td>NPC trial, 2023 (Clin Kidney J)</td><td>Monitorage standard vs absence de monitorage de l'iCa post-filtre</td><td class="small">Durée de vie du filtre et incidence du colmatage similaires dans les deux groupes.</td></tr>
+      <tr><td>Ca-CIBLE / étude avant-après, Pitié-Salpêtrière, 2023</td><td>Cible iCa post-filtre 0,25–0,35 vs 0,30–0,40 mmol/L</td><td class="small">Élargir la cible (donc réduire l'exposition au citrate) n'a pas raccourci la durée de vie du filtre.</td></tr>
+    </table></div>
+    <p class="hint">Message pratique : l'iCa post-filtre reste un outil de titration commode et largement utilisé pour standardiser la dose de citrate, mais son lien direct avec le risque réel de coagulation du filtre est plus faible que ne le suggère l'enseignement classique — la durée de vie du filtre dépend aussi de la FF, de la membrane, et du terrain pro-coagulant du patient.</p>
+  </div>
+    </div>
+  </details>
+
+  <details class="chapter">
+    <summary>Complications métaboliques</summary>
+    <div class="chapter-body">
+  <div class="panel">
+    <h2>Complications métaboliques liées au citrate</h2>
+    <p class="small">Alcalose métabolique, accumulation/intoxication, anomalies de la compensation calcique : voir l'onglet dédié <b>« Complications du citrate »</b> pour les mécanismes, les signes cliniques et la conduite à tenir pas à pas.</p>
+  </div>
+    </div>
+  </details>
+  `;
+}
+
+// ============================================================
+// ALARMES
+// ============================================================
+// ============================================================
+// COMPLICATIONS DU CITRATE
+// ============================================================
+function renderComplicationsCitrate(){
+  return `
+  <div class="banner info"><span class="ic">🧪</span><span>Regroupe les complications métaboliques et le pilotage de la compensation calcique liés à l'anticoagulation citrate. Pour les alarmes machine/circuit (PTM, ΔP, alarme non comprise), voir l'onglet « Alarmes ».</span></div>
+
+  ${CITRATE_COMPLICATIONS.map(a => `
+  <div class="algo">
+    <div class="algo-head">${a.titre}</div>
+    <div class="algo-body">
+      ${a.steps.map((s,i)=>`<div class="step"><div class="num">${i+1}</div><div class="txt">${s}</div></div>`).join('')}
+    </div>
+  </div>`).join('')}
+
+  <div class="panel">
+    <h2>Surcharge (« overload ») vs accumulation — ne pas confondre</h2>
+    <div class="grid2">
+      <div class="discord ok" style="border-left-color: var(--amber);">
+        <div class="title">Surcharge / overload <span class="hint" style="display:inline">(≈ 2,5 % des cas)</span></div>
+        <p>Métabolisme du citrate <b>intact</b> : c'est juste un apport trop généreux par rapport aux besoins. Se traduit par une alcalose métabolique (charge en Na). Processus bénin, se corrige simplement en réduisant l'apport de citrate — pas besoin d'arrêter l'anticoagulation.</p>
+      </div>
+      <div class="discord" style="border-left-color: var(--red);">
+        <div class="title">Accumulation / intoxication <span class="hint" style="display:inline">(≈ 0,7 % des cas)</span></div>
+        <p>Métabolisme du citrate <b>défaillant</b> (cycle de Krebs ralenti). Plus grave : signes cliniques possibles (tétanie, convulsions, hypotension, troubles du rythme), ratio Ca<sub>tot</sub>/Ca<sub>i</sub> &gt; 2,5. Impose l'arrêt du citrate, en poursuivant l'EER.</p>
+      </div>
+    </div>
+    <p class="hint">Distinction proposée par Schwarzer et al. (Crit Care 2017) — la confusion entre ces deux entités est identifiée par les auteurs comme une source fréquente d'erreurs de prise en charge au lit du patient.</p>
+  </div>
+  `;
+}
+
+function renderAlarmes(){
+  return `
+  <div class="banner warn"><span class="ic">⚠️</span><span>Devant toute alarme non comprise ou interruption machine : <b>régime de sécurité</b> immédiat (Qsg 50–80 mL/mn, arrêt de toute convection), le temps de comprendre. Maximum 2 by-pass d'alarme.</span></div>
+
+  ${ALARMES.map(a => `
+  <div class="algo">
+    <div class="algo-head">${a.titre}</div>
+    <div class="algo-body">
+      ${a.steps.map((s,i)=>`<div class="step"><div class="num">${i+1}</div><div class="txt">${s}</div></div>`).join('')}
+    </div>
+  </div>`).join('')}
+
+  <div class="banner info"><span class="ic">ℹ️</span><span>Alcalose métabolique, anomalies de la compensation calcique, accumulation/intoxication au citrate : ces situations relèvent de l'onglet dédié <b>« Complications du citrate »</b>, pas des alarmes machine ci-dessus.</span></div>
+
+  <div class="panel">
+    <h2>PTM vs ΔP — ne pas confondre</h2>
+    <div class="grid2">
+      <div>
+        <h3>PTM (pression transmembranaire)</h3>
+        <div class="formula-box" style="font-size:.85rem;">PTM = (P<sub>pré-filtre</sub> + P<sub>veineuse</sub>)/2 − P<sub>effluent</sub></div>
+        <p class="small">Colmatage (clogging) : dépôts de fibrine/protéines/éléments figurés dans les pores → clairance diminuée → défaillance <b>fonctionnelle</b>.</p>
+      </div>
+      <div>
+        <h3>ΔP (perte de charge)</h3>
+        <div class="formula-box" style="font-size:.85rem;">ΔP = P<sub>pré-filtre</sub> − P<sub>veineuse</sub></div>
+        <p class="small">Thrombose (clotting) : obstruction des capillaires par des caillots (regarder la face veineuse) → circulation altérée → défaillance <b>mécanique</b>. Vigilance si +30 mmHg en 4h : risque de thrombose brutale.</p>
+      </div>
+    </div>
+  </div>
+  `;
+}
+
+// ============================================================
+// NUTRITION & EER
+// ============================================================
+function renderNutrition(){
+  const phaseBtns = Object.entries(NUT_PHASES).map(([k,p])=>`<button data-v="${k}" class="${NUT_PHASE_STATE.phaseKey===k?'on':''}">${p.short}</button>`).join('');
+  const renalBtns = Object.entries(NUT_RENAL).map(([k,r])=>`<button data-v="${k}" class="${NUT_PHASE_STATE.renal===k?'on':''}">${r.label}</button>`).join('');
+  return `
+
+  <div class="panel">
+    <h2>Cibles caloriques et protéiques sous EER</h2>
+    <div class="banner info"><span class="ic">ℹ️</span><span>Protocole NAR 2026 / RFE SFAR/HAS 2026 : les cibles sont fixées par la <b>phase clinique</b>. L'EER ne modifie la cible protéique qu'en <b>réhabilitation</b> (compensation des pertes de l'épuration).</span></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Phase</th><th>kcal/kg/j (apports totaux)</th><th>Protéines g/kg/j</th></tr></thead>
+      <tbody>
+        <tr><td><b>Choc / DMV</b></td><td>≤ 10</td><td>≤ 0,4</td></tr>
+        <tr><td><b>Stabilisation</b></td><td>≤ 20</td><td>≤ 0,9</td></tr>
+        <tr><td><b>Réhabilitation</b></td><td>20–25</td><td>1,2–1,5 · <b>EERc ou HDI : 1,5</b> · IRenA sans EER : 0,9</td></tr>
+        <tr><td><b>Post-opératoire</b></td><td>20–25</td><td>1,0–1,3</td></tr>
+      </tbody>
+    </table></div>
+    <p class="pedago">En choc et en stabilisation, ce sont des <b>plafonds</b> qui incluent les apports non nutritionnels (citrate, propofol, glucose) : le citrate de l'EER compte donc dans le plafond. En IRenA sans EER, pas de bénéfice démontré d'apports protéiques plus élevés. Poids nutritionnel : poids réel sec (antérieur à l'épisode) si IMC ≤ 30, poids ajusté si IMC &gt; 30.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Micronutriments</h2>
+    <p class="small"><b>Pertes liées à l'EER :</b> ${NUTRITION.pertes}</p>
+    <h3>Supplémentation spécifique EERc</h3>
+    <div class="reslist">
+      ${NUTRITION.eerc.map(m=>`<div class="res-card accent"><div class="k">${m.nom}</div><div class="v" style="font-size:1.05rem;">${m.dose}</div></div>`).join('')}
+    </div>
+    <p class="small" style="margin-top:.6rem;">${NUTRITION.dosages}</p>
+    <div class="pedago">
+      <h3>Pour comparaison — routine hors EER (IVL 2 h)</h3>
+      <ul>${NUTRITION.routine.map(m=>`<li class="small"><b>${m.nom}</b> ${m.dose} — ${m.condition}</li>`).join('')}</ul>
+      <h3>Autres traitements à risque de carence fréquents chez ces patients</h3>
+      <ul>${NUTRITION.autresRisques.map(r=>`<li class="small"><b>${r.therapie}</b> : ${r.risque}</li>`).join('')}</ul>
+      <p class="small">Insuffisance rénale chronique : déficit fréquent en vitamine D ; risque d'accumulation du sélénium en cas de supplémentation prolongée à forte dose (guide EER).</p>
+    </div>
+  </div>
+
+  <div class="panel" id="nut-citrate-calc-panel">
+    <h2>Bilan calorique — cible, apports non nutritionnels, nutrition à prescrire</h2>
+    <div class="banner info" id="nut-citrate-source"></div>
+
+    <h3>Poids nutritionnel</h3>
+    <div class="grid3">
+      <label class="field">
+        <span class="lbl">Taille <span class="unit">cm</span></span>
+        <input type="number" id="in-nut-height" min="0" step="1" value="170">
+      </label>
+      <label class="field">
+        <span class="lbl">Poids réel sec <span class="unit">kg</span></span>
+        <input type="number" id="in-nut-weight" min="0" step="0.5">
+      </label>
+    </div>
+    <div class="reslist" id="nut-weight-result"></div>
+
+    <h3 style="margin-top:1.2rem;">Phase clinique</h3>
+    <div class="seg" id="seg-nut-phase">${phaseBtns}</div>
+    <h3 style="margin-top:.8rem;">Fonction rénale</h3>
+    <div class="seg" id="seg-nut-renal">${renalBtns}</div>
+    <div id="nut-phase-extra"></div>
+    <div class="reslist" id="nut-phase-target" style="margin-top:.6rem;"></div>
+
+    <h3 style="margin-top:1.2rem;">Citrate (EER)</h3>
+    <div class="grid3">
+      <label class="field">
+        <span class="lbl">Débit sang (Qsg) <span class="unit">mL/mn</span></span>
+        <input type="number" id="in-nut-qsg" min="0" step="1">
+      </label>
+      <label class="field">
+        <span class="lbl">Dose citrate <span class="unit">mmol/L de sang</span></span>
+        <input type="number" id="in-nut-citrate" min="0" step="0.05">
+      </label>
+      <label class="field">
+        <span class="lbl">FF (facultatif) <span class="unit">%</span></span>
+        <input type="number" id="in-nut-ff" min="0" max="90" step="1">
+      </label>
+    </div>
+    <button type="button" onclick="syncNutritionCitrateCalc(true)" style="margin-top:.6rem; background:var(--panel-2); border:1px solid var(--line); color:var(--ink-dim); padding:.5rem 1rem; border-radius:6px; cursor:pointer; font-family:var(--sans); font-size:.85rem;">↺ Recharger depuis « Vérifier un réglage déjà en cours »</button>
+    <div class="pedago">
+      <div class="formula-box">Citrate (kcal/j) = Qsg (mL/mn) × dose (mmol/L) × 1,44 × 0,5 × 0,59</div>
+      <p class="small">1,44 convertit les mL/mn en L/j ; 0,5 = hypothèse de la RFE que 50 % du citrate part dans l'effluent et 50 % entre dans la circulation du patient ; 0,59 kcal/mmol (≈ 3 kcal/g). Ordre de grandeur : ≈ 200–250 kcal/j.</p>
+      <p class="small">La fraction réellement reçue par le patient dépend de la clairance du citrate, donc du mode et de la dose d'épuration. En CVVH avec citrate en pré-dilution, elle est proche de (1 − FF), soit souvent 65–75 % : le calcul RFE sous-estime alors l'apport. Si la FF est renseignée, une estimation fondée sur la FF est affichée à titre indicatif.</p>
+    </div>
+
+    <h3 style="margin-top:1.2rem;">Propofol</h3>
+    <div class="seg" id="seg-nut-propofol">
+      <button data-v="1" class="${NUT_PHASE_STATE.propofolConc==1?'on':''}">1 %</button>
+      <button data-v="2" class="${NUT_PHASE_STATE.propofolConc==2?'on':''}">2 %</button>
+    </div>
+    <div class="grid2" style="margin-top:.6rem;">
+      <label class="field">
+        <span class="lbl">Débit propofol <span class="unit">mL/h</span></span>
+        <input type="number" id="in-nut-propofol" min="0" step="0.5">
+      </label>
+    </div>
+    <p class="small" id="nut-propofol-mg" style="color:var(--ink-dim);"></p>
+
+    <h3 style="margin-top:1.2rem;">Solutés glucosés</h3>
+    <div class="grid2">
+      <label class="field"><span class="lbl">G 2,5 % <span class="unit">mL/j</span></span><input type="number" id="in-nut-g25" min="0" step="50"></label>
+      <label class="field"><span class="lbl">G 5 % <span class="unit">mL/j</span></span><input type="number" id="in-nut-g5" min="0" step="50"></label>
+      <label class="field"><span class="lbl">G 10 % <span class="unit">mL/j</span></span><input type="number" id="in-nut-g10" min="0" step="50"></label>
+      <label class="field"><span class="lbl">G 30 % <span class="unit">mL/j</span></span><input type="number" id="in-nut-g30" min="0" step="10"></label>
+    </div>
+
+    <div class="reslist" id="nut-citrate-result" style="margin-top:1rem;"></div>
+    <div id="nut-nn-result" style="margin-top:.6rem;"></div>
+
+    <h3 style="margin-top:1.2rem;">Nutrition en cours (entérale / parentérale)</h3>
+    <div class="grid3">
+      <label class="field">
+        <span class="lbl">Débit <span class="unit">mL/h</span></span>
+        <input type="number" id="in-nut-feed-rate" min="0" step="1">
+      </label>
+      <label class="field" style="grid-column: span 2;">
+        <span class="lbl">Produit</span>
+        <select id="in-nut-feed-product" onchange="onFeedProductChange()">
+          <option value="manuel">— Aucun —</option>
+          <optgroup label="Entérale">
+            ${DEBIT_PRODUCTS.enterale.map(p=>`<option value="${p.id}">${p.nom} (${p.kcalPerMl} kcal/mL, ${p.protPer100ml} g/100mL)</option>`).join('')}
+          </optgroup>
+          <optgroup label="Parentérale">
+            ${DEBIT_PRODUCTS.parenterale.map(p=>`<option value="${p.id}">${p.nom} (${p.kcalPerMl} kcal/mL, ${p.protPer100ml} g/100mL)</option>`).join('')}
+          </optgroup>
+        </select>
+      </label>
+    </div>
+    <input type="hidden" id="in-nut-feed-kcal">
+    <input type="hidden" id="in-nut-feed-prot">
+    <div class="reslist" id="nut-feed-result" style="margin-top:.6rem;"></div>
+    <div class="reslist" id="nut-balance-result" style="margin-top:.6rem;"></div>
+
+    <div class="pedago">
+      <h3>Rappels du protocole nutrition</h3>
+      <ul>
+        <li class="small">Apports non nutritionnels : ≈ 3–5 kcal/kg/j en phase initiale. Propofol 1,1 kcal/mL, en 1 % comme en 2 % : préférer le 2 % (moitié moins de calories à dose égale). Glucose 4 kcal/g (1 L de G5 % = 200 kcal).</li>
+        <li class="small">Progression : départ à 10 kcal/kg/j puis paliers de +5 kcal/kg/j toutes les 24 h si bonne tolérance (48 h si risque de SRI). En cas de réaggravation (reprise ou majoration des catécholamines) : revenir aux cibles du choc.</li>
+        <li class="small">Surveillance K, Ph, Mg quotidienne de J1 à J5 de la nutrition. Sous EER, penser à l'hypophosphatémie induite par les solutés sans phosphate.</li>
+        <li class="small">Si les apports non nutritionnels atteignent le plafond : différer le support nutritionnel et réduire ces apports si possible.</li>
+      </ul>
+    </div>
+  </div>
+  `;
+}
+
+function attachNutPhaseEvents(){
+  const bindSeg = (segId, fn) => document.querySelectorAll(`#${segId} button`).forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll(`#${segId} button`).forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      fn(btn.dataset.v);
+      renderNutPhaseExtra();
+      computeNutritionCitrateCalories();
+    });
+  });
+  bindSeg('seg-nut-phase', v => { NUT_PHASE_STATE.phaseKey = v; NUT_PHASE_STATE.ratio = 1; });
+  bindSeg('seg-nut-renal', v => { NUT_PHASE_STATE.renal = v; });
+  bindSeg('seg-nut-propofol', v => { NUT_PHASE_STATE.propofolConc = parseFloat(v); });
+  renderNutPhaseExtra();
+}
+
+function renderNutPhaseExtra(){
+  const { phase, renal, renalActive, kcalPerKg, protPerKg, protRangeShown } = getNutPhaseTargets();
+  const le = phase.plafond ? '≤ ' : '';
+  let html = `<p class="small" style="margin-top:.5rem; color:var(--ink-dim);">${phase.sub} — ${le}${fmt(kcalPerKg,1)} kcal/kg/j · ${le}${fmt(protPerKg,2)} g/kg/j${renalActive?` (${renal.label})`:''}</p>`;
+  if(NUT_PHASE_STATE.renal !== 'normale'){
+    html += renalActive
+      ? `<p class="small">${renal.label} en réhabilitation → cible protéique <b>${fmt(renal.protRehab,1)} g/kg/j</b>${NUT_PHASE_STATE.renal==='ira' ? " (pas de bénéfice démontré d'apports plus élevés)" : " (compensation des pertes de l'épuration)"}.</p>`
+      : `<p class="small">${renal.label} : plafonds inchangés dans cette phase ; la cible protéique n'est adaptée à la fonction rénale qu'en réhabilitation.</p>`;
+  }
+  if(phase.kcalMin!==phase.kcalMax || protRangeShown){
+    html += `<label class="field" style="margin-top:.8rem;">
+      <span class="lbl">Position dans la fourchette${phase.kcalMin!==phase.kcalMax?` (${phase.kcalMin}–${phase.kcalMax} kcal/kg/j)`:''}${protRangeShown?` (${phase.protMin}–${phase.protMax} g/kg/j)`:''}</span>
+      <input type="range" id="in-nut-phase-ratio" min="0" max="1" step="0.01" value="${NUT_PHASE_STATE.ratio}">
+    </label>`;
+  }
+  if(NUT_PHASE_STATE.phaseKey === 'aigue'){
+    html += `<div class="banner danger"><span class="ic">⚠️</span><span><b>Instabilité majeure</b> (catécholamines à forte dose ou croissantes, hypoperfusion / hyperlactatémie) : <b>pas de nutrition</b>. Sinon une seule voie, NE ou NP, sans association. Le plafond de 10 kcal/kg/j inclut le citrate, le propofol et le glucose.</span></div>`;
+  } else if(NUT_PHASE_STATE.phaseKey === 'stabilisee'){
+    html += `<div class="banner info"><span class="ic">ℹ️</span><span><b>20 kcal/kg/j est un plafond</b> : y monter progressivement depuis 10 kcal/kg/j selon la tolérance.</span></div>`;
+  }
+  document.getElementById('nut-phase-extra').innerHTML = html;
+  const rg = document.getElementById('in-nut-phase-ratio');
+  if(rg) rg.addEventListener('input', ()=>{ NUT_PHASE_STATE.ratio = parseFloat(rg.value); renderNutPhaseExtraText(); computeNutritionCitrateCalories(); });
+}
+function renderNutPhaseExtraText(){
+  const { phase, renal, renalActive, kcalPerKg, protPerKg } = getNutPhaseTargets();
+  const p = document.querySelector('#nut-phase-extra p');
+  const le = phase.plafond ? '≤ ' : '';
+  if(p) p.innerHTML = `${phase.sub} — ${le}${fmt(kcalPerKg,1)} kcal/kg/j · ${le}${fmt(protPerKg,2)} g/kg/j${renalActive?` (${renal.label})`:''}`;
+}
+
+function getNutPhaseTargets(){
+  const phase = NUT_PHASES[NUT_PHASE_STATE.phaseKey];
+  const renal = NUT_RENAL[NUT_PHASE_STATE.renal];
+  const r = NUT_PHASE_STATE.ratio;
+  const kcalPerKg = phase.kcalMin + (phase.kcalMax-phase.kcalMin)*r;
+  let protPerKg = phase.protMin + (phase.protMax-phase.protMin)*r;
+  const renalActive = NUT_PHASE_STATE.phaseKey==='rehabilitation' && renal.protRehab!=null;
+  if(renalActive) protPerKg = renal.protRehab;
+  const protRangeShown = !renalActive && phase.protMin!==phase.protMax;
+  return { phase, renal, renalActive, kcalPerKg, protPerKg, protRangeShown };
+}
+
+// Poids nutritionnel (RFE SFAR/HAS 2026) : poids réel sec si IMC ≤ 30 ; sinon poids ajusté
+// Poids idéal = 25 × T² ; poids ajusté = PI + 0,25 × (poids réel − PI)
+function getNutWeight(){
+  const h = parseFloat(document.getElementById('in-nut-height').value);
+  const w = parseFloat(document.getElementById('in-nut-weight').value);
+  if(!(w>0)) return null;
+  if(!(h>0)) return { poids:w, imc:null, pi:null, ajuste:false };
+  const t = h/100, imc = w/(t*t), pi = 25*t*t;
+  if(imc <= 30) return { poids:w, imc, pi, ajuste:false };
+  return { poids: pi + 0.25*(w-pi), imc, pi, ajuste:true };
+}
+
+function onFeedProductChange(){
+  const sel = document.getElementById('in-nut-feed-product').value;
+  if(sel === 'manuel'){
+    document.getElementById('in-nut-feed-kcal').value = '';
+    document.getElementById('in-nut-feed-prot').value = '';
+    computeNutritionCitrateCalories();
+    return;
+  }
+  const all = [...DEBIT_PRODUCTS.enterale, ...DEBIT_PRODUCTS.parenterale];
+  const p = all.find(x => x.id === sel);
+  if(!p) return;
+  document.getElementById('in-nut-feed-kcal').value = p.kcalPerMl;
+  document.getElementById('in-nut-feed-prot').value = p.protPer100ml * 10; // g/100mL → g/L
+  computeNutritionCitrateCalories();
+}
+
+function syncNutritionCitrateCalc(forceReload){
+  const qsgEl = document.getElementById('in-nut-qsg');
+  const ffEl = document.getElementById('in-nut-ff');
+  const citEl = document.getElementById('in-nut-citrate');
+  const weightEl = document.getElementById('in-nut-weight');
+  const srcEl = document.getElementById('nut-citrate-source');
+  if(!qsgEl) return; // nutrition tab not yet rendered
+
+  if(forceReload || (qsgEl.value==='' && ffEl.value==='' && citEl.value==='')){
+    if(RX_STATE.available){
+      qsgEl.value = RX_STATE.qsgMlMn.toFixed(0);
+      ffEl.value = RX_STATE.ffPct.toFixed(0);
+      citEl.value = RX_STATE.citrateTarget.toFixed(2);
+      if(weightEl.value==='') weightEl.value = RX_STATE.weight.toFixed(0);
+      NUT_PHASE_STATE.renal = 'eerc';
+      document.querySelectorAll('#seg-nut-renal button').forEach(b=>b.classList.toggle('on', b.dataset.v==='eerc'));
+      renderNutPhaseExtra();
+      srcEl.innerHTML = `<span class="ic">ℹ️</span><span>Qsg, dose de citrate et FF rechargés depuis « Vérifier un réglage déjà en cours » (onglet Prescription, mode ${RX_STATE.mode==='cvvh'?'CVVH':(RX_STATE.mode==='cvvhdf'?'CVVHDF':'CVVHD')}, anticoagulation citrate). Vérifiez que le poids repris est bien le poids sec antérieur à l'épisode.</span>`;
+    } else {
+      srcEl.innerHTML = `<span class="ic">ℹ️</span><span>Aucun réglage citrate renseigné dans « Vérifier un réglage déjà en cours » (onglet Prescription). Renseignez les valeurs manuellement ci-dessous.</span>`;
+    }
+  }
+  computeNutritionCitrateCalories();
+}
+
+function computeNutritionCitrateCalories(){
+  const resEl = document.getElementById('nut-citrate-result');
+  if(!resEl) return;
+  const val = id => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? NaN : Math.max(0, v); };
+
+  // Poids nutritionnel
+  const W = getNutWeight();
+  const wEl = document.getElementById('nut-weight-result');
+  if(W && W.imc!=null){
+    wEl.innerHTML = `
+      <div class="res-card"><div class="k">IMC</div><div class="v" style="font-size:1.05rem;">${fmt(W.imc,1)}</div></div>
+      <div class="res-card"><div class="k">Poids idéal (25 × T²)</div><div class="v" style="font-size:1.05rem;">${fmt(W.pi,1)}<span class="u">kg</span></div></div>
+      <div class="res-card accent"><div class="k">Poids nutritionnel${W.ajuste?' (ajusté)':''}</div><div class="v" style="font-size:1.05rem;">${fmt(W.poids,1)}<span class="u">kg</span></div></div>`;
+  } else wEl.innerHTML = '';
+  const weight = W ? W.poids : NaN;
+
+  const qsgMlMn = val('in-nut-qsg'), ffPct = val('in-nut-ff'), citrate = val('in-nut-citrate');
+  const propofolMlH = val('in-nut-propofol');
+  const feedRateMlH = val('in-nut-feed-rate'), feedKcalMl = val('in-nut-feed-kcal'), feedProtGl = val('in-nut-feed-prot');
+  const g = ['g25','g5','g10','g30'].map(k => val('in-nut-'+k));
+  const gPct = [0.025, 0.05, 0.10, 0.30];
+
+  let cards = '';
+  let nn = 0;
+
+  // Citrate (RFE SFAR/HAS 2026)
+  let citKcal = 0;
+  if(qsgMlMn>0 && citrate>0){
+    citKcal = qsgMlMn * citrate * 1.44 * 0.5 * 0.59;
+    nn += citKcal;
+    let sub = '';
+    if(ffPct>0 && ffPct<100){
+      const alt = qsgMlMn * citrate * 1.44 * (1 - ffPct/100) * 0.59;
+      sub = `<div class="small" style="color:var(--ink-dim); margin-top:.2rem;">estimation selon la FF : ≈ ${fmt(alt)} kcal/j</div>`;
+    }
+    cards += `<div class="res-card accent"><div class="k">Citrate</div><div class="v">${fmt(citKcal)}<span class="u">kcal/j</span></div>${sub}</div>`;
+  }
+  // Propofol
+  const propEl = document.getElementById('nut-propofol-mg');
+  if(propofolMlH>0){
+    const kcal = propofolMlH * 24 * 1.1;
+    nn += kcal;
+    cards += `<div class="res-card accent"><div class="k">Propofol</div><div class="v">${fmt(kcal)}<span class="u">kcal/j</span></div></div>`;
+    propEl.textContent = `= ${fmt(propofolMlH*10*NUT_PHASE_STATE.propofolConc)} mg/h${NUT_PHASE_STATE.propofolConc==1?' · en 2 % : moitié moins de calories à dose égale':''}`;
+  } else propEl.textContent = '';
+  // Glucose
+  const glcKcal = g.reduce((s,v,i)=> s + ((v>0? v:0) * gPct[i] * 4), 0);
+  if(glcKcal>0){
+    nn += glcKcal;
+    cards += `<div class="res-card accent"><div class="k">Solutés glucosés</div><div class="v">${fmt(glcKcal)}<span class="u">kcal/j</span></div></div>`;
+  }
+  resEl.innerHTML = cards;
+
+  // Cibles
+  const { phase, kcalPerKg, protPerKg, renalActive, renal } = getNutPhaseTargets();
+  const tEl = document.getElementById('nut-phase-target');
+  const nnEl = document.getElementById('nut-nn-result');
+  const hasW = isFinite(weight) && weight>0;
+  const kcalTarget = hasW ? kcalPerKg*weight : NaN;
+  const protTarget = hasW ? protPerKg*weight : NaN;
+  if(hasW){
+    tEl.innerHTML = `
+      <div class="res-card accent"><div class="k">${phase.plafond?'Plafond':'Cible'} calorique (total)</div><div class="v" style="font-size:1.05rem;">${fmt(kcalTarget)}<span class="u">kcal/j</span></div></div>
+      <div class="res-card accent"><div class="k">${phase.plafond?'Plafond':'Cible'} protéique${renalActive?` (${renal.label})`:''}</div><div class="v" style="font-size:1.05rem;">${fmt(protTarget)}<span class="u">g/j</span></div></div>`;
+    const kcalNutri = Math.max(0, kcalTarget - nn);
+    let h = `<div class="reslist">
+      <div class="res-card"><div class="k">Non nutritionnel</div><div class="v" style="font-size:1.05rem;">${fmt(nn)}<span class="u">kcal/j</span></div><div class="small" style="color:var(--ink-dim);">${fmt(nn/weight,1)} kcal/kg/j</div></div>
+      <div class="res-card accent"><div class="k">Nutrition à prescrire</div><div class="v" style="font-size:1.05rem;">${fmt(kcalNutri)}<span class="u">kcal/j</span></div><div class="small" style="color:var(--ink-dim);">${fmt(kcalNutri/weight,1)} kcal/kg/j</div></div>
+    </div>`;
+    if(nn>0 && nn>=kcalTarget){
+      h += `<div class="banner warn"><span class="ic">⚠️</span><span>Les apports non nutritionnels atteignent ${phase.plafond?'le plafond':'la cible'} : <b>différer le support nutritionnel</b> et réduire ces apports si possible (propofol 2 %).</span></div>`;
+    }
+    nnEl.innerHTML = h;
+  } else {
+    tEl.innerHTML = `<div class="banner info"><span class="ic">ℹ️</span><span>Renseignez la taille et le poids réel sec pour calculer les cibles en kcal/j et g/j.</span></div>`;
+    nnEl.innerHTML = '';
+  }
+
+  // Nutrition en cours
+  const fEl = document.getElementById('nut-feed-result');
+  const bEl = document.getElementById('nut-balance-result');
+  let fc = '', nutKcal = NaN, nutProt = NaN;
+  if(feedRateMlH>0 && feedKcalMl>0){
+    nutKcal = feedRateMlH * 24 * feedKcalMl;
+    fc += `<div class="res-card warn"><div class="k">Nutrition — calories</div><div class="v">${fmt(nutKcal)}<span class="u">kcal/j</span></div></div>`;
+  }
+  if(feedRateMlH>0 && feedProtGl>0){
+    nutProt = feedRateMlH * 24 / 1000 * feedProtGl;
+    fc += `<div class="res-card warn"><div class="k">Nutrition — protéines</div><div class="v">${fmt(nutProt,1)}<span class="u">g/j</span></div></div>`;
+  }
+  fEl.innerHTML = fc;
+
+  if(hasW && !isNaN(nutKcal)){
+    const total = nn + nutKcal;
+    const gapK = kcalTarget - total;
+    const over = gapK < 0;
+    let b = `<div class="res-card ${over || Math.abs(gapK)>0.15*kcalTarget ? 'warn':'accent'}"><div class="k">Total vs ${phase.plafond?'plafond':'cible'} (${fmt(kcalTarget)} kcal/j)</div><div class="v" style="font-size:1.05rem;">${over?'excédent ':'déficit '}${fmt(Math.abs(gapK))}<span class="u">kcal/j</span></div></div>`;
+    if(!isNaN(nutProt)){
+      const gapP = protTarget - nutProt;
+      b += `<div class="res-card ${gapP<0 && phase.plafond || Math.abs(gapP)>0.15*protTarget ? 'warn':'accent'}"><div class="k">Protéines vs ${phase.plafond?'plafond':'cible'} (${fmt(protTarget)} g/j)</div><div class="v" style="font-size:1.05rem;">${gapP>=0?'déficit ':'excédent '}${fmt(Math.abs(gapP),1)}<span class="u">g/j</span></div></div>`;
+    }
+    if(feedKcalMl>0 && kcalTarget>nn){
+      const debit = (kcalTarget-nn)/feedKcalMl/24;
+      b += `<div class="res-card accent"><div class="k">Débit cible du produit (24 h)</div><div class="v" style="font-size:1.05rem;">${fmt(debit)}<span class="u">mL/h</span></div></div>`;
+    }
+    bEl.innerHTML = b;
+  } else bEl.innerHTML = '';
+}
+// ============================================================
+// MEDICAMENTS & TOXIQUES
+// ============================================================
+function renderMedicaments(){
+  return `
+  <div class="panel">
+    <h2>Facteurs favorisant l'épuration d'un médicament</h2>
+    <p class="small">Substance hydrophile ou ionisée, volume de distribution &lt; 1 L/kg, faible liaison aux protéines plasmatiques, faible poids moléculaire.</p>
+  </div>
+
+  <div class="panel">
+    <div class="banner warn"><span class="ic">⚠️</span><span>Point de vigilance signalé par la confrontation littérature : voir l'entrée « Vancomycine » ci-dessous, en désaccord avec sa classification dans le guide source.</span></div>
+    <h2>Molécules fréquemment utilisées en réanimation</h2>
+    <div class="grid2">
+      <div>
+        <h3>Épurées (&gt; 30 %)</h3>
+        <p class="small">${DRUGS.epures.join(', ')}</p>
+      </div>
+      <div>
+        <h3>Peu ou pas épurées (&lt; 30 %)</h3>
+        <p class="small">${DRUGS.peu_epures.join(', ')}</p>
+      </div>
+    </div>
+    <h3>Adsorption sur membrane</h3>
+    ${DRUGS.adsorption.map(d=>`<p class="small"><b>${d.nom}</b> — ${d.note}</p>`).join('')}
+    <h3>À reclasser d'après la littérature récente</h3>
+    ${DRUGS.vigilance.map(d=>`<div class="discord"><div class="title">${d.nom} <span class="badge">Vigilance</span></div><p>${d.note}</p></div>`).join('')}
+    <p class="hint">Pour les antibiotiques, privilégier l'administration IVSE si possible, et surtout les dosages plasmatiques — quelle que soit la molécule.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Épuration des toxiques</h2>
+    <p class="small">Ressources de référence : <a href="https://www.extrip-workgroup.org/" target="_blank" style="color:var(--teal-bright);">EXTRIP Workgroup</a> (recommandations par toxique) et VIDAL — rubrique Tox'in.</p>
+    <h3>β-bloquants</h3>
+    <table>
+      <tr><td><b>Dialysables</b> (HDI ++)</td><td class="small">Aténolol, sotalol, nadolol, métoprolol</td></tr>
+      <tr><td><b>Modérément dialysables</b> (à tenter si grave)</td><td class="small">Bisoprolol, acébutolol</td></tr>
+      <tr><td><b>Peu ou pas dialysables</b></td><td class="small">Carvédilol, propranolol, labétalol, bétaxolol</td></tr>
+    </table>
+  </div>
+  `;
+}
+
+// ============================================================
+// LITTERATURE
+// ============================================================
+function renderLitterature(){
+  return `
+  <div class="banner info"><span class="ic">📚</span><span>Confrontation du guide de service (I. Mesli, 2025) aux grandes guidelines (KDIGO) et à la littérature récente. La plupart des points sont concordants ; les points de vigilance identifiés sont détaillés ci-dessous avec leurs sources.</span></div>
+
+  ${DISCORDANCES.map(d => `
+  <div class="discord ${d.statut==='ok'?'ok':''}">
+    <div class="title">${d.titre} <span class="badge">${d.statut==='ok'?'Concordant':'Point de vigilance'}</span></div>
+    <p>${d.texte}</p>
+    <div class="src">Sources : ${d.source}</div>
+  </div>`).join('')}
+
+  <div class="panel">
+    <h3>Limites de cette confrontation</h3>
+    <p class="small">Cette revue n'est pas exhaustive et ne remplace pas une recherche bibliographique systématique. Elle vise à signaler les points les plus susceptibles d'affecter la pratique quotidienne (dosage, sécurité) plutôt qu'à auditer l'intégralité du guide. Les recommandations évoluent — se référer aux mises à jour KDIGO et aux publications SRLF/SFAR les plus récentes en cas de doute.</p>
+  </div>
+  `;
+}
+
+document.body.classList.add('mode-expert');
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+</script>
+
+<!-- Portail SAR Bordeaux : bouton de retour (visible seulement si l'appli a été ouverte depuis le portail) -->
+<script>
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('portail')==='1'){ sessionStorage.setItem('sarPortail','1'); q.delete('portail');
+      history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash); }
+    if(sessionStorage.getItem('sarPortail')!=='1') return;
+  }catch(e){ return; }
+  function add(){
+    var a=document.createElement('a'); a.href='/'; a.id='sar-portail-btn';
+    a.setAttribute('aria-label','Retour au portail'); a.textContent='⌂';
+    a.style.cssText='position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:40;width:42px;height:42px;border-radius:50%;background:#13293D;color:#fff;display:flex;align-items:center;justify-content:center;font:22px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.3);opacity:.9';
+    document.body.appendChild(a);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
+})();
+</script>
+<!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
+<script>
+(function(){
+  var APP_VERSION='0.9-bêta';
+  function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
+  function verifier(){
+    if(location.protocol==='file:') return;
+    try{ fetch('version.json?ts='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!j||!j.v||j.v===APP_VERSION||document.getElementById('sar-updbar')) return;
+      var b=document.createElement('div'); b.id='sar-updbar';
+      b.style.cssText='position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:50;background:#13293D;color:#fff;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.3);font:14px/1.3 system-ui,sans-serif';
+      var s=document.createElement('span'); s.textContent='Nouvelle version disponible'+(j.date?' (du '+j.date+')':'');
+      var k=document.createElement('button'); k.type='button'; k.textContent='Mettre à jour';
+      k.style.cssText='margin-left:auto;background:#fff;color:#13293D;border:0;border-radius:8px;padding:6px 10px;font:inherit;font-weight:700';
+      k.onclick=function(){recharger(j.v);}; b.appendChild(s); b.appendChild(k); document.body.appendChild(b);
+    }).catch(function(){}); }catch(e){}
+  }
+  verifier(); document.addEventListener('visibilitychange',function(){ if(!document.hidden) verifier(); });
+})();
+</script>
+</body></html>
