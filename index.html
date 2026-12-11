@@ -484,7 +484,7 @@ mark{ background: rgba(217,164,65,.25); color:#f0d9ab; padding:0 .15rem; border-
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:#ff8a70">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.9-bêta du 01/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a>
+  Version 0.10-bêta du 11/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a>
 </footer>
 
 <script>
@@ -740,6 +740,42 @@ const DISCORDANCES = [
     statut: "ok",
     texte: "Concordant avec les protocoles de citrate régional publiés (dont ceux utilisant Regiocit) qui ciblent une calcémie ionisée post-filtre de 0,25–0,35 mM comme reflet de l'anticoagulation, et une calcémie ionisée systémique de 1,0–1,2 mM comme reflet de la compensation calcique.",
     source: "Protocoles citrate régional (Prismocitrate/Regiocit), essais RICH, KDIGO 2012 (anticoagulation)."
+  },
+  {
+    titre: "Conférence de consensus SRLF-GFRUP 2025 (EER en réanimation)",
+    statut: "vigilance",
+    texte: "Référence française : 45 recommandations (GRADE) sur l'indication et le moment de l'EER, la modalité, la dose, l'anticoagulation et le sevrage, chez l'adulte et l'enfant. Texte intégral à relire avant toute modification des valeurs de l'appli : c'est la recommandation française de référence.",
+    source: "Jourdain et al., Ann Intensive Care 2025 — doi:10.1186/s13613-025-01517-0"
+  },
+  {
+    titre: "Recommandations germano-autrichiennes 2026 (Meersch-Dini)",
+    statut: "ok",
+    texte: "Dose d'EER continue 20–25 mL/kg/h (grade A) : concordant. Citrate : choc et insuffisance hépatique ne sont pas des contre-indications absolues, sous surveillance du lactate et du Ca total/ionisé (grade 0) ; l'éviter si acidose lactique marquée et progressive (grade B). Sevrage : 300–600 mL/j de diurèse sans diurétique comme repère (grade 0), correction de la surcharge avant l'arrêt et pH < 7,3 persistant prédictif d'échec (grade B). Intégré dans les onglets Prescription et Citrate.",
+    source: "Meersch-Dini et al., Crit Care 2026 — doi:10.1186/s13054-025-05817-6"
+  },
+  {
+    titre: "Consensus Delphi 2026 sur les complications métaboliques du citrate",
+    statut: "ok",
+    texte: "Citrate jugé faisable en cas de dysfonction hépatique, de choc sévère ou d'hyperlactatémie, avec surveillance rapprochée et adaptation de la dose ; prise en charge par étapes de l'accumulation (réduire l'apport, arrêter le citrate si accumulation avérée).",
+    source: "Jacobs et al., Crit Care 2026 — doi:10.1186/s13054-026-06066-x"
+  },
+  {
+    titre: "BICARICU-2 : bicarbonate dans l'acidose métabolique sévère avec IRA",
+    statut: "ok",
+    texte: "Essai randomisé français (640 patients, pH ≤ 7,20, IRA modérée à sévère) : pas d'effet du bicarbonate sur la mortalité à J90 ; recours à l'EER moins fréquent sous bicarbonate (35 % contre 50 %, critère secondaire).",
+    source: "Jung et al., JAMA 2025 — doi:10.1001/jama.2025.20231"
+  },
+  {
+    titre: "LIBERATE-D : stratégie de dialyse conservatrice (HDI)",
+    statut: "ok",
+    texte: "Chez des patients stables en hémodialyse intermittente pour IRA, dialyser seulement sur indication métabolique ou clinique plutôt que 3 fois par semaine : récupération rénale à la sortie 64 % contre 50 % (significatif en analyse brute, pas après ajustement prévu), moins de séances et moins d'hypotensions per-dialytiques. Concerne la phase de sevrage en HDI.",
+    source: "Liu et al., JAMA 2026 — doi:10.1001/jama.2025.21530"
+  },
+  {
+    titre: "ADQI 36 / ELSO : IRA, bilan hydrique et EER continue sous ECMO",
+    statut: "ok",
+    texte: "Conférence de consensus internationale : épidémiologie, gestion hydrique, indications et bonnes pratiques de l'EER continue pendant l'ECMO, pharmacocinétique. Référence à consulter pour les patients sous ECMO.",
+    source: "Gist et al., Intensive Care Med 2026 — doi:10.1007/s00134-026-08440-3"
   }
 ];
 
@@ -1471,14 +1507,15 @@ function renderBases(){
   </div>
 
   <div class="panel">
-    <h2>Contre-indications au citrate</h2>
+    <h2>Situations à haut risque d'accumulation de citrate</h2>
     <div class="banner danger">
       <span class="ic">⛔</span>
       <span>
-        <b>Faillite du cycle de Krebs :</b> insuffisance hépatocellulaire sévère (surtout si hypoglycémies ++), lactate &gt; 6 mM ou ne s'améliorant pas, intoxication metformine ou paracétamol, syndrome de PRIS.<br>
+        <b>Faillite du cycle de Krebs :</b> insuffisance hépatocellulaire sévère (surtout si hypoglycémies ++), lactate &gt; 6 mM (repère de service) ou ne s'améliorant pas, intoxication metformine ou paracétamol, syndrome de PRIS.<br>
         <b>Hypercapnie non contrôlée.</b>
       </span>
     </div>
+    <p class="small">Le <b>choc</b> et l'<b>insuffisance hépatique</b> ne sont pas des contre-indications absolues : citrate possible à dose réduite, avec surveillance rapprochée du lactate et du rapport Ca total/Ca ionisé (recommandations germano-autrichiennes 2026, grade 0 ; consensus Delphi 2026). L'<b>éviter</b> en cas d'acidose lactique marquée et qui s'aggrave, associée au choc et à une insuffisance hépatique sévère (grade B). Si accumulation : passer à une EER sans anticoagulation ou sous héparine, avec tampon bicarbonate (grade A).</p>
     <p class="hint">Détail des mécanismes (pourquoi ces situations bloquent le métabolisme du citrate) dans l'onglet « Citrate ».</p>
   </div>
 
@@ -1527,12 +1564,13 @@ function renderSevrage(){
     <div class="banner info">
       <span class="ic">⏹️</span>
       <span>
-        <b>Diurèse</b> &gt; 400–500 mL/j sans diurétique, ou &gt; 2 L/j avec diurétique<br>
+        <b>Diurèse</b> &gt; 400–500 mL/j sans diurétique, ou &gt; 2 L/j avec diurétique (repère alternatif : 300–600 mL/j sans diurétique, grade 0)<br>
         <b>Indice d'urée urinaire</b> &gt; 1,35 mmol/kg/j<br>
         <b>Clairance mesurée</b> &gt; 12 mL/mn<br>
         <b>Créatininurie</b> &gt; 5,2 mmol/j
       </span>
     </div>
+    <p class="hint"><b>Avant l'arrêt</b> : corriger la surcharge hydrique (grade B) ; un pH &lt; 7,3 persistant prédit l'échec du sevrage (grade B) — recommandations germano-autrichiennes 2026.</p>
     <p class="hint">Un seul critère présent suffit à discuter l'arrêt — à mettre en balance avec le contexte clinique global (reprise de diurèse récente vs ancienne, trajectoire, autres défaillances). Penser à doser les antibiotiques restants et à les repasser en IVSE si possible avant l'arrêt.</p>
   </div>
   `;
@@ -1629,8 +1667,9 @@ function renderCitrate(){
     <p class="small">40 à 60 % des complexes citrate-calcium sont épurés lors de leur passage à travers la membrane — le reste rejoint la circulation systémique et doit être compensé.</p>
     <h3>Métabolisme</h3>
     <p class="small">Foie (60 %), muscle (30 %), rein (10 %). Le citrate s'accumule dans toute situation où le cycle de Krebs est ralenti.</p>
-    <h3>Contre-indications à retenir</h3>
-    <div class="banner danger"><span class="ic">⛔</span><span><b>Metformine</b> (en intoxication, pas en prise régulière) : inhibe le complexe I de la chaîne mitochondriale. <b>PRIS</b> (Propofol-Related Infusion Syndrome) : inhibe les complexes II et IV. <b>Paracétamol</b> (intoxication) : insuffisance hépatique aiguë sévère, inhibition de la chaîne respiratoire mitochondriale (complexe non identifié). <b>Hypercapnie non contrôlée</b>, <b>insuffisance hépatocellulaire sévère</b>, <b>lactate &gt; 6 mM</b> ou ne s'améliorant pas.</span></div>
+    <h3>Situations à haut risque d'accumulation</h3>
+    <div class="banner danger"><span class="ic">⛔</span><span><b>Metformine</b> (en intoxication, pas en prise régulière) : inhibe le complexe I de la chaîne mitochondriale. <b>PRIS</b> (Propofol-Related Infusion Syndrome) : inhibe les complexes II et IV. <b>Paracétamol</b> (intoxication) : insuffisance hépatique aiguë sévère, inhibition de la chaîne respiratoire mitochondriale (complexe non identifié). <b>Hypercapnie non contrôlée</b>, <b>insuffisance hépatocellulaire sévère</b>, <b>lactate &gt; 6 mM</b> (repère de service) ou ne s'améliorant pas.</span></div>
+    <p class="small">Choc et insuffisance hépatique : pas de contre-indication absolue — citrate possible à dose réduite sous surveillance rapprochée (lactate, Ca total/Ca ionisé) ; à éviter si acidose lactique marquée et progressive (recommandations germano-autrichiennes 2026 ; Delphi 2026).</p>
   </div>
 
   <div class="panel">
@@ -2304,7 +2343,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.9-bêta';
+  var APP_VERSION='0.10-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
