@@ -1,4 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
+<script>/* Thème clair/sombre/auto commun aux applis SAR Bordeaux (clé sar_theme) */(function(){try{var t=localStorage.getItem("sar_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <title>Appli EER (bêta)</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -7,7 +8,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="EER bêta">
-<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){color-scheme: light; --bg:#F1F6F6; --panel:#FFFFFF; --panel-2:#E8F0F0; --line:#C9D9D8; --ink:#10211F; --ink-dim:#3D5452; --ink-faint:#566C6A; --teal:#127468; --teal-bright:#0B655B; --amber:#8A5A00; --amber-soft:#FBEFD8; --red:#B23A22; --red-soft:#FBE4DE; --blue:#2756A6; --citrate:#7A3FA6; --hnf:#2756A6; --glow:#DCEDEB; --on-teal:#FFFFFF; --amber-ink:#6B4500; --red-ink:#8A2A17; --red-strong:#B23A22; --card-tint:rgba(16,33,31,.035); --teal-tint:rgba(18,116,104,.12); --teal-tint2:rgba(18,116,104,.07);} :root:not([data-theme="dark"]) svg [fill="#173135"]{fill:var(--panel-2)} :root:not([data-theme="dark"]) svg [fill="#12262a"]{fill:var(--panel)} :root:not([data-theme="dark"]) svg text[fill="#4fd0c0"]{fill:var(--teal-bright)} :root:not([data-theme="dark"]) svg text[fill="#9db3b1"]{fill:var(--ink-dim)} :root:not([data-theme="dark"]) svg text[fill="#6f8886"]{fill:var(--ink-faint)} :root:not([data-theme="dark"]) svg text[fill="#f0d9ab"]{fill:var(--amber-ink)} :root:not([data-theme="dark"]) svg [stroke="#2ea89a"]{stroke:var(--teal)} :root:not([data-theme="dark"]) svg [stroke="#d9a441"],:root:not([data-theme="dark"]) svg path[fill="#d9a441"]{stroke:var(--amber);fill:var(--amber)} :root:not([data-theme="dark"]) svg line[stroke="#d9a441"]{fill:none} :root:not([data-theme="dark"]) svg rect[fill="#e8f1f0"]{fill:#C9D9D8}}
+:root[data-theme="light"]{color-scheme: light; --bg:#F1F6F6; --panel:#FFFFFF; --panel-2:#E8F0F0; --line:#C9D9D8; --ink:#10211F; --ink-dim:#3D5452; --ink-faint:#566C6A; --teal:#127468; --teal-bright:#0B655B; --amber:#8A5A00; --amber-soft:#FBEFD8; --red:#B23A22; --red-soft:#FBE4DE; --blue:#2756A6; --citrate:#7A3FA6; --hnf:#2756A6; --glow:#DCEDEB; --on-teal:#FFFFFF; --amber-ink:#6B4500; --red-ink:#8A2A17; --red-strong:#B23A22; --card-tint:rgba(16,33,31,.035); --teal-tint:rgba(18,116,104,.12); --teal-tint2:rgba(18,116,104,.07);}
+:root[data-theme="light"] svg [fill="#173135"]{fill:var(--panel-2)} :root[data-theme="light"] svg [fill="#12262a"]{fill:var(--panel)} :root[data-theme="light"] svg text[fill="#4fd0c0"]{fill:var(--teal-bright)} :root[data-theme="light"] svg text[fill="#9db3b1"]{fill:var(--ink-dim)} :root[data-theme="light"] svg text[fill="#6f8886"]{fill:var(--ink-faint)} :root[data-theme="light"] svg text[fill="#f0d9ab"]{fill:var(--amber-ink)} :root[data-theme="light"] svg [stroke="#2ea89a"]{stroke:var(--teal)} :root[data-theme="light"] svg [stroke="#d9a441"],:root[data-theme="light"] svg path[fill="#d9a441"]{stroke:var(--amber);fill:var(--amber)} :root[data-theme="light"] svg line[stroke="#d9a441"]{fill:none} :root[data-theme="light"] svg rect[fill="#e8f1f0"]{fill:#C9D9D8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <style>
 :root{
   color-scheme: dark;
@@ -27,6 +32,7 @@
   --blue: #5b8fd9;
   --citrate: #b98cd6;
   --hnf: #5b8fd9;
+  --glow: #103235; --on-teal: #052322; --amber-ink: #f0d9ab; --red-ink: #f2c3b6; --red-strong: #ff8a70; --card-tint: rgba(0,0,0,.18); --teal-tint: rgba(46,168,154,.18); --teal-tint2: rgba(46,168,154,.1);
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -34,14 +40,14 @@
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 body{
-  background: radial-gradient(ellipse at top, #103235 0%, var(--bg) 55%);
+  background: radial-gradient(ellipse at top, var(--glow) 0%, var(--bg) 55%);
   color: var(--ink);
   font-family: var(--sans);
   line-height: 1.5;
   padding-bottom: 4rem;
   min-height:100vh;
 }
-::selection{ background: var(--teal); color:#062022; }
+::selection{ background: var(--teal); color:var(--on-teal); }
 
 /* ---------- Header ---------- */
 header.top{
@@ -103,7 +109,7 @@ header.top{
 }
 .mode-switch button.active{
   background: var(--teal);
-  color:#052322;
+  color:var(--on-teal);
 }
 .mode-switch button:not(.active):hover{ color: var(--ink); }
 
@@ -221,7 +227,7 @@ select{ font-family: var(--sans); }
   text-align:center;
 }
 .seg button.on{
-  background: rgba(46,168,154,.18);
+  background: var(--teal-tint);
   border-color: var(--teal);
   color: var(--teal-bright);
   font-weight:600;
@@ -259,7 +265,7 @@ body.mode-pedago label.field{ margin-bottom: 1.2rem; }
   gap: .7rem;
 }
 .res-card{
-  background: rgba(0,0,0,.18);
+  background: var(--card-tint);
   border:1px solid var(--line);
   border-radius:8px;
   padding: .65rem .75rem;
@@ -284,9 +290,9 @@ body.mode-pedago label.field{ margin-bottom: 1.2rem; }
   align-items:flex-start;
 }
 .banner .ic{ font-size:1rem; line-height:1.4; }
-.banner.info{ background: rgba(46,168,154,.1); border:1px solid var(--teal); color: var(--ink); }
-.banner.warn{ background: var(--amber-soft); border:1px solid var(--amber); color: #f0d9ab; }
-.banner.danger{ background: var(--red-soft); border:1px solid var(--red); color: #f2c3b6; }
+.banner.info{ background: var(--teal-tint2); border:1px solid var(--teal); color: var(--ink); }
+.banner.warn{ background: var(--amber-soft); border:1px solid var(--amber); color: var(--amber-ink); }
+.banner.danger{ background: var(--red-soft); border:1px solid var(--red); color: var(--red-ink); }
 
 .table-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:8px; }
 table{ width:100%; border-collapse:collapse; font-size:.83rem; }
@@ -438,7 +444,7 @@ details.chapter .chapter-body{ padding: 1rem 1.1rem 0.2rem; }
   padding-top:1rem;
   border-top: 1px solid var(--line);
 }
-mark{ background: rgba(217,164,65,.25); color:#f0d9ab; padding:0 .15rem; border-radius:3px; }
+mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem; border-radius:3px; }
 .small{ font-size:.78rem; color:var(--ink-dim); }
 .mb0{margin-bottom:0;}
 .brand{align-items:center}
@@ -447,7 +453,7 @@ mark{ background: rgba(217,164,65,.25); color:#f0d9ab; padding:0 .15rem; border-
 #beta-banner{position:sticky;top:0;z-index:60;background:#b3261e;color:#fff;text-align:center;font:600 13px/1.35 var(--sans);padding:8px 12px calc(8px);padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
 #beta-modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px}
 #beta-modal .box{max-width:440px;background:var(--panel);border:2px solid #d9634a;border-radius:16px;padding:20px;color:var(--ink);font:15px/1.5 var(--sans)}
-#beta-modal h2{margin:0 0 8px;color:#ff8a70;font-size:1.15rem}
+#beta-modal h2{margin:0 0 8px;color:var(--red-strong);font-size:1.15rem}
 #beta-modal button{margin-top:14px;width:100%;background:#d9634a;color:#fff;border:0;border-radius:10px;padding:12px;font:700 15px var(--sans)}
 .sar-foot{max-width:1180px;margin:2.5rem auto 1rem;padding:1rem 1.2rem 2rem;border-top:1px solid var(--line);text-align:center;font:12px/1.6 var(--sans);color:var(--ink-faint)}
 .sar-foot .logos{display:flex;justify-content:center;gap:14px;margin-bottom:12px}
@@ -482,9 +488,9 @@ mark{ background: rgba(217,164,65,.25); color:#f0d9ab; padding:0 .15rem; border-
 <main id="views"></main>
 <footer class="sar-foot">
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
-  <b style="color:#ff8a70">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
+  <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.10-bêta du 11/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a>
+  Version 0.11-bêta du 15/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -2343,7 +2349,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.10-bêta';
+  var APP_VERSION='0.11-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
@@ -2362,4 +2368,25 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 })();
 </script>
 <script>/* Mode hors ligne */ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }</script>
+<!-- Sélecteur de thème (auto → clair → sombre), mémorisé pour toutes les applis du portail -->
+<script>
+(function(){
+  var L={auto:'Auto',light:'Clair',dark:'Sombre'}, I={auto:'🌓',light:'☀️',dark:'🌙'};
+  function cur(){ try{ var t=localStorage.getItem('sar_theme'); return (t==='light'||t==='dark')?t:'auto'; }catch(e){ return 'auto'; } }
+  function label(){ var t=cur(), s=I[t]+' Thème : '+L[t];
+    document.querySelectorAll('.sar-theme').forEach(function(a){ if(a.textContent!==s){ a.textContent=s; a.title='Changer de thème : auto (selon le téléphone) → clair → sombre'; } }); }
+  function apply(t){ var d=document.documentElement; if(t==='auto') d.removeAttribute('data-theme'); else d.setAttribute('data-theme',t);
+    try{ if(t==='auto') localStorage.removeItem('sar_theme'); else localStorage.setItem('sar_theme',t); }catch(e){}
+    label(); }
+  function init(){
+    document.querySelectorAll('.sar-maj, #forceupd').forEach(function(m){ var p=m.parentNode; if(!p || p.querySelector('.sar-theme')) return;
+      var a=document.createElement('a'); a.href='#'; a.className='sar-theme'; p.insertBefore(a,m.nextSibling); p.insertBefore(document.createTextNode(' · '),a); });
+    label();
+    try{ new MutationObserver(function(){ label(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  }
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-theme'); if(!a) return; e.preventDefault(); var t=cur(); apply(t==='auto'?'light':t==='light'?'dark':'auto'); });
+  window.addEventListener('storage',function(e){ if(e.key==='sar_theme') apply(cur()); });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
 </body></html>
