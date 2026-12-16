@@ -585,7 +585,7 @@ const MEMBRANES = [
 const LEXIQUE = [
   { terme:"Fraction de filtration (FF)", def:"Proportion du plasma traversant le filtre qui est effectivement retirée sous forme d'ultrafiltrat. Reflète la « concentration » du sang dans le filtre — plus elle est élevée, plus le risque de colmatage (hémoconcentration locale) augmente. Le guide propose deux formes : une simplifiée (utilisée dans son exemple chiffré de l'annexe) et une avec hématocrite, retenue par défaut dans ce calculateur. Elles divergent nettement dès un hématocrite « normal » de réanimation (pas seulement en cas d'Hte extrême) : la version avec hématocrite exige un Qsg plus élevé pour une même FF cible, car elle ne compte que le débit plasmatique réel (Qsg×(1−Hte)) plutôt que le débit sanguin total.",
     formule:"Simplifiée : FF = UF / (Qsg + pré)\nAvec hématocrite (retenue par défaut ici, Neri et al. 2016) :\nFF = UF / [Qsg×(1−Hte/100) + pré]\n(UF = pré + post + perte patient ; la pré-dilution, acellulaire, compte en totalité)" },
-  { terme:"Débit d'effluent / dose de dialyse", def:"Somme de tous les débits qui sortent du filtre sous forme de liquide épuré : pré-dilution + post-dilution + perte patient (PP). C'est la dose prescrite ; la dose réellement délivrée est toujours un peu inférieure (arrêts machine, procédures)." },
+  { terme:"Débit d'effluent / dose de dialyse", def:"Somme de tous les débits qui sortent du filtre sous forme de liquide épuré : pré-dilution + post-dilution + perte patient (PP), plus le dialysat en CVVHDF/CVVHD.<br>En CVVH, <b>débit d'effluent = débit de convection</b> (= débit de filtration = débit d'ultrafiltration).<br>C'est la dose prescrite ; la dose réellement délivrée est toujours un peu inférieure (arrêts machine, procédures)." },
   { terme:"Pré-dilution / Post-dilution", def:"Le soluté de substitution (ou le citrate) peut être réinjecté avant le filtre (pré-dilution, dilue le sang et réduit le colmatage mais dilue aussi l'épuration) ou après (post-dilution, génère l'épuration réelle mais concentre davantage le sang dans le filtre)." },
   { terme:"Cut-off (point de coupure)", def:"Masse moléculaire (en Da) pour laquelle la membrane retient au moins 90 % des molécules de poids ≥ à cette valeur — c'est-à-dire la masse pour laquelle le coefficient de tamisage (SC) vaut 0,1." },
   { terme:"Coefficient de tamisage (Sieving coefficient, SC)", def:"Rapport entre la concentration d'un soluté dans l'ultrafiltrat et sa concentration plasmatique avant filtration : SC = [ultrafiltrat] / [plasma]. SC = 1 → passage libre. SC = 0 → ne passe pas." },
@@ -962,7 +962,7 @@ function renderPrescription(){
           <button data-v="cvvhd">CVVHD<span class="mach">multiFiltrate</span></button>
           <button data-v="hdi">HDI<span class="mach">Générateur</span></button>
         </div>
-        <div class="pedago">CVVH : convection pure (pré/post-dilution). CVVHDF : mixte. Les deux se font sur <b>Prismaflex/PrisMax</b>, avec le citrate Regiocit en PBP. CVVHD : diffusion pure, faite sur <b>multiFiltrate</b> avec le Ci-Ca (citrate 4 % concentré en petit volume). Sur Prismaflex, une « CVVHD au citrate » serait en réalité une CVVHDF, car le Regiocit en PBP est ultrafiltré. HDI : hémodialyse intermittente.</div>
+        <div class="pedago"><b>CVVH</b> : convection pure (pré/post-dilution).<br><b>CVVHDF</b> : mixte (convection + diffusion).<br>Les deux se font sur <b>Prismaflex/PrisMax</b>, avec le citrate Regiocit en PBP.<br><br><b>CVVHD</b> : diffusion pure, faite sur <b>multiFiltrate</b> avec le Ci-Ca (citrate 4 % concentré en petit volume).<br>Sur Prismaflex, une « CVVHD au citrate » serait en réalité une CVVHDF, car le Regiocit en PBP est ultrafiltré.<br><br><b>HDI</b> : hémodialyse intermittente.</div>
       </label>
     </div>
     <div class="grid3">
@@ -977,19 +977,19 @@ function renderPrescription(){
       <label class="field" id="wrap-dose">
         <span class="lbl">Dose prescrite <span class="unit">mL/kg/h</span></span>
         <input type="number" id="in-dose" value="30" min="15" max="50" step="0.5">
-        <div class="pedago">Cible : 30–35 mL/kg/h prescrits pour obtenir 20–25 mL/kg/h réellement délivrés (le débit d'effluent = débit de filtration = débit d'ultrafiltration).</div>
+        <div class="pedago">Cible : 30–35 mL/kg/h prescrits pour obtenir 20–25 mL/kg/h réellement délivrés.<br><br>En CVVH : <b>débit d'effluent = débit de filtration = débit d'ultrafiltration = débit de convection</b> (pré + post + perte patient).<br>En CVVHDF, l'effluent comprend en plus le dialysat : effluent = convection + diffusion.</div>
       </label>
       <label class="field" id="wrap-ff">
         <span class="lbl">FF cible <span class="unit">%</span></span>
         <input type="number" id="in-ff" value="40" min="5" max="50" step="1">
-        <div class="pedago">&lt; 20–25 % en HNF/sans anticoagulation ; &lt; 40–45 % en citrate (la pré-dilution citratée limite l'hémoconcentration intra-filtre). Le Qsg est ici calculé avec la formule <b>hématocrite</b> (voir note en bas de page) : à FF cible identique, elle demande un Qsg plus élevé que la formule simplifiée de l'annexe du guide.</div>
+        <div class="pedago">Cibles :<br>• &lt; 20–25 % en HNF ou sans anticoagulation ;<br>• &lt; 40–45 % en citrate (la pré-dilution citratée limite l'hémoconcentration intra-filtre).<br><br>Le Qsg est calculé avec la formule <b>avec hématocrite</b> : FF = UF / [Qsg × (1 − Hte) + pré] (voir le rappel en bas de page). À FF cible identique, elle demande un Qsg plus élevé que la formule simplifiée de l'annexe du guide.</div>
       </label>
     </div>
     <div class="grid3">
       <label class="field" id="wrap-pp">
         <span class="lbl">Perte patient souhaitée <span class="unit">mL/h</span></span>
         <input type="number" id="in-pp" value="0" min="0" max="500" step="10">
-        <div class="pedago">Ne doit pas excéder la vitesse de remplissage vasculaire. Le seuil littérature associé à une surmortalité est <b>indexé au poids</b> (≈ 1,0–1,75 mL/kg/h selon les séries), pas une valeur absolue fixe.</div>
+        <div class="pedago">Ne doit pas excéder la vitesse de remplissage vasculaire.<br><br>Le seuil associé à une surmortalité dans la littérature est <b>indexé au poids</b> (≈ 1,0–1,75 mL/kg/h selon les séries), pas une valeur absolue fixe.</div>
       </label>
       <label class="field" id="wrap-predil-strategy">
         <span class="lbl">Répartition (HNF / aucune)</span>
@@ -1001,14 +1001,14 @@ function renderPrescription(){
       <label class="field" id="wrap-citrate-target">
         <span class="lbl">Cible [citrate] <span class="unit">mmol/L de sang</span></span>
         <input type="number" id="in-citrate" value="3" min="1.5" max="4.5" step="0.05">
-        <div class="pedago">Initiale usuelle : 2,5–3 mM (CVVH/CVVHDF). En CVVHD, le guide propose une cible initiale plus haute (3,8–4,1 mM) — voir onglet « Citrate ».</div>
+        <div class="pedago">Initiale usuelle : 2,5–3 mM (CVVH/CVVHDF).<br>En CVVHD, le guide propose une cible initiale plus haute (3,8–4,1 mM) — voir l'onglet « Citrate ».</div>
       </label>
     </div>
     <div class="grid3" id="wrap-qd-split-row">
       <label class="field" id="wrap-qd-split">
         <span class="lbl">Part du dialysat (CVVHDF) <span class="unit">% de la dose totale</span></span>
         <input type="number" id="in-qd-split" value="50" min="0" max="100" step="5">
-        <div class="pedago">La dose totale (mL/kg/h) se répartit entre débit de dialysat (diffusion) et débit de pré+post-dilution (convection). 50/50 est un point de départ raisonnable et courant ; la FF n'est calculée que sur la part convective (le dialysat ne concentre pas le sang, donc ne compte pas dans la FF).</div>
+        <div class="pedago">La dose totale (mL/kg/h) se répartit entre débit de dialysat (diffusion) et débit de pré + post-dilution (convection).<br>50/50 est un point de départ raisonnable et courant.<br><br>La FF n'est calculée que sur la part convective : le dialysat ne concentre pas le sang, donc ne compte pas dans la FF.</div>
       </label>
     </div>
     <label class="field" id="wrap-hyperk" style="max-width:340px;">
@@ -1286,11 +1286,11 @@ function recompute(){
     <p class="pedago" style="margin-top:.6rem;">
       ${mode==='cvvhdf' ? `Dose totale = ${fmt(doseTotal)} mL/h, répartie ${fmt(qdSplitPct,0)}% dialysat / ${fmt(100-qdSplitPct,0)}% convection → Qd = ${fmt(qd)} mL/h ; part convective (pré+post+PP) = ${fmt(ufTotal)} mL/h.<br>` : ''}
       ${anticoag==='citrate'
-        ? `Pré-dilution (PPS) = Qsg × [citrate]/(18−[citrate]) — indexée au débit sang, comme prescrit sur la fiche Regiocit, et non au poids. Avec Qsg = ${fmt(qsgMlMn)} mL/mn et cible ${fmt(citrateTarget,2)} mM : PPS = ${fmt(qsgMlH)} × ${fmt(citrateTarget/(18-citrateTarget),3)} = ${fmt(pre)} mL/h. Post-dilution = part convective visée − PPS − perte patient. La valeur de PPS reste une estimation à recaler sur celle réellement affichée par la machine une fois branchée (post = effluent − PPS réel).`
+        ? `Pré-dilution (PPS) = Qsg × [citrate]/(18−[citrate]) — indexée au débit sang, comme prescrit sur la fiche Regiocit, et non au poids.<br>Avec Qsg = ${fmt(qsgMlMn)} mL/mn et cible ${fmt(citrateTarget,2)} mM : PPS = ${fmt(qsgMlH)} × ${fmt(citrateTarget/(18-citrateTarget),3)} = ${fmt(pre)} mL/h. <br>Post-dilution = part convective visée − PPS − perte patient.<br>La valeur de PPS reste une estimation à recaler sur celle réellement affichée par la machine une fois branchée (post = effluent − PPS réel).`
         : (predilStrategy==='tiers_pre'
             ? `Répartition 1/3 pré + 2/3 post : Pré-dilution = part convective / 3 ; Post-dilution = part convective − pré − perte patient.`
             : `Répartition « tout en post » : Pré-dilution = 0 ; Post-dilution = part convective − perte patient.`)
-      }<br>
+      }<br><br>
       ${anticoag==='citrate'
         ? `Qsg = (UF/FF) / [ (1−Hte) + k ] avec k = [citrate]/(18−[citrate]) = ${fmt(citrateTarget/(18-citrateTarget),3)} : (${fmt(ufReal)}/${fmt(ffTarget,0)}%) / (${fmt(1-hte,2)} + ${fmt(citrateTarget/(18-citrateTarget),3)}) = ${fmt(qsgMlH)} mL/h → <b>${fmt(qsgMlMn)} mL/mn</b>`
         : `Qsg = [ UF/FF − pré ] / (1−Hte) = [ ${fmt(ufReal)}/${fmt(ffTarget,0)}% − ${fmt(pre)} ] / (1−${fmt(hte*100,0)}%) = ${fmt(qsgMlH)} mL/h → <b>${fmt(qsgMlMn)} mL/mn</b>`}<br>
