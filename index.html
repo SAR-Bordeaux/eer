@@ -490,7 +490,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.12-bêta du 16/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.13-bêta du 16/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -687,7 +687,7 @@ const DISCORDANCES = [
   {
     titre: "Correction : la pré-dilution citrate (PPS) doit être indexée au débit sang, pas au poids",
     statut: "vigilance",
-    texte: "Une version antérieure de ce calculateur estimait la PPS citrate par une règle fixe (« ≈ 15 mL/kg/h »), reprise telle quelle du guide de service. Cette approximation n'est valable que dans le contexte précis où elle a été établie (CVVH pur, dose ~35 mL/kg/h) : elle ne généralise pas à d'autres réglages (CVVHDF avec répartition dialysat/convection, FF ou cible citrate différentes), où elle peut sous- ou sur-estimer fortement la PPS et fausser en cascade le débit de post-dilution affiché. La fiche produit Regiocit est explicite : le débit de PPS doit être <b>indexé au débit sang (Qsg)</b> pour atteindre une concentration cible de citrate dans le sang, selon PPS = Qsg × [citrate]/([citrate Regiocit, 18 mM] − [citrate]). Le calculateur résout désormais cette relation conjointement avec la formule de FF, au lieu d'appliquer un ratio fixe au poids.",
+    texte: "Une version antérieure de ce calculateur estimait la PPS citrate par une règle fixe (« ≈ 15 mL/kg/h »), reprise telle quelle du guide de service. Cette approximation n'est valable que dans le contexte précis où elle a été établie (CVVH pur, dose ~35 mL/kg/h) : elle ne généralise pas à d'autres réglages (CVVHDF avec répartition dialysat/convection, FF ou cible citrate différentes), où elle peut sous- ou sur-estimer fortement la PPS et fausser en cascade le débit de post-dilution affiché. La fiche produit Regiocit est explicite : le débit de PPS doit être <b>indexé au débit sang (Qsg)</b> pour atteindre une concentration cible de citrate dans le sang, selon PPS = Qsg × [dose de citrate]/18, la dose étant exprimée en mmol par litre de <b>sang</b> (table 1 de la notice : Qsg 100 mL/mn → Regiocit 1 000 mL/h pour 3 mmol/L ; 150 mL/mn → 1 500 mL/h). Le calculateur résout cette relation conjointement avec la formule de FF, au lieu d'appliquer un ratio fixe au poids. <b>Correction du 16/12/2026</b> : la version précédente divisait par (18 − dose) au lieu de 18, ce qui surestimait la PPS de 20 % (1 200 au lieu de 1 000 mL/h à Qsg 100 mL/mn) et diminuait d'autant la post-dilution. Même correction pour le citrate 4 % du Ci-Ca (débit = Qsg × dose / 136). Par ailleurs, la FF cible est désormais un maximum : le Qsg ne descend pas sous 100 mL/mn (guide ; RCP Regiocit : 100–200 mL/mn en CVVH comme en CVVHDF), ni sous Qd/20 en CVVHDF (règle du guide Qd ≤ Qsg/3).",
     source: "FDA Healthcare Provider Fact Sheet — Regiocit ; Morabito et al., Hemodial Int 2013 (PMC3363785) ; protocole Medanta ICCU (PMC11443258)."
   },
   {
@@ -1119,7 +1119,7 @@ function renderPrescription(){
 
   <div class="panel" id="rappel-panel">
     <h3>Rappel — formule utilisée pour le débit sang</h3>
-    <div class="formula-box">FF = UF / [Qsg×(1−Hte/100) + pré]<br>→ Qsg = [ UF/FF − pré ] / (1−Hte/100)<br>Citrate (pré = k × Qsg) : Qsg = (UF/FF) / [ (1−Hte/100) + k ]</div>
+    <div class="formula-box">FF = UF / [Qsg×(1−Hte/100) + pré]<br>→ Qsg = [ UF/FF − pré ] / (1−Hte/100)<br>Citrate (pré = k × Qsg, k = dose/18) : Qsg = (UF/FF) / [ (1−Hte/100) + k ]<br>Qsg retenu = le plus élevé de : Qsg selon la FF, 100 mL/mn, et (CVVHDF) Qd/20</div>
     <p class="small">C'est la formule <b>avec hématocrite</b>, retenue par défaut dans ce calculateur à la demande du service — c'est elle qui produit tous les résultats ci-dessus. UF = ultrafiltration totale (pré + post + perte patient). Formule de la conférence de nomenclature (Neri et al., <i>Crit Care</i> 2016). <b>Corrigée le 16/12/2026</b> : les versions précédentes multipliaient la pré-dilution par l'hématocrite (« pré×Hte »), ce qui surestimait la FF, donc le Qsg, la PPS citrate, et sous-estimait la post-dilution.</p>
     <details class="acc">
       <summary>Formule simplifiée de l'annexe du guide (non utilisée par défaut ici)</summary>
@@ -1225,7 +1225,7 @@ function recompute(){
     </div>
     <p class="pedago">L'épuration dépend essentiellement du Qd et peu du Qsg (FF &lt; 5 %, non pertinente). Respecter le couplage Qsg–Qd : monter proportionnellement plus le Qsg qu'le Qd → alcalose ; l'inverse → acidose.</p>`;
     if(anticoag==='citrate'){
-      const tscMlH = qsgMlMn * 60 * citrateTarget / (136 - citrateTarget);
+      const tscMlH = qsgMlMn * 60 * citrateTarget / 136; // dose en mmol/L de sang (Ci-Ca)
       html += `<div class="reslist" style="margin-top:.6rem;">
         <div class="res-card"><div class="k">Citrate 4 % (estimation)</div><div class="v">${fmt(tscMlH)}<span class="u">mL/h</span></div></div>
         <div class="res-card"><div class="k">Dialysat</div><div class="v" style="font-size:1rem;">${hyperk?'Ci-Ca K2':'Ci-Ca K2 / K4'}<span class="u">(Plus si phosphore bas)</span></div></div>
@@ -1236,24 +1236,31 @@ function recompute(){
     // CVVH or CVVHDF — convective dosing with FF+hematocrite
     const doseTotal = doseTarget * weight; // mL/h, target total effluent (dose KDIGO)
     const qdSplitPct = mode === 'cvvhdf' ? (parseFloat(document.getElementById('in-qd-split').value) || 0) : 0;
-    const qd = doseTotal * (qdSplitPct / 100); // mL/h, dialysat (CVVHDF only)
-    const ufTotal = doseTotal - qd; // mL/h, part convective à répartir en pré/post/PP
+    let qd = doseTotal * (qdSplitPct / 100); // mL/h, dialysat (CVVHDF only)
+    let ufTotal = doseTotal - qd; // mL/h, part convective à répartir en pré/post/PP
     const ff = ffTarget / 100;
-    let pre = 0, post = 0, qsgMlH = 0, postRaw = 0, ffMinCitrate = NaN;
+    let pre = 0, post = 0, qsgMlH = 0, postRaw = 0, splitAdjusted = false;
+    // Planchers de débit sang : 100 mL/mn (guide ; RCP Regiocit : Qsg 100–200 mL/mn) ;
+    // en CVVHDF, Qd ≤ Qsg/3 (même règle que le guide en CVVHD : Qsg mL/mn = Qd mL/h / 20).
+    const QSG_MIN = 100 * 60;
+    const qsgDiff = mode === 'cvvhdf' ? qd * 3 : 0;
+    let qsgFF = 0, qsgReason = 'ff';
+    const pick = (x)=>{ qsgFF = x; let q = x, r = 'ff'; if(QSG_MIN > q){ q = QSG_MIN; r = 'min'; } if(qsgDiff > q){ q = qsgDiff; r = 'diff'; } qsgReason = r; return q; };
 
     if(anticoag === 'citrate'){
-      // PPS indexée au Qsg (fiche Regiocit), pas au poids : PPS = Qsg × k, k = Ct/(Cs-Ct)
-      const citrateStock = 18; // mmol/L, Regiocit
-      const k = citrateTarget / (citrateStock - citrateTarget);
-      // Résolution couplée de FF = UF/[Qsg×(1−Hte) + pré] (Neri 2016) avec pré = Qsg×k,
-      // UF = ultrafiltration totale (pré + post + perte patient) :
-      // Qsg = (UF/FF) / [ (1−Hte) + k ]
+      // Dose de citrate exprimée en mmol par litre de SANG (définition Baxter/Prismaflex) :
+      // PPS = Qsg × [citrate]/18  (ex. Qsg 100 mL/mn, 3 mmol/L → 1 000 mL/h, table 1 de la notice Regiocit)
+      const k = citrateTarget / 18;
+      // FF = UF/[Qsg×(1−Hte) + pré] (Neri 2016), pré = k×Qsg, UF = pré + post + PP → Qsg = (UF/FF)/[(1−Hte)+k]
       const denom = (1 - hte) + k;
-      qsgMlH = denom > 0 ? (ufTotal / ff) / denom : 0;
+      qsgMlH = pick(denom > 0 ? (ufTotal / ff) / denom : 0);
       if(qsgMlH < 0 || !isFinite(qsgMlH)) qsgMlH = 0;
       pre = qsgMlH * k;
       postRaw = ufTotal - pre - ppTarget;
-      ffMinCitrate = ufTotal - ppTarget > 0 ? 100 * k * ufTotal / ((ufTotal - ppTarget) * denom) : NaN;
+      if(postRaw < 0 && mode === 'cvvhdf' && pre + ppTarget <= doseTotal){
+        // la PPS (imposée par le Qsg) ne tient pas dans la part convective choisie : on prend sur le dialysat
+        ufTotal = pre + ppTarget; qd = doseTotal - ufTotal; postRaw = 0; splitAdjusted = true;
+      }
       post = Math.max(postRaw, 0);
     } else {
       if(predilStrategy === 'tiers_pre'){
@@ -1265,7 +1272,7 @@ function recompute(){
       }
       post = Math.max(post, 0);
       const ufRealTmp = pre + post + ppTarget;
-      qsgMlH = ((ufRealTmp / ff) - pre) / (1 - hte);
+      qsgMlH = pick(((ufRealTmp / ff) - pre) / (1 - hte));
       if(qsgMlH < 0 || !isFinite(qsgMlH)) qsgMlH = 0;
     }
     const qsgMlMn = qsgMlH / 60;
@@ -1280,25 +1287,29 @@ function recompute(){
       <div class="res-card"><div class="k">Pré-dilution${anticoag==='citrate'?' (PPS citrate)':''}</div><div class="v">${fmt(pre)}<span class="u">mL/h</span></div></div>
       <div class="res-card"><div class="k">Post-dilution</div><div class="v">${fmt(post)}<span class="u">mL/h</span></div></div>
       <div class="res-card"><div class="k">Débit effluent total</div><div class="v">${fmt(ufReal+qd)}<span class="u">mL/h</span></div></div>
-      <div class="res-card ${ffReal>45?'danger':''}"><div class="k">FF réalisée</div><div class="v">${fmt(ffReal,1)}<span class="u">%</span></div></div>
+      <div class="res-card ${ffReal>45?'danger':''}"><div class="k">FF réalisée${qsgReason!=='ff'?' (&lt; cible)':''}</div><div class="v">${fmt(ffReal,1)}<span class="u">%</span></div></div>
       <div class="res-card ${ppWarn?'danger':(ppCaution?'warn':'')}"><div class="k">Perte patient</div><div class="v">${fmt(ppTarget)}<span class="u">mL/h</span></div></div>
     </div>
     <p class="pedago" style="margin-top:.6rem;">
-      ${mode==='cvvhdf' ? `Dose totale = ${fmt(doseTotal)} mL/h, répartie ${fmt(qdSplitPct,0)}% dialysat / ${fmt(100-qdSplitPct,0)}% convection → Qd = ${fmt(qd)} mL/h ; part convective (pré+post+PP) = ${fmt(ufTotal)} mL/h.<br>` : ''}
+      ${mode==='cvvhdf' ? `Dose totale = ${fmt(doseTotal)} mL/h, répartie ${splitAdjusted?`(ajustée) ${fmt(100*qd/doseTotal,0)}`:fmt(qdSplitPct,0)} % dialysat / ${splitAdjusted?fmt(100-100*qd/doseTotal,0):fmt(100-qdSplitPct,0)} % convection → Qd = ${fmt(qd)} mL/h ; part convective (pré + post + PP) = ${fmt(ufTotal)} mL/h.<br><br>` : ''}
       ${anticoag==='citrate'
-        ? `Pré-dilution (PPS) = Qsg × [citrate]/(18−[citrate]) — indexée au débit sang, comme prescrit sur la fiche Regiocit, et non au poids.<br>Avec Qsg = ${fmt(qsgMlMn)} mL/mn et cible ${fmt(citrateTarget,2)} mM : PPS = ${fmt(qsgMlH)} × ${fmt(citrateTarget/(18-citrateTarget),3)} = ${fmt(pre)} mL/h. <br>Post-dilution = part convective visée − PPS − perte patient.<br>La valeur de PPS reste une estimation à recaler sur celle réellement affichée par la machine une fois branchée (post = effluent − PPS réel).`
+        ? `Pré-dilution (PPS) = Qsg × [citrate]/18 — la dose de citrate est exprimée en mmol par litre de sang (notice Regiocit : Qsg 100 mL/mn → 1 000 mL/h pour 3 mmol/L).<br>Avec Qsg = ${fmt(qsgMlMn)} mL/mn et dose ${fmt(citrateTarget,2)} mmol/L : PPS = ${fmt(qsgMlH)} × ${fmt(citrateTarget/18,3)} = ${fmt(pre)} mL/h.<br>Post-dilution = part convective visée − PPS − perte patient.<br>La valeur de PPS reste une estimation à recaler sur celle réellement affichée par la machine une fois branchée (post = effluent − PPS réel).`
         : (predilStrategy==='tiers_pre'
             ? `Répartition 1/3 pré + 2/3 post : Pré-dilution = part convective / 3 ; Post-dilution = part convective − pré − perte patient.`
             : `Répartition « tout en post » : Pré-dilution = 0 ; Post-dilution = part convective − perte patient.`)
       }<br><br>
       ${anticoag==='citrate'
-        ? `Qsg = (UF/FF) / [ (1−Hte) + k ] avec k = [citrate]/(18−[citrate]) = ${fmt(citrateTarget/(18-citrateTarget),3)} : (${fmt(ufReal)}/${fmt(ffTarget,0)}%) / (${fmt(1-hte,2)} + ${fmt(citrateTarget/(18-citrateTarget),3)}) = ${fmt(qsgMlH)} mL/h → <b>${fmt(qsgMlMn)} mL/mn</b>`
-        : `Qsg = [ UF/FF − pré ] / (1−Hte) = [ ${fmt(ufReal)}/${fmt(ffTarget,0)}% − ${fmt(pre)} ] / (1−${fmt(hte*100,0)}%) = ${fmt(qsgMlH)} mL/h → <b>${fmt(qsgMlMn)} mL/mn</b>`}<br>
+        ? `Qsg selon la FF cible = (UF/FF) / [ (1−Hte) + k ], k = [citrate]/18 = ${fmt(citrateTarget/18,3)} → ${fmt(qsgFF/60)} mL/mn`
+        : `Qsg selon la FF cible = [ UF/FF − pré ] / (1−Hte) → ${fmt(qsgFF/60)} mL/mn`}<br>
+      ${qsgReason==='ff' ? `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b>.` : (qsgReason==='min' ? `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b> = plancher de 100 mL/mn (guide ; RCP Regiocit 100–200 mL/mn). La FF réalisée est donc inférieure à la cible, qui joue le rôle de maximum.` : `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b> = Qd/20 (règle du guide : Qd ≤ Qsg/3 pour saturer le dialysat). La FF réalisée est donc inférieure à la cible, qui joue le rôle de maximum.`)}<br>
       FF = UF / [ Qsg×(1−Hte) + pré ] (Neri et al., Crit Care 2016) : la pré-dilution, acellulaire, s'ajoute en totalité au débit plasmatique entrant dans le filtre.
     </p>`;
 
+    if(splitAdjusted){
+      html += `<div class="banner warn"><span class="ic">⚠️</span><span>Au Qsg retenu (${fmt(qsgMlMn)} mL/mn), la PPS citrate (${fmt(pre)} mL/h) ne tient pas dans la part convective demandée (${fmt(100-qdSplitPct,0)} % de la dose) : la répartition a été ajustée automatiquement (post-dilution 0, dialysat = dose − PPS − perte patient = ${fmt(qd)} mL/h).</span></div>`;
+    }
     if(anticoag==='citrate' && postRaw < 0){
-      html += `<div class="banner danger"><span class="ic">⛔</span><span>Avec cette FF cible, la PPS citrate (${fmt(pre)} mL/h) dépasse à elle seule la part convective prescrite (${fmt(ufTotal-ppTarget)} mL/h hors perte patient) : la post-dilution calculée serait négative (${fmt(postRaw)} mL/h), affichée à 0 et l'effluent réel dépasse la dose visée. Remonter la FF cible à au moins <b>${fmt(Math.ceil(ffMinCitrate),0)} %</b>, ou augmenter la dose, ou baisser la cible citrate.</span></div>`;
+      html += `<div class="banner danger"><span class="ic">⛔</span><span>La PPS citrate (${fmt(pre)} mL/h) dépasse à elle seule la dose convective prescrite (${fmt(ufTotal-ppTarget)} mL/h hors perte patient) : la post-dilution calculée serait négative (${fmt(postRaw)} mL/h), affichée à 0, et l'effluent réel dépasse la dose visée. Augmenter la dose, remonter la FF cible ou baisser la dose de citrate.</span></div>`;
     }
     if(ppTarget > 0){
       if(ppWarn){
@@ -2365,7 +2376,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.12-bêta';
+  var APP_VERSION='0.13-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
