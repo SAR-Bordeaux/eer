@@ -490,7 +490,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.11-bêta du 15/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.12-bêta du 16/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -505,6 +505,9 @@ const SOLUTES = [
   { nom:"Hemosol B0", K:0, Na:140, Ca:1.75, Mg:0.5, Cl:109.5, P:0, lactate:3, HCO3:32, SID:29.75,
     machine:"Prismaflex / PrisMax", roles:["reinjection","dialysat"],
     usage:"Hyperkaliémie menaçante. Relais rapide vers Biphozyl/Phoxilium dès correction." },
+  { nom:"Prismasol 2", K:2, Na:140, Ca:1.75, Mg:0.5, Cl:111.5, P:0, lactate:3, HCO3:32, SID:29.75,
+    machine:"Prismaflex / PrisMax", roles:["reinjection","dialysat"],
+    usage:"Tendance à l'hyperkaliémie (indication du RCP). Alternative à Hemosol B0 quand on veut faire baisser la kaliémie avec moins de risque d'hypokaliémie secondaire. Sans phosphate. Glucose 6,1 mmol/L." },
   { nom:"Phoxilium", K:4, Na:140, Ca:1.25, Mg:0.6, Cl:115.9, P:1.2, lactate:0, HCO3:30, SID:29.95,
     machine:"Prismaflex / PrisMax", roles:["reinjection","dialysat"],
     usage:"Soluté de 1ʳᵉ intention dans la grande majorité des cas (apporte du phosphate)." },
@@ -581,7 +584,7 @@ const MEMBRANES = [
 
 const LEXIQUE = [
   { terme:"Fraction de filtration (FF)", def:"Proportion du plasma traversant le filtre qui est effectivement retirée sous forme d'ultrafiltrat. Reflète la « concentration » du sang dans le filtre — plus elle est élevée, plus le risque de colmatage (hémoconcentration locale) augmente. Le guide propose deux formes : une simplifiée (utilisée dans son exemple chiffré de l'annexe) et une avec hématocrite, retenue par défaut dans ce calculateur. Elles divergent nettement dès un hématocrite « normal » de réanimation (pas seulement en cas d'Hte extrême) : la version avec hématocrite exige un Qsg plus élevé pour une même FF cible, car elle ne compte que le débit plasmatique réel (Qsg×(1−Hte)) plutôt que le débit sanguin total.",
-    formule:"Simplifiée : FF = UF / (Qsg + pré)\nAvec hématocrite (retenue par défaut ici) :\nFF = UF / [Qsg×(1−Hte/100) + pré×Hte/100]" },
+    formule:"Simplifiée : FF = UF / (Qsg + pré)\nAvec hématocrite (retenue par défaut ici, Neri et al. 2016) :\nFF = UF / [Qsg×(1−Hte/100) + pré]\n(UF = pré + post + perte patient ; la pré-dilution, acellulaire, compte en totalité)" },
   { terme:"Débit d'effluent / dose de dialyse", def:"Somme de tous les débits qui sortent du filtre sous forme de liquide épuré : pré-dilution + post-dilution + perte patient (PP). C'est la dose prescrite ; la dose réellement délivrée est toujours un peu inférieure (arrêts machine, procédures)." },
   { terme:"Pré-dilution / Post-dilution", def:"Le soluté de substitution (ou le citrate) peut être réinjecté avant le filtre (pré-dilution, dilue le sang et réduit le colmatage mais dilue aussi l'épuration) ou après (post-dilution, génère l'épuration réelle mais concentre davantage le sang dans le filtre)." },
   { terme:"Cut-off (point de coupure)", def:"Masse moléculaire (en Da) pour laquelle la membrane retient au moins 90 % des molécules de poids ≥ à cette valeur — c'est-à-dire la masse pour laquelle le coefficient de tamisage (SC) vaut 0,1." },
@@ -694,10 +697,10 @@ const DISCORDANCES = [
     source: "Weidhase et al., BMC Nephrol 2025 (ReplaceRhabdo) ; Guzman et al., Blood Purif 2013 ; Gubensek et al., Crit Care 2021."
   },
   {
-    titre: "Cohérence interne du guide : formule de FF simplifiée vs formule avec hématocrite",
+    titre: "Formule de FF avec hématocrite : erreur du guide corrigée (pré-dilution comptée en totalité)",
     statut: "vigilance",
-    texte: "Ce n'est pas un désaccord avec la littérature externe, mais un point de cohérence interne à signaler. Le guide propose la formule simplifiée FF = UF/(Qsg+pré) dans son exemple chiffré de l'annexe (résultat : Qsg ≈ 128 mL/mn pour un patient de 70 kg), et la formule avec hématocrite FF = UF/[Qsg×(1−Hte/100) + pré×Hte/100] comme variante « surtout si hématocrite extrême ». En reprenant l'exemple du guide avec un hématocrite de 30 % — une valeur banale en réanimation, pas extrême — la formule avec hématocrite donne Qsg ≈ 195 mL/mn, soit un écart de plus de 50 %. Ce calculateur applique la formule avec hématocrite par défaut, conformément à la demande explicite du service ; elle est en outre plus prudente (Qsg plus élevé pour une FF cible donnée, donc moins de risque de colmatage). Mais l'écart mérite d'être connu avant de comparer un calcul de cet outil à un calcul « à la main » fait avec la formule simplifiée de l'annexe.",
-    source: "Calcul dérivé directement des deux formules figurant dans le guide (vérifié dans le fichier source)."
+    texte: "Le guide écrit la formule avec hématocrite FF = UF/[Qsg×(1−Hte/100) + pré×Hte/100]. Le terme « pré×Hte » est faux : la pré-dilution est un liquide acellulaire, elle s'ajoute <b>en totalité</b> au débit plasmatique qui entre dans le filtre. La formule de la conférence de nomenclature est FF = UF/[Qsg×(1−Hte) + pré], où UF = pré + post + perte patient (Neri et al., 2016) ; on retrouve la même chose en écrivant (Qsg + pré) × (1 − Hte dilué), avec Hte dilué = Qsg×Hte/(Qsg + pré). Multiplier la pré-dilution par l'hématocrite revenait à n'en compter que 30 % (pour Hte 30 %) : la FF était surestimée, donc le Qsg calculé trop élevé ; en citrate, la PPS (indexée au Qsg) était surestimée et la post-dilution sous-estimée, jusqu'à 0 pour une FF cible de 25 %. Corrigé dans ce calculateur le 16/12/2026. Exemple de l'annexe du guide (70 kg, 30 mL/kg/h, 1/3 en pré, FF 25 %, Hte 30 %) : formule simplifiée 128 mL/mn ; formule avec hématocrite correcte 183 mL/mn (et non 195 mL/mn avec l'ancienne écriture). La formule avec hématocrite reste plus prudente que la simplifiée, car elle ne compte que le débit plasmatique réel.",
+    source: "Neri M, Villa G, Garzotto F, et al. Nomenclature for renal replacement therapy in acute kidney injury: basic principles. Crit Care 2016;20:318 (tableau 2 : QP = (1 − HCT)·QB ; FF = QUF/[QB(1 − HCT) + QR pré]). doi:10.1186/s13054-016-1489-9 ; PMID 27719682."
   },
   {
     titre: "Dose d'épuration prescrite (30–35 mL/kg/h)",
@@ -1014,7 +1017,7 @@ function renderPrescription(){
         <button data-v="non" class="on">Non</button>
         <button data-v="oui">Oui</button>
       </div>
-      <div class="pedago">Oriente vers Hemosol B0 (K 0 mM) en 1ʳᵉ intention, avec relais rapide vers Biphozyl/Phoxilium dès correction.</div>
+      <div class="pedago">Oriente vers Hemosol B0 (K 0 mM) ou Prismasol 2 (K 2 mM) en post-dilution (le citrate reste en PPS), avec relais rapide vers Biphozyl/Phoxilium dès correction.</div>
     </label>
   </div>
 
@@ -1116,15 +1119,15 @@ function renderPrescription(){
 
   <div class="panel" id="rappel-panel">
     <h3>Rappel — formule utilisée pour le débit sang</h3>
-    <div class="formula-box">FF = UF / [Qsg×(1−Hte/100) + pré×Hte/100]<br>→ Qsg = [ UF/FF − pré×Hte/100 ] / (1−Hte/100)</div>
-    <p class="small">C'est la formule <b>avec hématocrite</b>, retenue par défaut dans ce calculateur à la demande du service — c'est elle qui produit tous les résultats ci-dessus.</p>
+    <div class="formula-box">FF = UF / [Qsg×(1−Hte/100) + pré]<br>→ Qsg = [ UF/FF − pré ] / (1−Hte/100)<br>Citrate (pré = k × Qsg) : Qsg = (UF/FF) / [ (1−Hte/100) + k ]</div>
+    <p class="small">C'est la formule <b>avec hématocrite</b>, retenue par défaut dans ce calculateur à la demande du service — c'est elle qui produit tous les résultats ci-dessus. UF = ultrafiltration totale (pré + post + perte patient). Formule de la conférence de nomenclature (Neri et al., <i>Crit Care</i> 2016). <b>Corrigée le 16/12/2026</b> : les versions précédentes multipliaient la pré-dilution par l'hématocrite (« pré×Hte »), ce qui surestimait la FF, donc le Qsg, la PPS citrate, et sous-estimait la post-dilution.</p>
     <details class="acc">
       <summary>Formule simplifiée de l'annexe du guide (non utilisée par défaut ici)</summary>
       <div class="acc-body">
         <div class="formula-box">Qsg = UF / FF − pré</div>
         <p>Exemple du guide : patient 70 kg, CVVH en HNF, sans perte patient. UF = 30 mL/kg/h = 2100 mL/h. Pré-dilution = 2100/3 = 700 mL/h. FF cible &lt; 25 %.<br>
         Qsg = 2100/0,25 − 700 = 8400 − 700 = 7700 mL/h → 7700/60 ≈ <b>128 mL/mn</b> (formule simplifiée).</p>
-        <p>Avec la formule avec hématocrite (Hte 30 %), ce même exemple donne <b>≈ 195 mL/mn</b> — un écart net, pas seulement en Hte extrême. La pré-dilution étant un liquide acellulaire qui dilue le sang, le débit « plasma-équivalent » réellement filtré est Qsg×(1−Hte) + pré, plus faible que Qsg + pré utilisé par la formule simplifiée. Pour une même FF cible, la formule avec hématocrite est donc plus prudente : elle impose un Qsg plus élevé, ce qui protège davantage du colmatage.</p>
+        <p>Avec la formule avec hématocrite (Hte 30 %), ce même exemple donne <b>≈ 183 mL/mn</b> ([8400 − 700]/0,7 = 11 000 mL/h) — un écart net, pas seulement en Hte extrême. La pré-dilution étant un liquide acellulaire qui dilue le sang, le débit « plasma-équivalent » réellement filtré est Qsg×(1−Hte) + pré, plus faible que Qsg + pré utilisé par la formule simplifiée. Pour une même FF cible, la formule avec hématocrite est donc plus prudente : elle impose un Qsg plus élevé, ce qui protège davantage du colmatage.</p>
       </div>
     </details>
   </div>
@@ -1225,7 +1228,7 @@ function recompute(){
       const tscMlH = qsgMlMn * 60 * citrateTarget / (136 - citrateTarget);
       html += `<div class="reslist" style="margin-top:.6rem;">
         <div class="res-card"><div class="k">Citrate 4 % (estimation)</div><div class="v">${fmt(tscMlH)}<span class="u">mL/h</span></div></div>
-        <div class="res-card"><div class="k">Dialysat</div><div class="v" style="font-size:1rem;">Ci-Ca K2 / K4<span class="u">(Plus si phosphore bas)</span></div></div>
+        <div class="res-card"><div class="k">Dialysat</div><div class="v" style="font-size:1rem;">${hyperk?'Ci-Ca K2':'Ci-Ca K2 / K4'}<span class="u">(Plus si phosphore bas)</span></div></div>
       </div>
       <div class="banner info"><span class="ic">ℹ️</span><span><b>Ci-Ca CVVHD sur multiFiltrate</b> : cible citrate initiale <b>3,8–4,1 mmol/L de sang</b>, compensation calcique initiale <b>1,7–1,9 mmol par L d'effluent</b>. Le logiciel Ci-Ca calcule lui-même les débits de citrate et de CaCl₂ à partir du Qsg et du Qd : le débit de citrate ci-dessus n'est qu'un ordre de grandeur. Apport calorique du citrate : voir l'onglet Nutrition &amp; EER.</span></div>`;
     }
@@ -1236,19 +1239,22 @@ function recompute(){
     const qd = doseTotal * (qdSplitPct / 100); // mL/h, dialysat (CVVHDF only)
     const ufTotal = doseTotal - qd; // mL/h, part convective à répartir en pré/post/PP
     const ff = ffTarget / 100;
-    let pre = 0, post = 0, qsgMlH = 0;
+    let pre = 0, post = 0, qsgMlH = 0, postRaw = 0, ffMinCitrate = NaN;
 
     if(anticoag === 'citrate'){
       // PPS indexée au Qsg (fiche Regiocit), pas au poids : PPS = Qsg × k, k = Ct/(Cs-Ct)
       const citrateStock = 18; // mmol/L, Regiocit
       const k = citrateTarget / (citrateStock - citrateTarget);
-      // Résolution couplée de FF = UF/[Qsg(1-Hte)+pré×Hte] avec pré = Qsg×k :
-      // Qsg = (UF/FF) / [ (1-Hte) + k×Hte ]
-      const denom = (1 - hte) + k * hte;
-      qsgMlH = denom > 0 ? ((ufTotal - ppTarget) / ff) / denom : 0;
+      // Résolution couplée de FF = UF/[Qsg×(1−Hte) + pré] (Neri 2016) avec pré = Qsg×k,
+      // UF = ultrafiltration totale (pré + post + perte patient) :
+      // Qsg = (UF/FF) / [ (1−Hte) + k ]
+      const denom = (1 - hte) + k;
+      qsgMlH = denom > 0 ? (ufTotal / ff) / denom : 0;
       if(qsgMlH < 0 || !isFinite(qsgMlH)) qsgMlH = 0;
       pre = qsgMlH * k;
-      post = Math.max(ufTotal - pre - ppTarget, 0);
+      postRaw = ufTotal - pre - ppTarget;
+      ffMinCitrate = ufTotal - ppTarget > 0 ? 100 * k * ufTotal / ((ufTotal - ppTarget) * denom) : NaN;
+      post = Math.max(postRaw, 0);
     } else {
       if(predilStrategy === 'tiers_pre'){
         pre = ufTotal / 3;
@@ -1259,13 +1265,13 @@ function recompute(){
       }
       post = Math.max(post, 0);
       const ufRealTmp = pre + post + ppTarget;
-      qsgMlH = ((ufRealTmp / ff) - (pre * hte)) / (1 - hte);
+      qsgMlH = ((ufRealTmp / ff) - pre) / (1 - hte);
       if(qsgMlH < 0 || !isFinite(qsgMlH)) qsgMlH = 0;
     }
     const qsgMlMn = qsgMlH / 60;
     const ufReal = pre + post + ppTarget; // mL/h, part convective réelle (sert au calcul de FF)
     // recompute realized FF for display (should match target)
-    const ffReal = ufReal / (qsgMlH*(1-hte) + pre*hte) * 100;
+    const ffReal = ufReal / (qsgMlH*(1-hte) + pre) * 100;
 
     html += `<h2>Résultats — ${mode==='cvvh'?'CVVH':'CVVHDF'} <span class="tag ${anticoag==='citrate'?'citrate':(anticoag==='hnf'?'hnf':'')}">${anticoag==='citrate'?'Citrate':(anticoag==='hnf'?'HNF':'Sans anticoagulation')}</span></h2>
     <div class="reslist">
@@ -1285,9 +1291,15 @@ function recompute(){
             ? `Répartition 1/3 pré + 2/3 post : Pré-dilution = part convective / 3 ; Post-dilution = part convective − pré − perte patient.`
             : `Répartition « tout en post » : Pré-dilution = 0 ; Post-dilution = part convective − perte patient.`)
       }<br>
-      Qsg = [ UF/FF − pré×Hte/100 ] / (1−Hte/100) = [ ${fmt(ufReal)}/${fmt(ffTarget,0)}% − ${fmt(pre)}×${fmt(hte*100,0)}% ] / (1−${fmt(hte*100,0)}%) = ${fmt(qsgMlH)} mL/h → <b>${fmt(qsgMlMn)} mL/mn</b>
+      ${anticoag==='citrate'
+        ? `Qsg = (UF/FF) / [ (1−Hte) + k ] avec k = [citrate]/(18−[citrate]) = ${fmt(citrateTarget/(18-citrateTarget),3)} : (${fmt(ufReal)}/${fmt(ffTarget,0)}%) / (${fmt(1-hte,2)} + ${fmt(citrateTarget/(18-citrateTarget),3)}) = ${fmt(qsgMlH)} mL/h → <b>${fmt(qsgMlMn)} mL/mn</b>`
+        : `Qsg = [ UF/FF − pré ] / (1−Hte) = [ ${fmt(ufReal)}/${fmt(ffTarget,0)}% − ${fmt(pre)} ] / (1−${fmt(hte*100,0)}%) = ${fmt(qsgMlH)} mL/h → <b>${fmt(qsgMlMn)} mL/mn</b>`}<br>
+      FF = UF / [ Qsg×(1−Hte) + pré ] (Neri et al., Crit Care 2016) : la pré-dilution, acellulaire, s'ajoute en totalité au débit plasmatique entrant dans le filtre.
     </p>`;
 
+    if(anticoag==='citrate' && postRaw < 0){
+      html += `<div class="banner danger"><span class="ic">⛔</span><span>Avec cette FF cible, la PPS citrate (${fmt(pre)} mL/h) dépasse à elle seule la part convective prescrite (${fmt(ufTotal-ppTarget)} mL/h hors perte patient) : la post-dilution calculée serait négative (${fmt(postRaw)} mL/h), affichée à 0 et l'effluent réel dépasse la dose visée. Remonter la FF cible à au moins <b>${fmt(Math.ceil(ffMinCitrate),0)} %</b>, ou augmenter la dose, ou baisser la cible citrate.</span></div>`;
+    }
     if(ppTarget > 0){
       if(ppWarn){
         html += `<div class="banner danger"><span class="ic">⚠️</span><span>Perte patient = ${fmt(ppWarnPerKg,2)} mL/kg/h — au-delà du seuil littérature (~1,75 mL/kg/h, analyse RENAL) associé à une surmortalité. À rediscuter selon la tolérance hémodynamique.</span></div>`;
@@ -1301,7 +1313,7 @@ function recompute(){
   }
 
   document.getElementById('results-panel').innerHTML = html;
-  renderSuggestion(anticoag, hyperk, document.getElementById('in-context').value, mode, platform);
+  renderSuggestion(anticoag, hyperk, document.getElementById('in-context').value, mode, platform, predilStrategy);
   recomputeVerif(weight, hte, ffTarget, mode, anticoag, citrateTarget);
   syncNutritionCitrateCalc(true);
 }
@@ -1313,7 +1325,7 @@ function recomputeVerif(weight, hte, ffTarget, mode, anticoag, citrateTarget){
   const pp = parseFloat(document.getElementById('in-verif-pp').value) || 0;
   const qsgMlH = qsgMlMn * 60;
   const ufReal = pre + post + pp;
-  const denom = qsgMlH*(1-hte) + pre*hte;
+  const denom = qsgMlH*(1-hte) + pre;
   const ffReal = denom > 0 ? (ufReal / denom) * 100 : NaN;
   const ppPerKg = weight > 0 ? pp / weight : NaN;
   // Clairance machine = [Qsg / (Qsg + pré)] × (pré + post + PP) — cf. Lexique
@@ -1404,8 +1416,8 @@ function computeCitrateAdaptation(mode){
 }
 
 
-function renderSuggestion(anticoag, hyperk, context, mode, platform){
-  let membraneSug, soluteSug, note='';
+function renderSuggestion(anticoag, hyperk, context, mode, platform, predilStrategy){
+  let membraneSug, note='';
   const modeLabel = mode==='cvvh'?'CVVH':(mode==='cvvhdf'?'CVVHDF':(mode==='cvvhd'?'CVVHD':'HDI'));
 
   if(context === 'rhabdo'){
@@ -1464,39 +1476,43 @@ function renderSuggestion(anticoag, hyperk, context, mode, platform){
   // définition — on ne doit jamais suggérer un soluté citraté ici, quel que soit le réglage
   // "Anticoagulation" laissé par ailleurs sur la fiche de prescription.
   const citrateBarre = (context === 'ci-citrate-ci-systemique');
-
-  if(platform === 'fresenius'){
-    if(hyperk){
-      soluteSug = "multiBic sans potassium (K 0 mM)";
-    } else if(anticoag==='citrate' && !citrateBarre){
-      soluteSug = "Citrate de sodium 4 % (pompe dédiée) + Ci-Ca Dialysate K2/K4 + CaCl2 séparé";
-    } else {
-      soluteSug = "multiBic (K 2 ou 4 selon kaliémie)";
+  const useCitrate = anticoag==='citrate' && !citrateBarre && mode!=='hdi';
+  // Cases séparées selon la technique : pré-dilution (PPS) / post-dilution / dialysat
+  const cards = [];
+  let soluNote = '';
+  if(platform === 'prismaflex'){
+    const lowK = "<b>Hemosol B0</b> (K 0 mM) ou <b>Prismasol 2</b> (K 2 mM)";
+    const std = "Phoxilium ou Biphozyl";
+    const conv = hyperk ? lowK : std;
+    if(mode==='cvvh' || mode==='cvvhdf'){
+      const pre = useCitrate ? "<b>Regiocit</b> (citrate 18 mM, sans K) sur la PPS"
+        : (predilStrategy==='tiers_pre' ? conv+" (même soluté qu'en post)" : "Aucune (tout en post)");
+      cards.push(['Pré-dilution (PPS)', pre]);
+      cards.push(['Post-dilution', conv]);
+      if(mode==='cvvhdf') cards.push(['Dialysat', conv]);
     }
-  } else if(platform === 'prismaflex'){
-    if(hyperk){
-      soluteSug = "Hemosol B0 (K 0 mM)";
-    } else if(anticoag==='citrate' && !citrateBarre){
-      soluteSug = "Regiocit (PPS) + Phoxilium ou Biphozyl en post-dilution";
+    if(hyperk) soluNote = "Hyperkaliémie menaçante : Hemosol B0 (K 0) pour la baisse la plus rapide, Prismasol 2 (K 2) si l'on veut limiter le risque d'hypokaliémie secondaire ; contrôler la kaliémie toutes les 2–4 h et passer à Phoxilium/Biphozyl (K 4) dès correction. Hemosol B0 et Prismasol 2 ne contiennent pas de phosphate : surveiller la phosphorémie."
+      + (useCitrate ? " Le citrate reste en PPS (Regiocit, sans potassium) : seule la post-dilution change." : "");
+  } else if(platform === 'fresenius'){
+    if(useCitrate){
+      cards.push(['Anticoagulation', "Citrate de sodium 4 % (pompe dédiée) + CaCl₂ séparé"]);
+      cards.push(['Dialysat', hyperk ? "<b>Ci-Ca Dialysate K2</b> (le plus pauvre en K de la gamme Ci-Ca)" : "Ci-Ca Dialysate K2 / K4 (Plus si phosphore bas)"]);
     } else {
-      soluteSug = "Phoxilium ou Biphozyl";
+      cards.push(['Dialysat', hyperk ? "multiBic sans potassium (K 0 mM)" : "multiBic (K 2 ou 4 selon kaliémie)"]);
     }
-  } else { // autre / non précisé
-    if(hyperk){
-      soluteSug = "Solution sans potassium de votre plateforme (ex. Hemosol B0, multiBic sans K)";
-    } else if(anticoag==='citrate' && !citrateBarre){
-      soluteSug = "Solution citratée de votre plateforme (ex. Regiocit, citrate 4 % Ci-Ca, Prismocitrate) + soluté de réinjection/dialysat associé";
-    } else {
-      soluteSug = "Solution de réinjection/dialysat standard de votre plateforme";
-    }
+    if(hyperk && useCitrate) soluNote = "Hyperkaliémie menaçante en Ci-Ca : le dialysat doit rester un dialysat Ci-Ca (sans calcium) — pas de multiBic sans potassium avec le citrate. Contrôler la kaliémie rapprochée.";
+  } else {
+    if(useCitrate) cards.push(['Anticoagulation', "Solution citratée de votre plateforme (ex. Regiocit, citrate 4 % Ci-Ca)"]);
+    cards.push(['Dialysat / réinjection', hyperk ? "Solution sans potassium (ex. Hemosol B0, multiBic sans K) ou à 2 mM (Prismasol 2)" : "Solution standard de votre plateforme"]);
   }
   document.getElementById('suggestion-box').innerHTML = `
     <div class="reslist" style="margin-top:.6rem;">
       <div class="res-card accent"><div class="k">Membrane — ${modeLabel}</div><div class="v" style="font-size:1rem;">${membraneSug}</div></div>
-      <div class="res-card accent"><div class="k">Soluté</div><div class="v" style="font-size:1rem;">${soluteSug}</div></div>
+      ${cards.map(c=>`<div class="res-card accent"><div class="k">${c[0]}</div><div class="v" style="font-size:1rem;">${c[1]}</div></div>`).join('')}
     </div>
-    <p class="pedago">${note}${hyperk?' Relais rapide vers un soluté avec potassium dès correction de la kaliémie — le soluté entré en début de set ne peut être changé sans restituer le patient, et conditionne la compensation calcique calculée par la machine (citrate). Détail des solutés dans l\'onglet « Membranes & solutés ».':''}</p>
-    ${citrateBarre && anticoag==='citrate' ? `<div class="banner danger"><span class="ic">⛔</span><span>Le sélecteur « Anticoagulation » est resté sur « Citrate », mais ce contexte signifie que le citrate est contre-indiqué — le soluté suggéré ci-dessus l'exclut donc volontairement, quel que soit ce réglage.</span></div>` : ''}
+    ${soluNote?`<div class="banner warn"><span class="ic">⚡</span><span>${soluNote}</span></div>`:''}
+    <p class="pedago">${note}${hyperk?' Le soluté conditionne la compensation calcique calculée par la machine (citrate) : changer de poche selon la procédure de la machine. Détail des solutés dans l\'onglet « Membranes & solutés ».':''}</p>
+    ${citrateBarre && anticoag==='citrate' ? `<div class="banner danger"><span class="ic">⛔</span><span>Le sélecteur « Anticoagulation » est resté sur « Citrate », mais ce contexte signifie que le citrate est contre-indiqué — les solutés suggérés ci-dessus l'excluent donc volontairement, quel que soit ce réglage.</span></div>` : ''}
   `;
 }
 
@@ -2349,7 +2365,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.11-bêta';
+  var APP_VERSION='0.12-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
