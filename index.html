@@ -490,7 +490,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.14-bêta du 16/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.15-bêta du 16/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -1284,8 +1284,8 @@ function recompute(){
     <div class="reslist">
       <div class="res-card accent"><div class="k">Débit sang (Qsg)</div><div class="v">${fmt(qsgMlMn)}<span class="u">mL/mn</span></div></div>
       ${mode==='cvvhdf' ? `<div class="res-card accent"><div class="k">Débit dialysat (Qd)</div><div class="v">${fmt(qd)}<span class="u">mL/h</span></div></div>` : ''}
-      <div class="res-card"><div class="k">Pré-dilution${anticoag==='citrate'?' (PPS citrate)':''}</div><div class="v">${fmt(pre)}<span class="u">mL/h</span></div></div>
-      <div class="res-card"><div class="k">Post-dilution</div><div class="v">${fmt(post)}<span class="u">mL/h</span></div></div>
+      <div class="res-card"><div class="k">Pré-dilution${anticoag==='citrate'?' (PPS citrate)':''}</div><div class="v">${fmt(pre)}<span class="u">mL/h</span></div><div class="small muted">${fmt(pre/weight,1)} mL/kg/h</div></div>
+      <div class="res-card"><div class="k">Post-dilution</div><div class="v">${fmt(post)}<span class="u">mL/h</span></div><div class="small muted">${fmt(post/weight,1)} mL/kg/h</div></div>
       <div class="res-card"><div class="k">Débit effluent total</div><div class="v">${fmt(ufReal+qd)}<span class="u">mL/h</span></div></div>
       <div class="res-card ${ffReal>45?'danger':''}"><div class="k">FF réalisée${qsgReason!=='ff'?' (&lt; cible)':''}</div><div class="v">${fmt(ffReal,1)}<span class="u">%</span></div></div>
       <div class="res-card ${ppWarn?'danger':(ppCaution?'warn':'')}"><div class="k">Perte patient</div><div class="v">${fmt(ppTarget)}<span class="u">mL/h</span></div></div>
@@ -2378,7 +2378,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.14-bêta';
+  var APP_VERSION='0.15-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
