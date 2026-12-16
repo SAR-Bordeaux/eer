@@ -490,7 +490,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.13-bêta du 16/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.14-bêta du 16/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -1920,17 +1920,19 @@ function renderNutrition(){
 
   <div class="panel">
     <h2>Cibles caloriques et protéiques sous EER</h2>
-    <div class="banner info"><span class="ic">ℹ️</span><span>Protocole NAR 2026 / RFE SFAR/HAS 2026 : les cibles sont fixées par la <b>phase clinique</b>. L'EER ne modifie la cible protéique qu'en <b>réhabilitation</b> (compensation des pertes de l'épuration).</span></div>
+    <div class="banner info"><span class="ic">ℹ️</span><span>Protocole NAR 2026 / RFE SFAR/HAS 2026 : les cibles sont fixées par la <b>phase clinique</b>.<br>L'EER ne modifie la cible protéique qu'en <b>réhabilitation</b> (compensation des pertes de l'épuration).</span></div>
     <div class="table-scroll"><table>
       <thead><tr><th>Phase</th><th>kcal/kg/j (apports totaux)</th><th>Protéines g/kg/j</th></tr></thead>
       <tbody>
         <tr><td><b>Choc / DMV</b></td><td>≤ 10</td><td>≤ 0,4</td></tr>
         <tr><td><b>Stabilisation</b></td><td>≤ 20</td><td>≤ 0,9</td></tr>
-        <tr><td><b>Réhabilitation</b></td><td>20–25</td><td>1,2–1,5 · <b>EERc ou HDI : 1,5</b> · IRenA sans EER : 0,9</td></tr>
+        <tr><td rowspan="3"><b>Réhabilitation</b></td><td rowspan="3">20–25</td><td><b>1,2–1,5</b><br><span class="small">cas général</span></td></tr>
+        <tr><td><b>1,5</b><br><span class="small">sous EERc ou HDI</span></td></tr>
+        <tr><td><b>0,9</b><br><span class="small">IRenA sans EER</span></td></tr>
         <tr><td><b>Post-opératoire</b></td><td>20–25</td><td>1,0–1,3</td></tr>
       </tbody>
     </table></div>
-    <p class="pedago">En choc et en stabilisation, ce sont des <b>plafonds</b> qui incluent les apports non nutritionnels (citrate, propofol, glucose) : le citrate de l'EER compte donc dans le plafond. En IRenA sans EER, pas de bénéfice démontré d'apports protéiques plus élevés. Poids nutritionnel : poids réel sec (antérieur à l'épisode) si IMC ≤ 30, poids ajusté si IMC &gt; 30.</p>
+    <p class="pedago">En choc et en stabilisation, ce sont des <b>plafonds</b> qui incluent les apports non nutritionnels (citrate, propofol, glucose) : le citrate de l'EER compte donc dans le plafond.<br><br>En IRenA sans EER, pas de bénéfice démontré d'apports protéiques plus élevés.<br><br>Poids nutritionnel : poids réel sec (antérieur à l'épisode) si IMC ≤ 30, poids ajusté si IMC &gt; 30.</p>
   </div>
 
   <div class="panel">
@@ -2376,7 +2378,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.13-bêta';
+  var APP_VERSION='0.14-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
