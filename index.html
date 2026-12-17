@@ -490,7 +490,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.15-bêta du 16/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.16-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -952,7 +952,12 @@ function renderPrescription(){
       <label class="field">
         <span class="lbl">Hématocrite <span class="unit">%</span></span>
         <input type="number" id="in-hte" value="30" min="10" max="60" step="1">
-        <div class="pedago">Utilisé dans la formule de FF retenue ici (avec hématocrite), plus fiable que la formule simplifiée si l'Hte est extrême.</div>
+        <span class="lbl" style="margin-top:.5rem;">Formule de FF</span>
+        <div class="seg" id="seg-ffform">
+          <button data-v="hte" class="on">Avec Hte</button>
+          <button data-v="simple">Sans Hte</button>
+        </div>
+        <div class="pedago"><b>Avec Hte</b> : FF = UF / [Qsg × (1 − Hte) + pré] — plus exacte, ne compte que le plasma réellement filtrable.<br><b>Sans Hte</b> (simplifiée, annexe du guide) : FF = UF / (Qsg + pré) — sous-estime la FF réelle, donc donne un Qsg plus bas.<br>L'autre valeur de FF est toujours affichée dans les résultats.</div>
       </label>
       <label class="field">
         <span class="lbl">Mode d'EER</span>
@@ -1017,7 +1022,7 @@ function renderPrescription(){
         <button data-v="non" class="on">Non</button>
         <button data-v="oui">Oui</button>
       </div>
-      <div class="pedago">Oriente vers Hemosol B0 (K 0 mM) ou Prismasol 2 (K 2 mM) en post-dilution (le citrate reste en PPS), avec relais rapide vers Biphozyl/Phoxilium dès correction.</div>
+      <div class="pedago" id="hyperk-help" style="display:none"></div>
     </label>
   </div>
 
@@ -1135,7 +1140,7 @@ function renderPrescription(){
 }
 
 function attachPrescriptionEvents(){
-  document.querySelectorAll('#seg-mode button, #seg-anticoag button, #seg-predil button, #seg-hyperk button').forEach(btn=>{
+  document.querySelectorAll('#seg-mode button, #seg-anticoag button, #seg-predil button, #seg-hyperk button, #seg-ffform button').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
       btn.classList.add('on');
@@ -1171,7 +1176,9 @@ function getSeg(id){
 
 function recompute(){
   const weight = parseFloat(document.getElementById('in-weight').value) || 70;
-  const hte = (parseFloat(document.getElementById('in-hte').value) || 30) / 100;
+  const hteReal = (parseFloat(document.getElementById('in-hte').value) || 30) / 100;
+  const ffSimple = getSeg('seg-ffform') === 'simple';
+  const hte = ffSimple ? 0 : hteReal; // formule simplifiée = formule avec Hte à 0
   const mode = getSeg('seg-mode');
   const anticoag = getSeg('seg-anticoag');
   const doseTarget = parseFloat(document.getElementById('in-dose').value) || 32;
@@ -1180,6 +1187,7 @@ function recompute(){
   const predilStrategy = getSeg('seg-predil');
   const citrateTarget = parseFloat(document.getElementById('in-citrate').value) || 3;
   const hyperk = getSeg('seg-hyperk') === 'oui';
+  { const h=document.getElementById('hyperk-help'); if(h){ h.style.display = hyperk ? '' : 'none'; h.innerHTML = hyperk ? 'Post-dilution (et dialysat en CVVHDF) : <b>Hemosol B0</b> (K 0 mM) ou <b>Prismasol 2</b> (K 2 mM).<br>En citrate, le Regiocit reste en PPS : seule la post-dilution change.<br>Relais par Biphozyl/Phoxilium (K 4) dès la correction de la kaliémie.' : ''; } }
   // Compartimentage NAR : CVVH/CVVHDF sur Prismaflex/PrisMax, CVVHD sur multiFiltrate (Ci-Ca), HDI sur générateur
   const platform = PLATFORM_BY_MODE[mode];
   document.getElementById('platform-badge').innerHTML = PLATFORM_LABEL[platform];
@@ -1279,6 +1287,7 @@ function recompute(){
     const ufReal = pre + post + ppTarget; // mL/h, part convective réelle (sert au calcul de FF)
     // recompute realized FF for display (should match target)
     const ffReal = ufReal / (qsgMlH*(1-hte) + pre) * 100;
+    const ffOther = ffSimple ? ufReal / (qsgMlH*(1-hteReal) + pre) * 100 : ufReal / (qsgMlH + pre) * 100;
 
     html += `<h2>Résultats — ${mode==='cvvh'?'CVVH':'CVVHDF'} <span class="tag ${anticoag==='citrate'?'citrate':(anticoag==='hnf'?'hnf':'')}">${anticoag==='citrate'?'Citrate':(anticoag==='hnf'?'HNF':'Sans anticoagulation')}</span></h2>
     <div class="reslist">
@@ -1287,7 +1296,7 @@ function recompute(){
       <div class="res-card"><div class="k">Pré-dilution${anticoag==='citrate'?' (PPS citrate)':''}</div><div class="v">${fmt(pre)}<span class="u">mL/h</span></div><div class="small muted">${fmt(pre/weight,1)} mL/kg/h</div></div>
       <div class="res-card"><div class="k">Post-dilution</div><div class="v">${fmt(post)}<span class="u">mL/h</span></div><div class="small muted">${fmt(post/weight,1)} mL/kg/h</div></div>
       <div class="res-card"><div class="k">Débit effluent total</div><div class="v">${fmt(ufReal+qd)}<span class="u">mL/h</span></div></div>
-      <div class="res-card ${ffReal>45?'danger':''}"><div class="k">FF réalisée${qsgReason!=='ff'?' (&lt; cible)':''}</div><div class="v">${fmt(ffReal,1)}<span class="u">%</span></div></div>
+      <div class="res-card ${ffReal>45?'danger':''}"><div class="k">FF réalisée ${ffSimple?'sans Hte':'avec Hte'}${qsgReason!=='ff'?' (&lt; cible)':''}</div><div class="v">${fmt(ffReal,1)}<span class="u">%</span></div><div class="small muted">${ffSimple?'avec Hte':'sans Hte'} : ${fmt(ffOther,1)} %</div></div>
       <div class="res-card ${ppWarn?'danger':(ppCaution?'warn':'')}"><div class="k">Perte patient</div><div class="v">${fmt(ppTarget)}<span class="u">mL/h</span></div></div>
     </div>
     <p class="pedago" style="margin-top:.6rem;">
@@ -1299,11 +1308,14 @@ function recompute(){
             : `Répartition « tout en post » : Pré-dilution = 0 ; Post-dilution = part convective − perte patient.`)
       }<br><br>
       ${anticoag==='citrate'
-        ? `Qsg selon la FF cible = (UF/FF) / [ (1−Hte) + k ], k = [citrate]/18 = ${fmt(citrateTarget/18,3)} → ${fmt(qsgFF/60)} mL/mn`
-        : `Qsg selon la FF cible = [ UF/FF − pré ] / (1−Hte) → ${fmt(qsgFF/60)} mL/mn`}<br>
+        ? (ffSimple ? `Qsg selon la FF cible (sans Hte) = (UF/FF) / (1 + k), k = [citrate]/18 = ${fmt(citrateTarget/18,3)} → ${fmt(qsgFF/60)} mL/mn` : `Qsg selon la FF cible = (UF/FF) / [ (1−Hte) + k ], k = [citrate]/18 = ${fmt(citrateTarget/18,3)} → ${fmt(qsgFF/60)} mL/mn`)
+        : (ffSimple ? `Qsg selon la FF cible (sans Hte) = UF/FF − pré → ${fmt(qsgFF/60)} mL/mn` : `Qsg selon la FF cible = [ UF/FF − pré ] / (1−Hte) → ${fmt(qsgFF/60)} mL/mn`)}<br>
       ${qsgReason==='ff' ? `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b>.` : (qsgReason==='min' ? `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b> = plancher de 100 mL/mn (guide ; RCP Regiocit 100–200 mL/mn). La FF réalisée est donc inférieure à la cible, qui joue le rôle de maximum.` : `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b> = Qd/20 (règle du guide : Qd ≤ Qsg/3 pour saturer le dialysat). La FF réalisée est donc inférieure à la cible, qui joue le rôle de maximum.`)}<br>
-      FF = UF / [ Qsg×(1−Hte) + pré ] (Neri et al., Crit Care 2016) : la pré-dilution, acellulaire, s'ajoute en totalité au débit plasmatique entrant dans le filtre.
+      ${ffSimple ? `Formule choisie : FF = UF / (Qsg + pré), simplifiée. Elle compte les globules rouges comme du plasma filtrable et sous-estime donc la FF réelle (ici ${fmt(ffOther,1)} % avec Hte ${fmt(hteReal*100,0)} %).` : `FF = UF / [ Qsg×(1−Hte) + pré ] (Neri et al., Crit Care 2016) : la pré-dilution, acellulaire, s'ajoute en totalité au débit plasmatique entrant dans le filtre.`}
     </p>`;
+    if(ffSimple && ffOther > (anticoag==='citrate' ? 45 : 25)){
+      html += `<div class="banner warn"><span class="ic">⚠️</span><span>Calculée avec l'hématocrite (${fmt(hteReal*100,0)} %), la FF réelle de ce réglage est de <b>${fmt(ffOther,1)} %</b>, au-dessus de la cible ${anticoag==='citrate'?'citrate (&lt; 40–45 %)':'HNF / sans anticoagulation (&lt; 20–25 %)'} : risque de colmatage.</span></div>`;
+    }
 
     if(splitAdjusted){
       html += `<div class="banner warn"><span class="ic">⚠️</span><span>Au Qsg retenu (${fmt(qsgMlMn)} mL/mn), la PPS citrate (${fmt(pre)} mL/h) ne tient pas dans la part convective demandée (${fmt(100-qdSplitPct,0)} % de la dose) : la répartition a été ajustée automatiquement (post-dilution 0, dialysat = dose − PPS − perte patient = ${fmt(qd)} mL/h).</span></div>`;
@@ -1325,7 +1337,7 @@ function recompute(){
 
   document.getElementById('results-panel').innerHTML = html;
   renderSuggestion(anticoag, hyperk, document.getElementById('in-context').value, mode, platform, predilStrategy);
-  recomputeVerif(weight, hte, ffTarget, mode, anticoag, citrateTarget);
+  recomputeVerif(weight, hteReal, ffTarget, mode, anticoag, citrateTarget);
   syncNutritionCitrateCalc(true);
 }
 
@@ -1338,13 +1350,14 @@ function recomputeVerif(weight, hte, ffTarget, mode, anticoag, citrateTarget){
   const ufReal = pre + post + pp;
   const denom = qsgMlH*(1-hte) + pre;
   const ffReal = denom > 0 ? (ufReal / denom) * 100 : NaN;
+  const ffSimpleV = (qsgMlH + pre) > 0 ? (ufReal / (qsgMlH + pre)) * 100 : NaN;
   const ppPerKg = weight > 0 ? pp / weight : NaN;
   // Clairance machine = [Qsg / (Qsg + pré)] × (pré + post + PP) — cf. Lexique
   const clairanceMlH = (qsgMlH + pre) > 0 ? (qsgMlH / (qsgMlH + pre)) * ufReal : NaN;
   const clairanceMlMn = clairanceMlH / 60;
 
   let html = `<div class="reslist" style="margin-top:.8rem;">
-    <div class="res-card ${ffReal>45?'danger':(ffReal>30?'warn':'accent')}"><div class="k">FF actuellement en cours</div><div class="v">${fmt(ffReal,1)}<span class="u">%</span></div></div>
+    <div class="res-card ${ffReal>45?'danger':(ffReal>30?'warn':'accent')}"><div class="k">FF actuellement en cours (avec Hte)</div><div class="v">${fmt(ffReal,1)}<span class="u">%</span></div><div class="small muted">sans Hte : ${fmt(ffSimpleV,1)} %</div></div>
     <div class="res-card accent"><div class="k">Clairance machine</div><div class="v">${fmt(clairanceMlMn,1)}<span class="u">mL/mn</span></div></div>
     <div class="res-card"><div class="k">Débit effluent total</div><div class="v">${fmt(ufReal)}<span class="u">mL/h</span></div></div>
     <div class="res-card"><div class="k">Perte patient</div><div class="v">${fmt(ppPerKg,2)}<span class="u">mL/kg/h</span></div></div>
@@ -1582,8 +1595,20 @@ function renderSevrage(){
   return `
   <div class="panel">
     <h2>Avant le branchement</h2>
-    <p class="small">Calcémie ionisée <b>normale</b> avant branchement obligatoire (indispensable si citrate). Deux personnes nécessaires ; médecin présent au premier branchement. Test de perméabilité des deux voies du cathéter.</p>
-    <p class="small mb0">Pas de convection au démarrage (ni substitution ni perte patient) — Qsg 80 mL/mn, puis monter par paliers de 20 jusqu'à la cible. En hémofiltration : démarrer la convection une fois le Qsg cible atteint, pour éviter l'hémoconcentration dans le filtre.</p>
+    <ul class="small">
+      <li>Calcémie ionisée <b>normale</b> avant branchement : obligatoire, indispensable si citrate.</li>
+      <li>Deux personnes nécessaires ; médecin présent au premier branchement.</li>
+      <li>Test de perméabilité des deux voies du cathéter.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Branchement</h2>
+    <ul class="small mb0">
+      <li>Pas de convection au démarrage : ni substitution, ni perte patient.</li>
+      <li>Qsg de départ 80 mL/mn, puis monter par paliers de 20 mL/mn jusqu'à la cible.</li>
+      <li>En hémofiltration : démarrer la convection une fois le Qsg cible atteint, pour éviter l'hémoconcentration dans le filtre.</li>
+    </ul>
   </div>
 
   <div class="panel">
@@ -2378,7 +2403,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.15-bêta';
+  var APP_VERSION='0.16-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
