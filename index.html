@@ -490,7 +490,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.21-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.22-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -529,7 +529,7 @@ const SOLUTES = [
   // ---- Fresenius multiFiltrate / multiFiltratePRO ----
   { nom:"multiBic (sans potassium)", K:0, Na:140, Ca:1.5, Mg:0.5, Cl:109, P:0, HCO3:35, SID:33,
     machine:"Fresenius multiFiltrate", roles:["reinjection","dialysat"],
-    usage:"Équivalent fonctionnel de Hemosol B0/Phoxilium côté Fresenius : solution polyvalente (réinjection en CVVH, dialysat en CVVHD/CVVHDF) hors contexte citrate. Existe en 4 versions selon le potassium : sans potassium (composition confirmée ci-contre), 2, 3 et 4 mmol/L de potassium (RCP correspondantes, composition non reprise ici). Pas de variante identifiée selon la concentration en calcium — contrairement à la gamme Prismasate/PrismaSol de Baxter, multiBic ne varie qu'au niveau du potassium." },
+    usage:"Équivalent fonctionnel de Hemosol B0/Phoxilium côté Fresenius : solution polyvalente (réinjection en CVVH, dialysat en CVVHD) hors contexte citrate. Existe en 4 versions selon le potassium : sans potassium (composition confirmée ci-contre), 2, 3 et 4 mmol/L de potassium (RCP correspondantes, composition non reprise ici). Pas de variante identifiée selon la concentration en calcium — contrairement à la gamme Prismasate/PrismaSol de Baxter, multiBic ne varie qu'au niveau du potassium." },
   { nom:"multiPlus", SID:null,
     machine:"Fresenius multiFiltrate", roles:["reinjection","dialysat"],
     usage:"Solution phosphatée de la gamme Fresenius, avec un magnésium plus élevé — l'équivalent conceptuel du Phoxilium côté Fresenius. Composition chiffrée non retrouvée avec certitude dans les sources consultées — se référer à la RCP locale avant utilisation." },
@@ -554,7 +554,7 @@ const SOLUTES = [
 // notoirement confuse dans la littérature (les bornes ci-dessous sont indicatives).
 const CUTOFF_CATEGORIES = [
   { id:"standard", nom:"High-flux (standard)", bornes:"≈ 20–40 kDa",
-    def:"Catégorie des filtres de routine. Laissent passer l'eau, les électrolytes et les petites/moyennes molécules (urée, créatinine, jusqu'à la β2-microglobuline pour les plus perméables) tout en retenant l'albumine (66 kDa). C'est la catégorie de référence pour l'EER courante — ST150, oXiris et Ultraflux AV1000S en font partie." },
+    def:"Catégorie des filtres de routine. Laissent passer l'eau, les électrolytes et les petites/moyennes molécules (urée, créatinine, jusqu'à la β2-microglobuline pour les plus perméables) tout en retenant l'albumine (66 kDa). C'est la catégorie de référence pour l'EER courante — ST150, HF1400, oXiris et Ultraflux AV1000S en font partie." },
   { id:"mco", nom:"Medium cut-off (MCO, « cut-off moyen »)", bornes:"≈ 40–50 kDa",
     def:"Catégorie intermédiaire, plus perméable que le high-flux standard : laisse passer des molécules plus grosses comme la myoglobine (17 kDa) et les chaînes légères libres (22–45 kDa selon kappa/lambda), tout en limitant la fuite d'albumine grâce à un profil de tamisage plus abrupt que les vrais high cut-off. EMiC2 et Theranova en font partie." },
   { id:"hco", nom:"High cut-off (HCO)", bornes:"≈ 60–65 kDa",
@@ -566,12 +566,14 @@ const CUTOFF_CATEGORIES = [
 const MEMBRANES = [
   { nom:"ST 150", type:"Standard (high-flux)", tech:"AN69ST (AN69 + traitement de surface polyéthylèneimine/PEI)", cutoffKda:40, cutoff:"≈ 40 kDa (SC 0,1)", category:"standard", surface:"1,5 m²", machine:"Prismaflex / PrisMax",
     detail:"Membrane de référence du service. Le traitement PEI ne sert pas qu'à la biocompatibilité : il confère une capacité d'<b>adsorption propre</b> pour des molécules de haut poids comme la myoglobine et la β2-microglobuline — le ST150 n'est donc pas inerte pour la rhabdomyolyse, même s'il reste nettement moins efficace qu'un cut-off moyen/haut. Si épuration insuffisante malgré une dose d'épuration appropriée, changer la membrane même si PTM/ΔP restent corrects — probable colmatage ou thrombose débutante non encore visible sur les pressions." },
+  { nom:"HF 1400", type:"Standard (high-flux) — non adsorbante", tech:"PAES (polyaryléthersulfone)", cutoffKda:39, cutoff:"High-flux (SC albumine < 0,01) — très faible adsorption protéique", category:"standard", surface:"1,4 m²", machine:"Prismaflex / PrisMax",
+    detail:"Alternative au ST150 sur Prismaflex/PrisMax. Membrane PAES conçue pour une <b>adsorption protéique minimale</b>, contrairement à l'AN69ST.<br><br>À privilégier quand l'adsorption sur AN69ST pose problème, en particulier pour les médicaments adsorbés : <b>caspofungine</b>, et à discuter pour la vancomycine (voir l'onglet Médicaments).<br><br>Qsg minimum 100 mL/mn (fiche technique Baxter)." },
   { nom:"oXiris", type:"Adsorbante (base AN69ST)", tech:"AN69ST + PEI renforcé + héparine greffée en surface (structure à 3 couches)", cutoffKda:40, cutoff:"≈ 40 kDa — identique au ST150 (même membrane de base)", category:"standard", surface:"1,5 m²", machine:"Prismaflex / PrisMax",
     detail:"Ce n'est pas un cut-off supérieur au ST150 : c'est le même AN69ST avec une couche adsorbante (endotoxines/cytokines) et un greffage héparine en plus. Indiqué en choc septique/hyperinflammation pour l'hémoadsorption, ou si CI au citrate et à l'anticoagulation systémique. Grande prudence médicamenteuse (ATB ++). Prudence, voire contre-indication selon les équipes, en cas de TIH (héparine de surface, même si non systémique)." },
   { nom:"CytoSorb", type:"Adsorbant pur (hors catégorie — ne filtre rien)", tech:"Billes de polystyrène-divinylbenzène poreuses, revêtement polyvinylpyrrolidone", cutoffKda:57, cutoff:"Adsorption jusqu'à ≈ 55–60 kDa", category:"adsorbant", surface:"≈ 45 000 m² (surface interne)", machine:"Prismaflex / PrisMax",
     detail:"Pas de filtration : ni épuration des petites toxines/électrolytes par ce biais, ni perte patient additionnelle (volume entrant = volume sortant). Indications officielles du fabricant : cytokines, myoglobine, bilirubine, et (en peropératoire de CEC) ticagrélor/rivaroxaban. À monter en série avec une membrane de CVVH/CVVHD si IRénA associée. Cartouche universelle, également compatible avec la plateforme Fresenius (voir tableau ci-dessous)." },
   { nom:"Ultraflux AV1000S", type:"Standard (high-flux) — équivalent Fresenius du ST150", tech:"Fresenius Polysulfone", cutoffKda:30, cutoff:"≈ 30 kDa", category:"standard", surface:"1,8 m²", machine:"Fresenius multiFiltrate",
-    detail:"C'est le filtre standard de la gamme Ultraflux (même famille que l'AV400S/AV600S, juste une surface différente) utilisé pour la CVVH/CVVHD/CVVHDF de routine sur multiFiltrate — l'équivalent fonctionnel du ST150 côté Fresenius, mais pas la même membrane (polysulfone vs AN69ST) ni le même mode d'adsorption. Élimine les molécules jusqu'à ≈30 kDa tout en retenant l'albumine." },
+    detail:"C'est le filtre standard de la gamme Ultraflux (même famille que l'AV400S/AV600S, juste une surface différente) utilisé pour la CVVH/CVVHD de routine sur multiFiltrate — l'équivalent fonctionnel du ST150 côté Fresenius, mais pas la même membrane (polysulfone vs AN69ST) ni le même mode d'adsorption. Élimine les molécules jusqu'à ≈30 kDa tout en retenant l'albumine." },
   { nom:"EMiC 2 (Ultraflux)", type:"Cut-off moyen (« medium cut-off »)", tech:"Polysulfone", cutoffKda:45, cutoff:"45 kDa (SC β2-microglobuline 0,9 ; SC albumine 0,01)", category:"mco", surface:"1,8 m²", machine:"Fresenius multiFiltrate",
     detail:"Validé spécifiquement par Fresenius pour le <b>Ci-Ca CVVHD</b> (diffusion) — c'est là que le gain est le plus net, car la diffusion seule via un filtre standard épure très mal la myoglobine. Clairance de la myoglobine, des chaînes légères et de l'IL-6/IL-8 nettement supérieure à un filtre standard (Ultraflux AV1000S), sans la perte albuminique importante des vrais « high cut-off ». Grande prudence médicamenteuse (ATB ++). Non compatible Prismaflex/PrisMax (cassettes propriétaires différentes)." },
   { nom:"CytoSorb", type:"Adsorbant pur (hors catégorie — ne filtre rien)", tech:"Billes de polystyrène-divinylbenzène poreuses, revêtement polyvinylpyrrolidone", cutoffKda:57, cutoff:"Adsorption jusqu'à ≈ 55–60 kDa", category:"adsorbant", surface:"≈ 45 000 m² (surface interne)", machine:"Fresenius multiFiltrate",
@@ -585,7 +587,7 @@ const MEMBRANES = [
 const LEXIQUE = [
   { terme:"Fraction de filtration (FF)", def:"Proportion du plasma traversant le filtre qui est effectivement retirée sous forme d'ultrafiltrat. Reflète la « concentration » du sang dans le filtre — plus elle est élevée, plus le risque de colmatage (hémoconcentration locale) augmente. Le guide propose deux formes : une simplifiée (utilisée dans son exemple chiffré de l'annexe) et une avec hématocrite, retenue par défaut dans ce calculateur. Elles divergent nettement dès un hématocrite « normal » de réanimation (pas seulement en cas d'Hte extrême) : la version avec hématocrite exige un Qsg plus élevé pour une même FF cible, car elle ne compte que le débit plasmatique réel (Qsg×(1−Hte)) plutôt que le débit sanguin total.",
     formule:"Simplifiée : FF = UF / (Qsg + pré)\nAvec hématocrite (retenue par défaut ici, Neri et al. 2016) :\nFF = UF / [Qsg×(1−Hte/100) + pré]\n(UF = pré + post + perte patient ; la pré-dilution, acellulaire, compte en totalité)" },
-  { terme:"Débit d'effluent / dose de dialyse", def:"Somme de tous les débits qui sortent du filtre sous forme de liquide épuré : pré-dilution + post-dilution + perte patient (PP), plus le dialysat en CVVHDF/CVVHD.<br>En CVVH, <b>débit d'effluent = débit de convection</b> (= débit de filtration = débit d'ultrafiltration).<br>C'est la dose prescrite ; la dose réellement délivrée est toujours un peu inférieure (arrêts machine, procédures)." },
+  { terme:"Débit d'effluent / dose de dialyse", def:"Somme de tous les débits qui sortent du filtre sous forme de liquide épuré : pré-dilution + post-dilution + perte patient (PP), ou le dialysat en CVVHD.<br>En CVVH, <b>débit d'effluent = débit de convection</b> (= débit de filtration = débit d'ultrafiltration).<br>C'est la dose prescrite ; la dose réellement délivrée est toujours un peu inférieure (arrêts machine, procédures)." },
   { terme:"Pré-dilution / Post-dilution", def:"Le soluté de substitution (ou le citrate) peut être réinjecté avant le filtre (pré-dilution, dilue le sang et réduit le colmatage mais dilue aussi l'épuration) ou après (post-dilution, génère l'épuration réelle mais concentre davantage le sang dans le filtre)." },
   { terme:"Cut-off (point de coupure)", def:"Masse moléculaire (en Da) pour laquelle la membrane retient au moins 90 % des molécules de poids ≥ à cette valeur — c'est-à-dire la masse pour laquelle le coefficient de tamisage (SC) vaut 0,1." },
   { terme:"Coefficient de tamisage (Sieving coefficient, SC)", def:"Rapport entre la concentration d'un soluté dans l'ultrafiltrat et sa concentration plasmatique avant filtration : SC = [ultrafiltrat] / [plasma]. SC = 1 → passage libre. SC = 0 → ne passe pas." },
@@ -596,7 +598,7 @@ const LEXIQUE = [
   { terme:"SID — Strong Ion Difference", def:"Différence des ions forts, déterminant majeur du pH plasmatique (approche de Stewart). Physiologique ≈ 39–42 mEq/L. Utile pour comprendre pourquoi certains solutés/citrate génèrent une alcalose ou une acidose.",
     formule:"SID = Na + K + Ca + Mg − Cl − lactate" },
   { terme:"Clairance machine", def:"Estimation de la clairance effective délivrée par le circuit, à distinguer de la clairance rénale native.",
-    formule:"Clairance (convective) = [Qsg / (Qsg + pré)] × (pré + post + PP) — en CVVHDF/CVVHD, la clairance diffusive (≈ Qd) s'y ajoute" },
+    formule:"Clairance (convective) = [Qsg / (Qsg + pré)] × (pré + post + PP) — en CVVHD, la clairance est surtout diffusive (≈ Qd)" },
   { terme:"Recirculation", def:"Fraction du sang déjà épuré qui repasse immédiatement dans le circuit sans avoir rejoint la circulation systémique — diminue l'efficacité réelle. Majorée par l'inversion des voies du cathéter (jusqu'à 30–40 % du Qsg) et par l'hypovolémie sévère." },
   { terme:"Perte patient (« UF »)", def:"Volume net retiré au patient (au-delà de la restitution du soluté de substitution), par abus de langage souvent appelé « UF ». Ne doit pas excéder la vitesse de remplissage vasculaire (« vascular refilling ») sous peine d'hypoperfusion rénale et systémique." },
   { terme:"Compensation calcique", def:"Apport de calcium systémique (CaCl₂) destiné à compenser la chélation du calcium par le citrate. Distincte de la « cible citrate » qui, elle, pilote l'anticoagulation dans le circuit (calcémie ionisée post-filtre)." },
@@ -608,9 +610,9 @@ const DRUGS = {
   epures: ["Amoxicilline","Augmentin","Cloxacilline","Céfazoline","Ceftazidime","Tazocilline","Méropénem","Imipénem","Amikacine","Gentamicine","Fluconazole","Aciclovir","Lévétiracétam"],
   peu_epures: ["Linézolide","Ertapénem","Voriconazole","Noradrénaline","Adrénaline","Dobutamine","Milrinone","Propofol","Midazolam","Sufentanil","Morphine","Dexmédétomidine","HNF","Énoxaparine","Aspirine","Clopidogrel","Ticagrélor","Prasugrel","AOD (dabigatran un peu plus que les autres)","Paracétamol","Néfopam","Ciclosporine","Tacrolimus","Mycophénolate (Cellcept)"],
   vigilance: [
-    { nom:"Vancomycine", note:"⚠️ Le guide la classe parmi les molécules peu épurées — la littérature indique le contraire : la vancomycine est significativement épurée en CVVH/CVVHD/CVVHDF à haut débit, en particulier avec membranes high-flux/AN69, avec un effet adsorption notable sur AN69-ST pouvant capter jusqu'à ~1/3 de la dose initiale. Conséquence pratique : dosages plasmatiques rapprochés indispensables, risque de sous-dosage et d'échec thérapeutique si la dose n'est pas majorée." }
+    { nom:"Vancomycine", note:"⚠️ Le guide la classe parmi les molécules peu épurées — la littérature indique le contraire : la vancomycine est significativement épurée en CVVH/CVVHD à haut débit, en particulier avec membranes high-flux/AN69, avec un effet adsorption notable sur AN69-ST pouvant capter jusqu'à ~1/3 de la dose initiale. Conséquence pratique : dosages plasmatiques rapprochés indispensables, risque de sous-dosage et d'échec thérapeutique si la dose n'est pas majorée.<br>Si sous-dosage persistant malgré l'adaptation : discuter le passage sur une membrane <b>HF1400</b> (PAES, non adsorbante)." }
   ],
-  adsorption: [{ nom:"Caspofungine", note:"Adsorption marquée sur membranes AN69 ++ : doubler la dose." }]
+  adsorption: [{ nom:"Caspofungine", note:"Adsorption marquée sur les membranes AN69 (ST150, oXiris) : passer sur une membrane <b>HF1400</b> (PAES, non adsorbante) sur Prismaflex/PrisMax." }]
 };
 
 // Nutrition et EER
@@ -673,9 +675,9 @@ const NUTRITION = {
 // Discordances / points de vigilance vs littérature récente et grandes guidelines
 const DISCORDANCES = [
   {
-    titre: "« CVVHD au citrate » sur Prismaflex/PrisMax : une CVVHDF qui ne dit pas son nom",
+    titre: "« CVVHD au citrate » sur Prismaflex/PrisMax : pas une vraie CVVHD",
     statut: "vigilance",
-    texte: "Le guide propose une CVVHD au citrate avec une cible de 3,8–4,1 mM, valeurs issues du protocole Ci-Ca de Fresenius (citrate trisodique 4 %, 136 mmol/L, en petit volume). Baxter ne propose pas de citrate concentré : sur PrisMax, le citrate passe par la PBP sous forme de Regiocit (18 mmol/L), soit environ 7,5 fois plus de volume. Ce volume entre avant le filtre et est ultrafiltré à travers la membrane pour tenir le bilan : il crée une hémofiltration en pré-dilution. Exemple : Qsg 150 mL/mn et cible 4 mM donnent environ 2 L/h de PBP, une FF d'environ 24 % et une clairance réduite d'environ 25 % par la dilution. Le mode affiché « CVVHD » est donc en réalité une CVVHDF, dont la part convective est imposée par le citrate et non réglée. Sur Baxter, prescrire franchement en CVVHDF (Regiocit en PBP, dialysat sans calcium, ± réinjection post-filtre). Utiliser le citrate 4 % Fresenius sur PrisMax sortirait de l'usage prévu par le fabricant : pompe externe non asservie, volume hors bilan, charge sodée, module calcium intégré inutilisable.",
+    texte: "Le guide propose une CVVHD au citrate avec une cible de 3,8–4,1 mM, valeurs issues du protocole Ci-Ca de Fresenius (citrate trisodique 4 %, 136 mmol/L, en petit volume). Baxter ne propose pas de citrate concentré : sur PrisMax, le citrate passe par la PBP sous forme de Regiocit (18 mmol/L), soit environ 7,5 fois plus de volume. Ce volume entre avant le filtre et est ultrafiltré à travers la membrane pour tenir le bilan : il crée une hémofiltration en pré-dilution. Exemple : Qsg 150 mL/mn et cible 4 mM donnent environ 2 L/h de PBP, une FF d'environ 24 % et une clairance réduite d'environ 25 % par la dilution. Le mode affiché « CVVHD » comporte donc une part convective imposée par le citrate et non réglée. Dans le service : citrate en CVVH sur Prismaflex/PrisMax, CVVHD uniquement en Ci-Ca sur multiFiltrate. Utiliser le citrate 4 % Fresenius sur PrisMax sortirait de l'usage prévu par le fabricant : pompe externe non asservie, volume hors bilan, charge sodée, module calcium intégré inutilisable.",
     source: "Fiche produit Regiocit (Baxter) ; protocole Ci-Ca CVVHD (Fresenius) ; formule de FF avec hématocrite et clairance machine du guide."
   },
   {
@@ -687,7 +689,7 @@ const DISCORDANCES = [
   {
     titre: "Correction : la pré-dilution citrate (PPS) doit être indexée au débit sang, pas au poids",
     statut: "vigilance",
-    texte: "Une version antérieure de ce calculateur estimait la PPS citrate par une règle fixe (« ≈ 15 mL/kg/h »), reprise telle quelle du guide de service. Cette approximation n'est valable que dans le contexte précis où elle a été établie (CVVH pur, dose ~35 mL/kg/h) : elle ne généralise pas à d'autres réglages (CVVHDF avec répartition dialysat/convection, FF ou cible citrate différentes), où elle peut sous- ou sur-estimer fortement la PPS et fausser en cascade le débit de post-dilution affiché. La fiche produit Regiocit est explicite : le débit de PPS doit être <b>indexé au débit sang (Qsg)</b> pour atteindre une concentration cible de citrate dans le sang, selon PPS = Qsg × [dose de citrate]/18, la dose étant exprimée en mmol par litre de <b>sang</b> (table 1 de la notice : Qsg 100 mL/mn → Regiocit 1 000 mL/h pour 3 mmol/L ; 150 mL/mn → 1 500 mL/h). Le calculateur résout cette relation conjointement avec la formule de FF, au lieu d'appliquer un ratio fixe au poids. <b>Correction du 16/12/2026</b> : la version précédente divisait par (18 − dose) au lieu de 18, ce qui surestimait la PPS de 20 % (1 200 au lieu de 1 000 mL/h à Qsg 100 mL/mn) et diminuait d'autant la post-dilution. Même correction pour le citrate 4 % du Ci-Ca (débit = Qsg × dose / 136). Par ailleurs, la FF cible est désormais un maximum : le Qsg ne descend pas sous 100 mL/mn (guide ; RCP Regiocit : 100–200 mL/mn en CVVH comme en CVVHDF), ni sous Qd/20 en CVVHDF (règle du guide Qd ≤ Qsg/3).",
+    texte: "Une version antérieure de ce calculateur estimait la PPS citrate par une règle fixe (« ≈ 15 mL/kg/h »), reprise telle quelle du guide de service. Cette approximation n'est valable que dans le contexte précis où elle a été établie (CVVH, dose ~35 mL/kg/h) : elle ne généralise pas à d'autres réglages (FF ou dose de citrate différentes), où elle peut sous- ou sur-estimer fortement la PPS et fausser en cascade le débit de post-dilution affiché. La fiche produit Regiocit est explicite : le débit de PPS doit être <b>indexé au débit sang (Qsg)</b> pour atteindre une concentration cible de citrate dans le sang, selon PPS = Qsg × [dose de citrate]/18, la dose étant exprimée en mmol par litre de <b>sang</b> (table 1 de la notice : Qsg 100 mL/mn → Regiocit 1 000 mL/h pour 3 mmol/L ; 150 mL/mn → 1 500 mL/h). Le calculateur résout cette relation conjointement avec la formule de FF, au lieu d'appliquer un ratio fixe au poids. <b>Correction du 16/12/2026</b> : la version précédente divisait par (18 − dose) au lieu de 18, ce qui surestimait la PPS de 20 % (1 200 au lieu de 1 000 mL/h à Qsg 100 mL/mn) et diminuait d'autant la post-dilution. Même correction pour le citrate 4 % du Ci-Ca (débit = Qsg × dose / 136). Par ailleurs, la FF cible est désormais un maximum : le Qsg ne descend pas sous 100 mL/mn (guide ; RCP Regiocit : 100–200 mL/mn).",
     source: "FDA Healthcare Provider Fact Sheet — Regiocit ; Morabito et al., Hemodial Int 2013 (PMC3363785) ; protocole Medanta ICCU (PMC11443258)."
   },
   {
@@ -718,7 +720,7 @@ const DISCORDANCES = [
     titre: "Vancomycine classée « peu ou pas épurée »",
     statut: "vigilance",
     texte: "Discordant avec la littérature. La vancomycine est en réalité significativement clairée en CRRT à haut débit (CVVH 62–262 %, CVVHD 90–540 % d'augmentation de clairance selon les séries), et les membranes AN69-ST (comme sur les circuits standard du service) adsorbent en plus une fraction non négligeable de la dose. La classer avec les molécules « non épurées » (aux côtés du linézolide) expose à un sous-dosage. Recommandation pratique : dosages plasmatiques rapprochés et ne pas hésiter à majorer/rapprocher les doses en cas de CRRT à haut débit.",
-    source: "Böhler 1999 ; Onichimowski 2020 (adsorption AN69-ST) ; DelDot 2004 (CVVHDF)."
+    source: "Böhler 1999 ; Onichimowski 2020 (adsorption AN69-ST) ; DelDot 2004."
   },
   {
     titre: "Cut-off de l'EMiC 2 (45 kDa) et terminologie « medium cut-off »",
@@ -745,9 +747,9 @@ const DISCORDANCES = [
     source: "SFAR — Actualités en épuration extra-rénale, 2017 ; RFE SRLF/SFAR 2021."
   },
   {
-    titre: "Cibles citrate (2,5–3 mM) et calcémie ionisée post-filtre (0,25–0,35 mM)",
+    titre: "Cibles citrate (2,5–3 mM) et calcémie ionisée post-filtre (0,3–0,4 mM)",
     statut: "ok",
-    texte: "Concordant avec les protocoles de citrate régional publiés (dont ceux utilisant Regiocit) qui ciblent une calcémie ionisée post-filtre de 0,25–0,35 mM comme reflet de l'anticoagulation, et une calcémie ionisée systémique de 1,0–1,2 mM comme reflet de la compensation calcique (objectif du service : 1,1–1,2 mM).",
+    texte: "Concordant avec les protocoles de citrate régional publiés (dont ceux utilisant Regiocit) qui ciblent une calcémie ionisée post-filtre de 0,25–0,35 à 0,30–0,40 mM comme reflet de l'anticoagulation (cible du service : 0,3–0,4 mM ; l'étude Ca-CIBLE n'a pas montré de raccourcissement de la durée de vie du filtre avec la cible la plus haute), et une calcémie ionisée systémique de 1,0–1,2 mM comme reflet de la compensation calcique (objectif du service : 1,1–1,2 mM).",
     source: "Protocoles citrate régional (Prismocitrate/Regiocit), essais RICH, KDIGO 2012 (anticoagulation)."
   },
   {
@@ -826,7 +828,7 @@ const CITRATE_COMPLICATIONS = [
     steps:[
       "Mécanisme : charge en Na (citrate bien métabolisé, donc surdosage sans accumulation) augmentant le SID plasmatique — apports de citrate excessifs ou clairance insuffisante des complexes Ci-Ca.",
       "Diminuer l'apport en citrate : <b>diminuer le Qsg</b> en maintenant FF &lt; 40 % (et Qsg &gt; 100 mL/mn), et diminuer la cible [citrate] si Ca post-filtre trop bas.",
-      "Augmenter la clairance : augmenter le débit de post-dilution (CVVH), de post-dilution et/ou de dialysat (CVVHDF), ou de dialysat (CVVHD).",
+      "Augmenter la clairance : augmenter le débit de post-dilution (CVVH) ou de dialysat (CVVHD).",
       "Utiliser des solutés plus chlorés : préférer un soluté à HCO3 22 mM plutôt que 32 mM (ex. Biphozyl) ; magnésium sous forme de MgCl₂.",
       "Changer le filtre si baisse d'épuration associée (↑ urée/créat, ↑ PTM…)."
     ]
@@ -969,7 +971,7 @@ function renderPrescription(){
       <label class="field">
         <span class="lbl">Poids de prescription <span class="unit">kg</span></span>
         <input type="number" id="in-weight" value="70" min="30" max="200" step="1">
-        <div class="pedago">Poids prédit pour la taille (PIT) ou <b>poids ajusté</b> (PIT + 30–40 % de l'excès de poids) chez le patient obèse — pas le poids réel brut.<br>Rempli automatiquement à partir de la taille, du sexe et du poids réel ; modifiable à la main.</div>
+        <div class="pedago">Poids prédit pour la taille (PIT) ou <b>poids ajusté</b> (PIT + 40 % de l'excès de poids) chez le patient obèse — pas le poids réel brut.<br>Rempli automatiquement à partir de la taille, du sexe et du poids réel ; modifiable à la main.</div>
       </label>
       <label class="field">
         <span class="lbl">Hématocrite <span class="unit">%</span></span>
@@ -985,11 +987,10 @@ function renderPrescription(){
         <span class="lbl">Mode d'EER</span>
         <div class="seg" id="seg-mode">
           <button data-v="cvvh" class="on">CVVH<span class="mach">Prismaflex</span></button>
-          <button data-v="cvvhdf">CVVHDF<span class="mach">Prismaflex</span></button>
           <button data-v="cvvhd">CVVHD<span class="mach">multiFiltrate</span></button>
           <button data-v="hdi">HDI<span class="mach">Générateur</span></button>
         </div>
-        <div class="pedago"><b>CVVH</b> : convection pure (pré/post-dilution).<br><b>CVVHDF</b> : mixte (convection + diffusion).<br>Les deux se font sur <b>Prismaflex/PrisMax</b>, avec le citrate Regiocit en PBP.<br><br><b>CVVHD</b> : diffusion pure, faite sur <b>multiFiltrate</b> avec le Ci-Ca (citrate 4 % concentré en petit volume).<br>Sur Prismaflex, une « CVVHD au citrate » serait en réalité une CVVHDF, car le Regiocit en PBP est ultrafiltré.<br><br><b>HDI</b> : hémodialyse intermittente.</div>
+        <div class="pedago"><b>CVVH</b> : convection pure (pré/post-dilution), sur <b>Prismaflex/PrisMax</b>, avec le citrate Regiocit en PBP.<br><br><b>CVVHD</b> : diffusion pure, faite sur <b>multiFiltrate</b> avec le Ci-Ca (citrate 4 % concentré en petit volume).<br>Pas de CVVHD au citrate sur Prismaflex : le Regiocit en PBP est ultrafiltré et crée de la convection.<br><br><b>HDI</b> : hémodialyse intermittente.</div>
       </label>
     </div>
     <div class="grid3">
@@ -1004,7 +1005,7 @@ function renderPrescription(){
       <label class="field" id="wrap-dose">
         <span class="lbl">Dose prescrite <span class="unit">mL/kg/h</span></span>
         <input type="number" id="in-dose" value="30" min="15" max="50" step="0.5">
-        <div class="pedago">Cible : 30–35 mL/kg/h prescrits pour obtenir 20–25 mL/kg/h réellement délivrés.<br><br>En CVVH : <b>débit d'effluent = débit de filtration = débit d'ultrafiltration = débit de convection</b> (pré + post + perte patient).<br>En CVVHDF, l'effluent comprend en plus le dialysat : effluent = convection + diffusion.</div>
+        <div class="pedago">Cible : 30–35 mL/kg/h prescrits pour obtenir 20–25 mL/kg/h réellement délivrés.<br><br>En CVVH : <b>débit d'effluent = débit de filtration = débit d'ultrafiltration = débit de convection</b> (pré + post + perte patient).<br>En CVVHD, l'effluent est le dialysat (+ perte patient).</div>
       </label>
       <label class="field" id="wrap-ff">
         <span class="lbl">FF cible <span class="unit">%</span></span>
@@ -1029,13 +1030,6 @@ function renderPrescription(){
         <span class="lbl">Dose de citrate <span class="unit">mmol/L de sang</span></span>
         <input type="number" id="in-citrate" value="3" min="1.5" max="4.5" step="0.05">
         <div class="pedago" id="citrate-help"></div>
-      </label>
-    </div>
-    <div class="grid3" id="wrap-qd-split-row">
-      <label class="field" id="wrap-qd-split">
-        <span class="lbl">Part du dialysat (CVVHDF) <span class="unit">% de la dose totale</span></span>
-        <input type="number" id="in-qd-split" value="50" min="0" max="100" step="5">
-        <div class="pedago">La dose totale (mL/kg/h) se répartit entre débit de dialysat (diffusion) et débit de pré + post-dilution (convection).<br>50/50 est un point de départ raisonnable et courant.<br><br>La FF n'est calculée que sur la part convective : le dialysat ne concentre pas le sang, donc ne compte pas dans la FF.</div>
       </label>
     </div>
     <label class="field" id="wrap-hyperk" style="max-width:340px;">
@@ -1146,7 +1140,7 @@ function renderPrescription(){
 
   <div class="panel" id="rappel-panel">
     <h3>Rappel — formule utilisée pour le débit sang</h3>
-    <div class="formula-box">FF = UF / [Qsg×(1−Hte/100) + pré]<br>→ Qsg = [ UF/FF − pré ] / (1−Hte/100)<br>Citrate (pré = k × Qsg, k = dose/18) : Qsg = (UF/FF) / [ (1−Hte/100) + k ]<br>Qsg retenu = le plus élevé de : Qsg selon la FF, 100 mL/mn, et (CVVHDF) Qd/20</div>
+    <div class="formula-box">FF = UF / [Qsg×(1−Hte/100) + pré]<br>→ Qsg = [ UF/FF − pré ] / (1−Hte/100)<br>Citrate (pré = k × Qsg, k = dose/18) : Qsg = (UF/FF) / [ (1−Hte/100) + k ]<br>Qsg retenu = le plus élevé de : Qsg selon la FF et 100 mL/mn</div>
     <p class="small"><span id="rappel-formula-used"></span><br>UF = ultrafiltration totale (pré + post + perte patient). Formule de la conférence de nomenclature (Neri et al., <i>Crit Care</i> 2016). <b>Corrigée le 16/12/2026</b> : les versions précédentes multipliaient la pré-dilution par l'hématocrite (« pré×Hte »), ce qui surestimait la FF, donc le Qsg, la PPS citrate, et sous-estimait la post-dilution.</p>
     <details class="acc">
       <summary>Formule simplifiée de l'annexe du guide (non utilisée par défaut ici)</summary>
@@ -1174,7 +1168,7 @@ function attachPrescriptionEvents(){
   ['in-taille','in-poidsreel'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{ WSRC_USER=false; updatePoids(); recompute(); }));
   document.querySelectorAll('#seg-sexe button').forEach(btn=>btn.addEventListener('click',()=>{ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); updatePoids(); recompute(); }));
   document.getElementById('poids-calc').addEventListener('click',e=>{ const b=e.target.closest('[data-wsrc]'); if(!b) return; WSRC=b.dataset.wsrc; WSRC_USER=true; updatePoids(); recompute(); });
-  ['in-weight','in-hte','in-dose','in-ff','in-pp','in-citrate','in-qd-split','in-verif-qsg','in-verif-pre','in-verif-post','in-verif-pp','in-ica-postfiltre','in-ica-patient'].forEach(id=>{
+  ['in-weight','in-hte','in-dose','in-ff','in-pp','in-citrate','in-verif-qsg','in-verif-pre','in-verif-post','in-verif-pp','in-ica-postfiltre','in-ica-patient'].forEach(id=>{
     document.getElementById(id).addEventListener('input', recompute);
   });
   document.getElementById('in-context').addEventListener('change', recompute);
@@ -1202,10 +1196,10 @@ function updatePoids(){
       ${hasPR ? btn('aj','Poids ajusté',aj,'PIT + 0,4 × (poids réel − PIT)') : ''}
       ${hasPR ? btn('reel','Poids réel',pr,`IMC ${fmt(imc,1)} kg/m²`) : ''}
     </div>
-    <p class="pedago">Choix automatique (guide) : poids ajusté si IMC &gt; 30, PIT sinon.<br>Toucher une case pour en choisir une autre (par exemple le poids réel chez un patient maigre, nettement sous son PIT).<br>Le guide retient le PIT, ou le poids ajusté chez l'obèse (PIT + 30–40 % de l'excès de poids : 40 % retenu ici, comme pour l'ajustement des posologies).</p>`;
+    <p class="pedago">Choix automatique (guide) : poids ajusté si IMC &gt; 30, PIT sinon.<br>Toucher une case pour en choisir une autre (par exemple le poids réel chez un patient maigre, nettement sous son PIT).<br>Le guide retient le PIT, ou le poids ajusté chez l'obèse (PIT + 40 % de l'excès de poids : 40 % retenu ici, comme pour l'ajustement des posologies).</p>`;
 }
 
-const PLATFORM_BY_MODE = { cvvh:'prismaflex', cvvhdf:'prismaflex', cvvhd:'fresenius', hdi:'autre' };
+const PLATFORM_BY_MODE = { cvvh:'prismaflex', cvvhd:'fresenius', hdi:'autre' };
 const PLATFORM_LABEL = {
   prismaflex: '<b>Prismaflex / PrisMax</b> (Baxter) · citrate Regiocit en PBP',
   fresenius: '<b>multiFiltrate</b> (Fresenius) · Ci-Ca : citrate 4 % + CaCl₂',
@@ -1264,8 +1258,8 @@ function recompute(){
   { const h=document.getElementById('hyperk-help'); if(h){ h.style.display = hyperk ? '' : 'none'; h.innerHTML = !hyperk ? '' : (mode==='cvvhd'
       ? (anticoag==='citrate' ? 'Dialysat : <b>Ci-Ca Dialysate K2</b> (le plus pauvre en potassium de la gamme Ci-Ca ; pas de multiBic sans K avec le citrate).<br>Contrôler la kaliémie toutes les 2–4 h.' : 'Dialysat : <b>multiBic sans potassium</b> (K 0 mM).<br>Repasser à un dialysat K 2 ou K 4 dès la correction de la kaliémie.')
       : (mode==='hdi' ? 'Dialysat pauvre en potassium, selon le générateur.<br>Contrôler la kaliémie en fin de séance.'
-      : (mode==='cvvhdf' ? 'Post-dilution et dialysat' : 'Post-dilution') + ' : <b>Hemosol B0</b> (K 0 mM) ou <b>Prismasol 2</b> (K 2 mM).<br>' + (anticoag==='citrate' ? 'En citrate, le Regiocit reste en PPS : seule la post-dilution' + (mode==='cvvhdf' ? ' (et le dialysat)' : '') + ' change.<br>' : '') + 'Relais par Biphozyl/Phoxilium (K 4) dès la correction de la kaliémie.')); } }
-  // Compartimentage NAR : CVVH/CVVHDF sur Prismaflex/PrisMax, CVVHD sur multiFiltrate (Ci-Ca), HDI sur générateur
+      : 'Post-dilution' + ' : <b>Hemosol B0</b> (K 0 mM) ou <b>Prismasol 2</b> (K 2 mM).<br>' + (anticoag==='citrate' ? 'En citrate, le Regiocit reste en PPS : seule la post-dilution change.<br>' : '') + 'Relais par Biphozyl/Phoxilium (K 4) dès la correction de la kaliémie.')); } }
+  // Compartimentage NAR : CVVH sur Prismaflex/PrisMax, CVVHD sur multiFiltrate (Ci-Ca), HDI sur générateur
   const platform = PLATFORM_BY_MODE[mode];
   document.getElementById('platform-badge').innerHTML = PLATFORM_LABEL[platform];
 
@@ -1285,13 +1279,12 @@ function recompute(){
   document.getElementById('citrate-help').innerHTML = mode==='cvvhd'
     ? 'Quantité de citrate apportée par litre de sang (Ci-Ca, citrate 4 %).<br>Dose initiale proposée par le guide en CVVHD : <b>3,8–4,1 mmol/L</b> (voir l\'onglet « Citrate »).'
     : 'Quantité de citrate apportée par litre de sang par la PPS (Regiocit).<br>Dose initiale usuelle : <b>2,5–3 mmol/L</b>.<br>Elle fixe le débit de PPS : PPS = Qsg × dose / 18.';
-  document.getElementById('wrap-predil-strategy').style.display = (anticoag!=='citrate' && (mode==='cvvh'||mode==='cvvhdf')) ? '' : 'none';
+  document.getElementById('wrap-predil-strategy').style.display = (anticoag!=='citrate' && mode==='cvvh') ? '' : 'none';
   document.getElementById('wrap-ff').style.display = (mode!=='hdi' && mode!=='cvvhd') ? '' : 'none';
   document.getElementById('wrap-pp').style.display = (mode!=='hdi') ? '' : 'none';
   document.getElementById('wrap-dose').style.display = (mode!=='hdi') ? '' : 'none';
-  document.getElementById('verif-panel').style.display = (mode==='cvvh'||mode==='cvvhdf') ? '' : 'none';
-  document.getElementById('rappel-panel').style.display = (mode==='cvvh'||mode==='cvvhdf') ? '' : 'none';
-  document.getElementById('wrap-qd-split-row').style.display = (mode==='cvvhdf') ? '' : 'none';
+  document.getElementById('verif-panel').style.display = (mode==='cvvh') ? '' : 'none';
+  document.getElementById('rappel-panel').style.display = (mode==='cvvh') ? '' : 'none';
   document.getElementById('citrate-ca-panel').style.display = (anticoag==='citrate' && mode!=='hdi') ? '' : 'none';
   computeCitrateAdaptation(mode);
 
@@ -1328,17 +1321,16 @@ function recompute(){
       <div class="banner info"><span class="ic">ℹ️</span><span><b>Ci-Ca CVVHD sur multiFiltrate</b><br>• Dose de citrate initiale : <b>3,8–4,1 mmol/L de sang</b>.<br>• Compensation calcique initiale : <b>1,7–1,9 mmol par litre d'effluent</b>.<br><br>Le logiciel Ci-Ca calcule lui-même les débits de citrate et de CaCl₂ à partir du Qsg et du Qd : le débit de citrate affiché ci-dessus n'est qu'un ordre de grandeur.<br>Apport calorique du citrate : voir l'onglet Nutrition &amp; EER.</span></div>`;
     }
   } else {
-    // CVVH or CVVHDF — convective dosing with FF+hematocrite
+    // CVVH — convective dosing with FF+hematocrite
     const doseTotal = doseTarget * weight; // mL/h, target total effluent (dose KDIGO)
-    const qdSplitPct = mode === 'cvvhdf' ? (parseFloat(document.getElementById('in-qd-split').value) || 0) : 0;
-    let qd = doseTotal * (qdSplitPct / 100); // mL/h, dialysat (CVVHDF only)
+    const qdSplitPct = 0;
+    let qd = 0;
     let ufTotal = doseTotal - qd; // mL/h, part convective à répartir en pré/post/PP
     const ff = ffTarget / 100;
     let pre = 0, post = 0, qsgMlH = 0, postRaw = 0, splitAdjusted = false;
     // Planchers de débit sang : 100 mL/mn (guide ; RCP Regiocit : Qsg 100–200 mL/mn) ;
-    // en CVVHDF, Qd ≤ Qsg/3 (même règle que le guide en CVVHD : Qsg mL/mn = Qd mL/h / 20).
     const QSG_MIN = 100 * 60;
-    const qsgDiff = mode === 'cvvhdf' ? qd * 3 : 0;
+    const qsgDiff = 0;
     let qsgFF = 0, qsgReason = 'ff';
     const pick = (x)=>{ qsgFF = x; let q = x, r = 'ff'; if(QSG_MIN > q){ q = QSG_MIN; r = 'min'; } if(qsgDiff > q){ q = qsgDiff; r = 'diff'; } qsgReason = r; return q; };
 
@@ -1352,7 +1344,7 @@ function recompute(){
       if(qsgMlH < 0 || !isFinite(qsgMlH)) qsgMlH = 0;
       pre = qsgMlH * k;
       postRaw = ufTotal - pre - ppTarget;
-      if(postRaw < 0 && mode === 'cvvhdf' && pre + ppTarget <= doseTotal){
+      if(false){
         // la PPS (imposée par le Qsg) ne tient pas dans la part convective choisie : on prend sur le dialysat
         ufTotal = pre + ppTarget; qd = doseTotal - ufTotal; postRaw = 0; splitAdjusted = true;
       }
@@ -1376,10 +1368,10 @@ function recompute(){
     const ffReal = ufReal / (qsgMlH*(1-hte) + pre) * 100;
     const ffOther = ffSimple ? ufReal / (qsgMlH*(1-hteReal) + pre) * 100 : ufReal / (qsgMlH + pre) * 100;
 
-    html += `<h2>Résultats — ${mode==='cvvh'?'CVVH':'CVVHDF'} <span class="tag ${anticoag==='citrate'?'citrate':(anticoag==='hnf'?'hnf':'')}">${anticoag==='citrate'?'Citrate':(anticoag==='hnf'?'HNF':'Sans anticoagulation')}</span></h2>
+    html += `<h2>Résultats — CVVH <span class="tag ${anticoag==='citrate'?'citrate':(anticoag==='hnf'?'hnf':'')}">${anticoag==='citrate'?'Citrate':(anticoag==='hnf'?'HNF':'Sans anticoagulation')}</span></h2>
     <div class="reslist">
       <div class="res-card accent"><div class="k">Débit sang (Qsg)</div><div class="v">${fmt(qsgMlMn)}<span class="u">mL/mn</span></div></div>
-      ${mode==='cvvhdf' ? `<div class="res-card accent"><div class="k">Débit dialysat (Qd)</div><div class="v">${fmt(qd)}<span class="u">mL/h</span></div></div>` : ''}
+      
       <div class="res-card"><div class="k">Pré-dilution${anticoag==='citrate'?' (PPS citrate)':''}</div><div class="v">${fmt(pre)}<span class="u">mL/h</span></div><div class="small muted">${fmt(pre/weight,1)} mL/kg/h</div></div>
       <div class="res-card"><div class="k">Post-dilution</div><div class="v">${fmt(post)}<span class="u">mL/h</span></div><div class="small muted">${fmt(post/weight,1)} mL/kg/h</div></div>
       <div class="res-card"><div class="k">Débit effluent total</div><div class="v">${fmt(ufReal+qd)}<span class="u">mL/h</span></div></div>
@@ -1387,7 +1379,7 @@ function recompute(){
       <div class="res-card ${ppWarn?'danger':(ppCaution?'warn':'')}"><div class="k">Perte patient</div><div class="v">${fmt(ppTarget)}<span class="u">mL/h</span></div></div>
     </div>
     <p class="pedago" style="margin-top:.6rem;">
-      ${mode==='cvvhdf' ? `Dose totale = ${fmt(doseTotal)} mL/h, répartie ${splitAdjusted?`(ajustée) ${fmt(100*qd/doseTotal,0)}`:fmt(qdSplitPct,0)} % dialysat / ${splitAdjusted?fmt(100-100*qd/doseTotal,0):fmt(100-qdSplitPct,0)} % convection → Qd = ${fmt(qd)} mL/h ; part convective (pré + post + PP) = ${fmt(ufTotal)} mL/h.<br><br>` : ''}
+      
       ${anticoag==='citrate'
         ? `Pré-dilution (PPS) = Qsg × [citrate]/18 — la dose de citrate est exprimée en mmol par litre de sang (notice Regiocit : Qsg 100 mL/mn → 1 000 mL/h pour 3 mmol/L).<br>Avec Qsg = ${fmt(qsgMlMn)} mL/mn et dose ${fmt(citrateTarget,2)} mmol/L : PPS = ${fmt(qsgMlMn)} mL/mn × 60 × ${fmt(citrateTarget,2)}/18 = ${fmt(pre)} mL/h.<br>Post-dilution = part convective visée − PPS − perte patient.<br>La valeur de PPS reste une estimation à recaler sur celle réellement affichée par la machine une fois branchée (post = effluent − PPS réel).`
         : (predilStrategy==='tiers_pre'
@@ -1397,7 +1389,7 @@ function recompute(){
       ${anticoag==='citrate'
         ? (ffSimple ? `Qsg selon la FF cible (sans Hte) = (UF/FF) / (1 + k), k = [citrate]/18 = ${fmt(citrateTarget/18,3)} → ${fmt(qsgFF/60)} mL/mn` : `Qsg selon la FF cible = (UF/FF) / [ (1−Hte) + k ], k = [citrate]/18 = ${fmt(citrateTarget/18,3)} → ${fmt(qsgFF/60)} mL/mn`)
         : (ffSimple ? `Qsg selon la FF cible (sans Hte) = UF/FF − pré → ${fmt(qsgFF/60)} mL/mn` : `Qsg selon la FF cible = [ UF/FF − pré ] / (1−Hte) → ${fmt(qsgFF/60)} mL/mn`)}<br>
-      ${qsgReason==='ff' ? `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b>.` : (qsgReason==='min' ? `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b> = plancher de 100 mL/mn (guide ; RCP Regiocit 100–200 mL/mn). La FF réalisée est donc inférieure à la cible, qui joue le rôle de maximum.` : `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b> = Qd/20 (règle du guide : Qd ≤ Qsg/3 pour saturer le dialysat). La FF réalisée est donc inférieure à la cible, qui joue le rôle de maximum.`)}<br>
+      ${qsgReason==='ff' ? `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b>.` : (qsgReason==='min' ? `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b> = plancher de 100 mL/mn (guide${anticoag==='citrate'?' ; RCP Regiocit 100–200 mL/mn':''}). La FF réalisée est donc inférieure à la cible, qui joue le rôle de maximum.` : `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b> = Qd/20 (règle du guide : Qd ≤ Qsg/3 pour saturer le dialysat). La FF réalisée est donc inférieure à la cible, qui joue le rôle de maximum.`)}<br>
       ${ffSimple ? `Formule choisie : FF = UF / (Qsg + pré), simplifiée. Elle compte les globules rouges comme du plasma filtrable et sous-estime donc la FF réelle (ici ${fmt(ffOther,1)} % avec Hte ${fmt(hteReal*100,0)} %).` : `FF = UF / [ Qsg×(1−Hte) + pré ] (Neri et al., Crit Care 2016) : la pré-dilution, acellulaire, s'ajoute en totalité au débit plasmatique entrant dans le filtre.`}
     </p>`;
     if(ffSimple && ffOther > (anticoag==='citrate' ? 45 : 25)){
@@ -1449,7 +1441,7 @@ function recomputeVerif(weight, hte, ffTarget, mode, anticoag, citrateTarget){
     <div class="res-card"><div class="k">Débit effluent total</div><div class="v">${fmt(ufReal)}<span class="u">mL/h</span></div></div>
     <div class="res-card"><div class="k">Perte patient</div><div class="v">${fmt(ppPerKg,2)}<span class="u">mL/kg/h</span></div></div>
   </div>
-  <p class="pedago" style="margin-top:.5rem;">Clairance = [ Qsg / (Qsg + pré-dilution) ] × (pré-dilution + post-dilution + perte patient) — formule du guide (voir Lexique).${mode==='cvvhdf'?'<br>En CVVHDF, ce calcul ne compte que la part convective : la clairance diffusive (dialysat) s\'y ajoute.':''}</p>`;
+  <p class="pedago" style="margin-top:.5rem;">Clairance = [ Qsg / (Qsg + pré-dilution) ] × (pré-dilution + post-dilution + perte patient) — formule du guide (voir Lexique).</p>`;
   if(ufReal > 0 && isFinite(ffTarget) && isFinite(ffReal) && Math.abs(ffReal - ffTarget) > 5){
     html += `<div class="banner warn"><span class="ic">⚠️</span><span>La FF réellement en cours (${fmt(ffReal,1)}%) s'écarte de plus de 5 points de la FF cible théorique (${fmt(ffTarget,0)}%) calculée plus haut — vérifier la cohérence des réglages.</span></div>`;
   }
@@ -1523,22 +1515,19 @@ function computeCitrateAdaptation(mode){
 
   document.getElementById('citrate-ca-protocol-note').innerHTML = (isCvvhd
     ? "Tables d'adaptation CVVHD : protocole Ci-Ca (Fresenius) — cible iCa post-filtre 0,25–0,34 mM, cible iCa patient 1,12–1,20 mM."
-    : "Tables d'adaptation CVVH/CVVHDF (Prismaflex/PrisMax, Regiocit) : protocole du service — cible iCa post-filtre 0,3–0,4 mM, cible iCa patient 1,10–1,20 mM.") + preConnectWarn;
+    : "Tables d'adaptation CVVH (Prismaflex/PrisMax, Regiocit) : protocole du service — cible iCa post-filtre 0,3–0,4 mM, cible iCa patient 1,10–1,20 mM.") + preConnectWarn;
 }
 
 
 function renderSuggestion(anticoag, hyperk, context, mode, platform, predilStrategy){
   let membraneSug, note='';
-  const modeLabel = mode==='cvvh'?'CVVH':(mode==='cvvhdf'?'CVVHDF':(mode==='cvvhd'?'CVVHD':'HDI'));
+  const modeLabel = mode==='cvvh'?'CVVH':(mode==='cvvhd'?'CVVHD':'HDI');
 
   if(context === 'rhabdo'){
     if(platform === 'prismaflex'){
       if(mode === 'cvvh'){
         membraneSug = "ST 150 (standard)";
         note = "Sur Prismaflex/PrisMax, l'EMiC2 n'est pas une option (filtre Fresenius, plateforme multiFiltrate uniquement). En convection pure, augmenter la <b>post-dilution</b> tout en augmentant le <b>Qsg en parallèle</b> pour garder la FF ≈ 20–25 % (préserve le coefficient de tamisage de la myoglobine, qui s'effondre sinon avec le colmatage). À noter : même à haut volume, la littérature montre une élimination souvent modeste avec un filtre standard — ne pas surestimer le bénéfice clinique de ce seul réglage.";
-      } else if(mode === 'cvvhd' || mode === 'cvvhdf'){
-        membraneSug = "ST 150 — envisager CytoSorb en série";
-        note = "Sur Prismaflex/PrisMax, seule la part convective de la CVVHDF apporte un peu d'épuration de la myoglobine : la diffusion épure très mal la myoglobine (molécule trop grosse pour un cut-off ~40 kDa), quel que soit le réglage. Sans accès à une membrane à cut-off moyen/haut (EMiC2, Theranova — hors Prismaflex), l'option réaliste est d'ajouter une cartouche <b>CytoSorb en série</b> : stratégie proche du bras « CVVHD-CS » de l'essai ReplaceRhabdo (2025 ; CVVHD avec filtre haute perméabilité + CytoSorb), meilleur qu'une CVVH seule. Maximiser la post-dilution. Si la myoglobine est la priorité, la CVVHD Ci-Ca sur multiFiltrate avec EMiC2 est plus efficace.";
       } else {
         membraneSug = "ST 150 + CytoSorb en série, ou générateur d'HD classique si disponible";
         note = "Sur Prismaflex/PrisMax, l'HDI reste limitée par le même cut-off qu'en continu. Si votre unité a accès à un générateur d'hémodialyse classique équipé d'un dialyseur cut-off moyen/haut (Theranova, Theralite…), c'est l'option la plus efficace (clairances de 77–93 mL/mn rapportées, très supérieures au continu).";
@@ -1547,7 +1536,7 @@ function renderSuggestion(anticoag, hyperk, context, mode, platform, predilStrat
       if(mode === 'cvvh'){
         membraneSug = "Ultraflux standard (ex. AV1000S) — pas d'EMiC2 en convection pure";
         note = "Fresenius valide l'EMiC2 spécifiquement pour le <b>Ci-Ca CVVHD</b>, pas pour la convection pure. En CVVH, comme sur toute membrane standard, augmenter post-dilution et Qsg en parallèle (FF ≈ 20–25 %) reste l'option disponible, avec un bénéfice clinique probablement modeste.";
-      } else if(mode === 'cvvhd' || mode === 'cvvhdf'){
+      } else if(mode === 'cvvhd'){
         membraneSug = "EMiC 2 (Ultraflux)";
         note = "C'est l'indication de référence de l'EMiC2 : validé par Fresenius pour le Ci-Ca CVVHD, avec la meilleure clairance de myoglobine/chaînes légères en mode diffusif parmi les options courantes, sans la perte albuminique importante des vrais high cut-off.";
       } else {
@@ -1558,7 +1547,7 @@ function renderSuggestion(anticoag, hyperk, context, mode, platform, predilStrat
       if(mode === 'cvvh'){
         membraneSug = "Membrane high-flux standard de votre plateforme";
         note = "En convection pure, quelle que soit la membrane standard disponible, le principe reste le même : augmenter post-dilution et Qsg en parallèle pour garder la FF ≈ 20–25 % (préserve le coefficient de tamisage, qui s'effondre avec le colmatage). Le bénéfice clinique d'une membrane à cut-off moyen (type EMiC2/Theranova) reste supérieur si votre plateforme le permet.";
-      } else if(mode === 'cvvhd' || mode === 'cvvhdf'){
+      } else if(mode === 'cvvhd'){
         membraneSug = "Membrane à cut-off moyen si disponible (type EMiC2, Theranova) — sinon membrane standard";
         note = "En mode diffusif, une membrane standard (~40 kDa avec SC 0,1) épure très mal la myoglobine quel que soit le réglage. Le gain le plus net vient d'un vrai changement de membrane vers un cut-off moyen (EMiC2, Theranova) ou de l'ajout d'une cartouche d'hémoadsorption (CytoSorb, montable sur tout circuit) en série.";
       } else {
@@ -1577,16 +1566,14 @@ function renderSuggestion(anticoag, hyperk, context, mode, platform, predilStrat
       membraneSug = "oXiris"; note = "Membrane héparinée en surface, utilisable sans anticoagulation systémique ni citrate. Prudence voire CI si TIH.";
     } else {
       membraneSug = "Aucun équivalent direct"; note = mode==='cvvhd'
-        ? "Pas d'équivalent de l'oXiris (membrane héparinée adsorbante) sur multiFiltrate, et pas de pré-dilution en CVVHD.<br>Option à privilégier : passer sur Prismaflex/PrisMax en CVVH ou CVVHDF avec oXiris et pré-dilution.<br>À défaut : Qsg élevé, rinçages réguliers au NaCl, et accepter une durée de vie de filtre plus courte."
+        ? "Pas d'équivalent de l'oXiris (membrane héparinée adsorbante) sur multiFiltrate, et pas de pré-dilution en CVVHD.<br>Option à privilégier : passer sur Prismaflex/PrisMax en CVVH avec oXiris et pré-dilution.<br>À défaut : Qsg élevé, rinçages réguliers au NaCl, et accepter une durée de vie de filtre plus courte."
         : "Pas d'équivalent de l'oXiris (membrane héparinée adsorbante) sur générateur d'hémodialyse.<br>Leviers : Qsg élevé, rinçages réguliers au NaCl, séance plus courte, et accepter le risque de coagulation du circuit.";
     }
   } else {
     membraneSug = platform === 'prismaflex' ? "ST 150 (standard)" : (platform === 'fresenius' ? "Ultraflux standard (ex. AV1000S)" : "Membrane high-flux standard de votre plateforme");
     note = mode==='cvvhd' || mode==='hdi'
       ? "Si épuration insuffisante malgré un débit de dialysat approprié, changer la membrane même si PTM/ΔP restent corrects."
-      : (mode==='cvvhdf'
-        ? "Si épuration insuffisante malgré des débits de post-dilution et de dialysat appropriés, changer la membrane même si PTM/ΔP restent corrects."
-        : "Si épuration insuffisante malgré une post-dilution appropriée, changer la membrane même si PTM/ΔP restent corrects.");
+      : ("Si épuration insuffisante malgré une post-dilution appropriée, changer la membrane même si PTM/ΔP restent corrects.");
   }
 
   // Contexte "CI citrate + CI anticoagulation systémique" : le citrate est contre-indiqué par
@@ -1601,12 +1588,11 @@ function renderSuggestion(anticoag, hyperk, context, mode, platform, predilStrat
     const lowK = "<b>Hemosol B0</b> (K 0 mM) ou <b>Prismasol 2</b> (K 2 mM)";
     const std = "Phoxilium ou Biphozyl";
     const conv = hyperk ? lowK : std;
-    if(mode==='cvvh' || mode==='cvvhdf'){
+    if(mode==='cvvh'){
       const pre = useCitrate ? "<b>Regiocit</b> (citrate 18 mM, sans K) sur la PPS"
         : (predilStrategy==='tiers_pre' ? conv+" (même soluté qu'en post)" : "Aucune (tout en post)");
       cards.push(['Pré-dilution (PPS)', pre]);
       cards.push(['Post-dilution', conv]);
-      if(mode==='cvvhdf') cards.push(['Dialysat', conv]);
     }
     if(hyperk) soluNote = "Hyperkaliémie menaçante : Hemosol B0 (K 0) pour la baisse la plus rapide, Prismasol 2 (K 2) si l'on veut limiter le risque d'hypokaliémie secondaire ; contrôler la kaliémie toutes les 2–4 h et passer à Phoxilium/Biphozyl (K 4) dès correction. Hemosol B0 et Prismasol 2 ne contiennent pas de phosphate : surveiller la phosphorémie."
       + (useCitrate ? " Le citrate reste en PPS (Regiocit, sans potassium) : seule la post-dilution change." : "");
@@ -1641,7 +1627,7 @@ function renderBases(){
   <div class="panel">
     <h2>Cathéter (KTD)</h2>
     <p class="small">Canon de fusil réniforme. Ordre de préférence : <b>Jugulaire droite</b> (15 cm, 11–13F) &gt; <b>Fémorale</b> (25 cm, 13–15F) &gt; <b>Jugulaire gauche</b> (20 cm, 11–13F).</p>
-    <p class="small">Pas de sous-clavière sauf dernier recours (≈ 40 % de sténoses, préjudiciable si FAV ultérieure). Jamais d'inversion des voies (sauf peut-être à 5h de vie du KT, quelques heures seulement) : recirculation ↑ (30 %), risque embolique.</p>
+    <p class="small">Pas de sous-clavière sauf dernier recours (≈ 40 % de sténoses, préjudiciable si FAV ultérieure). Jamais d'inversion des voies : recirculation ↑ (30 %), risque embolique.</p>
     <p class="small mb0">Test de perméabilité des deux voies avant chaque branchement.</p>
   </div>
 
@@ -1913,7 +1899,7 @@ function renderCitrate(){
     <div class="grid2">
       <div>
         <h3>Anticoagulation</h3>
-        <p class="small">Pilotée sur la <b>calcémie ionisée machine (post-filtre)</b>. Cible <b>0,3 mM</b> (0,25–0,35). Reflète l'efficacité de la chélation du calcium par le citrate dans le circuit.</p>
+        <p class="small">Pilotée sur la <b>calcémie ionisée machine (post-filtre)</b>. Cible <b>0,3–0,4 mM</b> (protocole du service, Regiocit). Reflète l'efficacité de la chélation du calcium par le citrate dans le circuit.</p>
       </div>
       <div>
         <h3>Compensation calcique</h3>
@@ -1927,11 +1913,11 @@ function renderCitrate(){
     <h2>Adaptations selon le mode d'EER</h2>
     <table>
       <tr><th>Mode</th><th>Machine · citrate</th><th>Dose de citrate initiale (mmol/L de sang)</th><th>Compensation calcique initiale</th></tr>
-      <tr><td>CVVH / CVVHDF</td><td>Prismaflex/PrisMax · Regiocit 18 mM en PBP</td><td class="num">2,5 – 3 mM</td><td class="num">110 – 120 %</td></tr>
+      <tr><td>CVVH</td><td>Prismaflex/PrisMax · Regiocit 18 mM en PBP</td><td class="num">2,5 – 3 mM</td><td class="num">110 – 120 %</td></tr>
       <tr><td>CVVHD</td><td>multiFiltrate · citrate 4 % (Ci-Ca)</td><td class="num">3,8 – 4,1 mM</td><td class="num">1,7 – 1,9 mmol par litre d'effluent</td></tr>
     </table>
-    <p class="small">En CVVH/CVVHDF, le Regiocit (18 mM) est perfusé en grand volume sur la PPS : il participe au débit convectif, et augmenter la dose de citrate augmente aussi la pré-dilution et la FF.<br><br>En CVVHD Ci-Ca, le citrate 4 % (136 mM) est perfusé en petit volume : il ne crée pas de convection, et une dose plus élevée est possible sans effet sur la FF.</p>
-    <p class="hint">Le calculateur de l'onglet « Prescription » propose 3 mmol/L en CVVH/CVVHDF et 4 mmol/L en CVVHD.<br>Pourquoi la CVVHD n'est pas faite sur Prismaflex : voir l'onglet Repères littérature.</p>
+    <p class="small">En CVVH, le Regiocit (18 mM) est perfusé en grand volume sur la PPS : il participe au débit convectif, et augmenter la dose de citrate augmente aussi la pré-dilution et la FF.<br><br>En CVVHD Ci-Ca, le citrate 4 % (136 mM) est perfusé en petit volume : il ne crée pas de convection, et une dose plus élevée est possible sans effet sur la FF.</p>
+    <p class="hint">Le calculateur de l'onglet « Prescription » propose 3 mmol/L en CVVH et 4 mmol/L en CVVHD.<br>Pourquoi la CVVHD n'est pas faite sur Prismaflex : voir l'onglet Repères littérature.</p>
   </div>
 
   <div class="panel">
@@ -2281,7 +2267,7 @@ function syncNutritionCitrateCalc(forceReload){
       NUT_PHASE_STATE.renal = 'eerc';
       document.querySelectorAll('#seg-nut-renal button').forEach(b=>b.classList.toggle('on', b.dataset.v==='eerc'));
       renderNutPhaseExtra();
-      srcEl.innerHTML = `<span class="ic">ℹ️</span><span>Qsg, dose de citrate et FF rechargés depuis « Vérifier un réglage déjà en cours » (onglet Prescription, mode ${RX_STATE.mode==='cvvh'?'CVVH':(RX_STATE.mode==='cvvhdf'?'CVVHDF':'CVVHD')}, anticoagulation citrate). Vérifiez que le poids repris est bien le poids sec antérieur à l'épisode.</span>`;
+      srcEl.innerHTML = `<span class="ic">ℹ️</span><span>Qsg, dose de citrate et FF rechargés depuis « Vérifier un réglage déjà en cours » (onglet Prescription, mode ${RX_STATE.mode==='cvvh'?'CVVH':'CVVHD'}, anticoagulation citrate). Vérifiez que le poids repris est bien le poids sec antérieur à l'épisode.</span>`;
     } else {
       srcEl.innerHTML = `<span class="ic">ℹ️</span><span>Aucun réglage citrate renseigné dans « Vérifier un réglage déjà en cours » (onglet Prescription). Renseignez les valeurs manuellement ci-dessous.</span>`;
     }
@@ -2432,8 +2418,8 @@ function renderMedicaments(){
     <p class="small">Ressources de référence : <a href="https://www.extrip-workgroup.org/" target="_blank" style="color:var(--teal-bright);">EXTRIP Workgroup</a> (recommandations par toxique) et VIDAL — rubrique Tox'in.</p>
     <h3>β-bloquants</h3>
     <table>
-      <tr><td><b>Dialysables</b> (HDI ++)</td><td class="small">Aténolol, sotalol, nadolol, métoprolol</td></tr>
-      <tr><td><b>Modérément dialysables</b> (à tenter si grave)</td><td class="small">Bisoprolol, acébutolol</td></tr>
+      <tr><td><b>Dialysables</b> (HDI ++)</td><td class="small">Aténolol, sotalol, nadolol</td></tr>
+      <tr><td><b>Modérément dialysables</b> (à tenter si grave)</td><td class="small">Bisoprolol, acébutolol, métoprolol</td></tr>
       <tr><td><b>Peu ou pas dialysables</b></td><td class="small">Carvédilol, propranolol, labétalol, bétaxolol</td></tr>
     </table>
   </div>
@@ -2496,7 +2482,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.21-bêta';
+  var APP_VERSION='0.22-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
