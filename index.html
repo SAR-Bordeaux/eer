@@ -490,7 +490,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.19-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.20-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -1283,14 +1283,14 @@ function recompute(){
       <div class="res-card accent"><div class="k">Débit sang (Qsg)</div><div class="v">${fmt(qsgMlMn)}<span class="u">mL/mn</span></div></div>
       <div class="res-card"><div class="k">Perte patient</div><div class="v">${fmt(ppTarget)}<span class="u">mL/h</span></div></div>
     </div>
-    <p class="pedago">L'épuration dépend essentiellement du Qd et peu du Qsg (FF &lt; 5 %, non pertinente). Respecter le couplage Qsg–Qd : monter proportionnellement plus le Qsg qu'le Qd → alcalose ; l'inverse → acidose.</p>`;
+    <p class="pedago">L'épuration dépend surtout du Qd, peu du Qsg (FF &lt; 5 %, non pertinente ici).<br><br>Garder le couplage Qsg–Qd, car le Qsg fixe l'apport de citrate (tampon) et le Qd son élimination :<br>• augmenter le Qsg proportionnellement plus que le Qd → risque d'<b>alcalose</b> ;<br>• augmenter le Qd proportionnellement plus que le Qsg → risque d'<b>acidose</b>.</p>`;
     if(anticoag==='citrate'){
       const tscMlH = qsgMlMn * 60 * citrateTarget / 136; // dose en mmol/L de sang (Ci-Ca)
       html += `<div class="reslist" style="margin-top:.6rem;">
         <div class="res-card"><div class="k">Citrate 4 % (estimation)</div><div class="v">${fmt(tscMlH)}<span class="u">mL/h</span></div></div>
         <div class="res-card"><div class="k">Dialysat</div><div class="v" style="font-size:1rem;">${hyperk?'Ci-Ca K2':'Ci-Ca K2 / K4'}<span class="u">(Plus si phosphore bas)</span></div></div>
       </div>
-      <div class="banner info"><span class="ic">ℹ️</span><span><b>Ci-Ca CVVHD sur multiFiltrate</b> : cible citrate initiale <b>3,8–4,1 mmol/L de sang</b>, compensation calcique initiale <b>1,7–1,9 mmol par L d'effluent</b>. Le logiciel Ci-Ca calcule lui-même les débits de citrate et de CaCl₂ à partir du Qsg et du Qd : le débit de citrate ci-dessus n'est qu'un ordre de grandeur. Apport calorique du citrate : voir l'onglet Nutrition &amp; EER.</span></div>`;
+      <div class="banner info"><span class="ic">ℹ️</span><span><b>Ci-Ca CVVHD sur multiFiltrate</b><br>• Dose de citrate initiale : <b>3,8–4,1 mmol/L de sang</b>.<br>• Compensation calcique initiale : <b>1,7–1,9 mmol par litre d'effluent</b>.<br><br>Le logiciel Ci-Ca calcule lui-même les débits de citrate et de CaCl₂ à partir du Qsg et du Qd : le débit de citrate affiché ci-dessus n'est qu'un ordre de grandeur.<br>Apport calorique du citrate : voir l'onglet Nutrition &amp; EER.</span></div>`;
     }
   } else {
     // CVVH or CVVHDF — convective dosing with FF+hematocrite
@@ -2459,7 +2459,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.19-bêta';
+  var APP_VERSION='0.20-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
