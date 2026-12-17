@@ -490,7 +490,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.17-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.18-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -1022,9 +1022,9 @@ function renderPrescription(){
         </div>
       </label>
       <label class="field" id="wrap-citrate-target">
-        <span class="lbl">Cible [citrate] <span class="unit">mmol/L de sang</span></span>
+        <span class="lbl">Dose de citrate <span class="unit">mmol/L de sang</span></span>
         <input type="number" id="in-citrate" value="3" min="1.5" max="4.5" step="0.05">
-        <div class="pedago">Initiale usuelle : 2,5–3 mM (CVVH/CVVHDF).<br>En CVVHD, le guide propose une cible initiale plus haute (3,8–4,1 mM) — voir l'onglet « Citrate ».</div>
+        <div class="pedago" id="citrate-help"></div>
       </label>
     </div>
     <div class="grid3" id="wrap-qd-split-row">
@@ -1244,6 +1244,9 @@ function recompute(){
   // show/hide mode-specific blocks
   document.getElementById('hdi-panel').style.display = (mode==='hdi') ? '' : 'none';
   document.getElementById('wrap-citrate-target').style.display = (anticoag==='citrate' && mode!=='hdi') ? '' : 'none';
+  document.getElementById('citrate-help').innerHTML = mode==='cvvhd'
+    ? 'Quantité de citrate apportée par litre de sang (Ci-Ca, citrate 4 %).<br>Dose initiale proposée par le guide en CVVHD : <b>3,8–4,1 mmol/L</b> (voir l\'onglet « Citrate »).'
+    : 'Quantité de citrate apportée par litre de sang par la PPS (Regiocit).<br>Dose initiale usuelle : <b>2,5–3 mmol/L</b>.<br>Elle fixe le débit de PPS : PPS = Qsg × dose / 18.';
   document.getElementById('wrap-predil-strategy').style.display = (anticoag!=='citrate' && (mode==='cvvh'||mode==='cvvhdf')) ? '' : 'none';
   document.getElementById('wrap-ff').style.display = (mode!=='hdi' && mode!=='cvvhd') ? '' : 'none';
   document.getElementById('wrap-pp').style.display = (mode!=='hdi') ? '' : 'none';
@@ -2449,7 +2452,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.17-bêta';
+  var APP_VERSION='0.18-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
