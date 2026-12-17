@@ -373,6 +373,13 @@ td.num{ font-family: var(--mono); }
   margin: .6rem 0;
   overflow-x:auto;
 }
+.formula-box.math, .formula.math{ font-family: 'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,'Times New Roman',serif; font-size:1.05rem; }
+.fx{ display:flex; align-items:center; flex-wrap:wrap; gap:.35em; margin:.25rem 0 .9rem; white-space:nowrap; }
+.fx:last-child{ margin-bottom:.2rem; }
+.fx-label{ font-family: var(--sans); font-size:.74rem; color: var(--ink-dim); margin-top:.2rem; white-space:normal; }
+.frac{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; text-align:center; }
+.frac>span:first-child{ border-bottom:1.5px solid currentColor; padding:0 .35em .15em; }
+.frac>span:last-child{ padding:.15em .35em 0; }
 
 .discord{
   border-left: 3px solid var(--amber);
@@ -489,7 +496,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.23-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.24-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -585,7 +592,7 @@ const MEMBRANES = [
 
 const LEXIQUE = [
   { terme:"Fraction de filtration (FF)", def:"Proportion du plasma traversant le filtre qui est effectivement retirée sous forme d'ultrafiltrat. Reflète la « concentration » du sang dans le filtre — plus elle est élevée, plus le risque de colmatage (hémoconcentration locale) augmente. Le guide propose deux formes : une simplifiée (utilisée dans son exemple chiffré de l'annexe) et une avec hématocrite, retenue par défaut dans ce calculateur. Elles divergent nettement dès un hématocrite « normal » de réanimation (pas seulement en cas d'Hte extrême) : la version avec hématocrite exige un Qsg plus élevé pour une même FF cible, car elle ne compte que le débit plasmatique réel (Qsg×(1−Hte)) plutôt que le débit sanguin total.",
-    formule:"Simplifiée : FF = UF / (Qsg + pré)\nAvec hématocrite (retenue par défaut ici, Neri et al. 2016) :\nFF = UF / [Qsg×(1−Hte/100) + pré]\n(UF = pré + post + perte patient ; la pré-dilution, acellulaire, compte en totalité)" },
+    formule:'<span class="fx-label">Simplifiée</span><span class="fx">FF = <span class="frac"><span>UF</span><span>Qsg + pré</span></span></span><span class="fx-label">Avec hématocrite (retenue par défaut ici, Neri et al. 2016)</span><span class="fx">FF = <span class="frac"><span>UF</span><span>Qsg × (1 − Hte) + pré</span></span></span><span class="fx-label">UF = pré + post + perte patient ; la pré-dilution, acellulaire, compte en totalité.</span>', math:true },
   { terme:"Débit d'effluent / dose de dialyse", def:"Somme de tous les débits qui sortent du filtre sous forme de liquide épuré : pré-dilution + post-dilution + perte patient (PP), ou le dialysat en CVVHD.<br>En CVVH, <b>débit d'effluent = débit de convection</b> (= débit de filtration = débit d'ultrafiltration).<br>C'est la dose prescrite ; la dose réellement délivrée est toujours un peu inférieure (arrêts machine, procédures)." },
   { terme:"Pré-dilution / Post-dilution", def:"Le soluté de substitution (ou le citrate) peut être réinjecté avant le filtre (pré-dilution, dilue le sang et réduit le colmatage mais dilue aussi l'épuration) ou après (post-dilution, génère l'épuration réelle mais concentre davantage le sang dans le filtre)." },
   { terme:"Cut-off (point de coupure)", def:"Masse moléculaire (en Da) pour laquelle la membrane retient au moins 90 % des molécules de poids ≥ à cette valeur — c'est-à-dire la masse pour laquelle le coefficient de tamisage (SC) vaut 0,1." },
@@ -597,7 +604,7 @@ const LEXIQUE = [
   { terme:"SID — Strong Ion Difference", def:"Différence des ions forts, déterminant majeur du pH plasmatique (approche de Stewart). Physiologique ≈ 39–42 mEq/L. Utile pour comprendre pourquoi certains solutés/citrate génèrent une alcalose ou une acidose.",
     formule:"SID = Na + K + Ca + Mg − Cl − lactate" },
   { terme:"Clairance machine", def:"Estimation de la clairance effective délivrée par le circuit, à distinguer de la clairance rénale native.",
-    formule:"Clairance (convective) = [Qsg / (Qsg + pré)] × (pré + post + PP) — en CVVHD, la clairance est surtout diffusive (≈ Qd)" },
+    formule:'<span class="fx">Clairance = <span class="frac"><span>Qsg</span><span>Qsg + pré</span></span> × (pré + post + PP)</span><span class="fx-label">Clairance convective (CVVH). En CVVHD, la clairance est surtout diffusive (≈ Qd).</span>', math:true },
   { terme:"Recirculation", def:"Fraction du sang déjà épuré qui repasse immédiatement dans le circuit sans avoir rejoint la circulation systémique — diminue l'efficacité réelle. Majorée par l'inversion des voies du cathéter (jusqu'à 30–40 % du Qsg) et par l'hypovolémie sévère." },
   { terme:"Perte patient (« UF »)", def:"Volume net retiré au patient (au-delà de la restitution du soluté de substitution), par abus de langage souvent appelé « UF ». Ne doit pas excéder la vitesse de remplissage vasculaire (« vascular refilling ») sous peine d'hypoperfusion rénale et systémique." },
   { terme:"Compensation calcique", def:"Apport de calcium systémique (CaCl₂) destiné à compenser la chélation du calcium par le citrate. Distincte de la « cible citrate » qui, elle, pilote l'anticoagulation dans le circuit (calcémie ionisée post-filtre)." },
@@ -682,13 +689,13 @@ const DISCORDANCES = [
   {
     titre: "Nutrition sous EER : cibles du guide vs RFE SFAR/HAS 2026 (protocole nutrition NAR 2026)",
     statut: "vigilance",
-    texte: "Le guide EER proposait des cibles propres à l'EER : 25 kcal/kg/j et 1,5–1,7 g/kg/j de protéines en EERc (30–35 kcal/kg/j en récupération), 1,3–1,5 g/kg/j en HDI. La RFE SFAR/HAS 2026, reprise dans le protocole nutrition NAR 2026, raisonne d'abord par phase clinique avec des plafonds qui incluent les apports non nutritionnels : ≤ 10 kcal/kg/j et ≤ 0,4 g/kg/j en choc, ≤ 20 kcal/kg/j et ≤ 0,9 g/kg/j en stabilisation. L'EER ne relève la cible protéique qu'en réhabilitation (1,5 g/kg/j en EERc comme en HDI). Le poids nutritionnel est le poids réel sec, ou le poids ajusté (PI 25 × T²) si IMC > 30. L'onglet Nutrition applique désormais ces règles, et le calcul du citrate suit la formule RFE (50 % du citrate reçu par le patient). La supplémentation en micronutriments sous EERc est celle du protocole : Cernevit 10 mL/j, Nutryelt 20 mL/j, B1 200 mg/j, sélénium 100 µg/j.",
+    texte: "Le guide EER proposait des cibles propres à l'EER : 25 kcal/kg/j et 1,5–1,7 g/kg/j de protéines en EERc (30–35 kcal/kg/j en récupération), 1,3–1,5 g/kg/j en HDI. La RFE SFAR/HAS 2026, reprise dans le protocole nutrition NAR 2026, raisonne d'abord par phase clinique avec des plafonds qui incluent les apports non nutritionnels : ≤ 10 kcal/kg/j et ≤ 0,4 g/kg/j en choc, ≤ 20 kcal/kg/j et ≤ 0,9 g/kg/j en stabilisation. L'EER ne relève la cible protéique qu'en réhabilitation (1,5 g/kg/j en EERc comme en HDI). Le poids nutritionnel est le poids réel sec, ou le poids ajusté (PI 25 × T²) si IMC > 30. L'onglet Nutrition applique ces règles, et le calcul du citrate suit la formule RFE (50 % du citrate reçu par le patient). La supplémentation en micronutriments sous EERc est celle du protocole : Cernevit 10 mL/j, Nutryelt 20 mL/j, B1 200 mg/j, sélénium 100 µg/j.",
     source: "RFE SFAR/HAS 2026 (nutrition en soins critiques, R2.5.3–R2.5.4) ; protocole nutrition NAR 2026 (appli Nutrition, version du 24/09/2026)."
   },
   {
-    titre: "Correction : la pré-dilution citrate (PPS) doit être indexée au débit sang, pas au poids",
+    titre: "La pré-dilution citrate (PPS) doit être indexée au débit sang, pas au poids",
     statut: "vigilance",
-    texte: "Une version antérieure de ce calculateur estimait la PPS citrate par une règle fixe (« ≈ 15 mL/kg/h »), reprise telle quelle du guide de service. Cette approximation n'est valable que dans le contexte précis où elle a été établie (CVVH, dose ~35 mL/kg/h) : elle ne généralise pas à d'autres réglages (FF ou dose de citrate différentes), où elle peut sous- ou sur-estimer fortement la PPS et fausser en cascade le débit de post-dilution affiché. La fiche produit Regiocit est explicite : le débit de PPS doit être <b>indexé au débit sang (Qsg)</b> pour atteindre une concentration cible de citrate dans le sang, selon PPS = Qsg × [dose de citrate]/18, la dose étant exprimée en mmol par litre de <b>sang</b> (table 1 de la notice : Qsg 100 mL/mn → Regiocit 1 000 mL/h pour 3 mmol/L ; 150 mL/mn → 1 500 mL/h). Le calculateur résout cette relation conjointement avec la formule de FF, au lieu d'appliquer un ratio fixe au poids. <b>Correction du 16/12/2026</b> : la version précédente divisait par (18 − dose) au lieu de 18, ce qui surestimait la PPS de 20 % (1 200 au lieu de 1 000 mL/h à Qsg 100 mL/mn) et diminuait d'autant la post-dilution. Même correction pour le citrate 4 % du Ci-Ca (débit = Qsg × dose / 136). Par ailleurs, la FF cible est désormais un maximum : le Qsg ne descend pas sous 100 mL/mn (guide ; RCP Regiocit : 100–200 mL/mn).",
+    texte: "Le guide de service estime la PPS citrate par une règle fixe (« ≈ 15 mL/kg/h »). Cette approximation n'est valable que dans le contexte précis où elle a été établie (CVVH, dose ~35 mL/kg/h) : elle ne généralise pas à d'autres réglages (FF ou dose de citrate différentes), où elle peut sous- ou sur-estimer fortement la PPS et fausser en cascade le débit de post-dilution affiché. La fiche produit Regiocit est explicite : le débit de PPS doit être <b>indexé au débit sang (Qsg)</b> pour atteindre une concentration cible de citrate dans le sang, selon PPS = Qsg × [dose de citrate]/18, la dose étant exprimée en mmol par litre de <b>sang</b> (table 1 de la notice : Qsg 100 mL/mn → Regiocit 1 000 mL/h pour 3 mmol/L ; 150 mL/mn → 1 500 mL/h). Le calculateur résout cette relation conjointement avec la formule de FF, au lieu d'appliquer un ratio fixe au poids. Pour le citrate 4 % du Ci-Ca : débit = Qsg × dose / 136. La FF cible est un maximum : le Qsg ne descend pas sous 100 mL/mn (guide ; RCP Regiocit : 100–200 mL/mn).",
     source: "FDA Healthcare Provider Fact Sheet — Regiocit ; Morabito et al., Hemodial Int 2013 (PMC3363785) ; protocole Medanta ICCU (PMC11443258)."
   },
   {
@@ -698,9 +705,9 @@ const DISCORDANCES = [
     source: "Weidhase et al., BMC Nephrol 2025 (ReplaceRhabdo) ; Guzman et al., Blood Purif 2013 ; Gubensek et al., Crit Care 2021."
   },
   {
-    titre: "Formule de FF avec hématocrite : erreur du guide corrigée (pré-dilution comptée en totalité)",
+    titre: "Formule de FF avec hématocrite : erreur d'écriture dans le guide (la pré-dilution compte en totalité)",
     statut: "vigilance",
-    texte: "Le guide écrit la formule avec hématocrite FF = UF/[Qsg×(1−Hte/100) + pré×Hte/100]. Le terme « pré×Hte » est faux : la pré-dilution est un liquide acellulaire, elle s'ajoute <b>en totalité</b> au débit plasmatique qui entre dans le filtre. La formule de la conférence de nomenclature est FF = UF/[Qsg×(1−Hte) + pré], où UF = pré + post + perte patient (Neri et al., 2016) ; on retrouve la même chose en écrivant (Qsg + pré) × (1 − Hte dilué), avec Hte dilué = Qsg×Hte/(Qsg + pré). Multiplier la pré-dilution par l'hématocrite revenait à n'en compter que 30 % (pour Hte 30 %) : la FF était surestimée, donc le Qsg calculé trop élevé ; en citrate, la PPS (indexée au Qsg) était surestimée et la post-dilution sous-estimée, jusqu'à 0 pour une FF cible de 25 %. Corrigé dans ce calculateur le 16/12/2026. Exemple de l'annexe du guide (70 kg, 30 mL/kg/h, 1/3 en pré, FF 25 %, Hte 30 %) : formule simplifiée 128 mL/mn ; formule avec hématocrite correcte 183 mL/mn (et non 195 mL/mn avec l'ancienne écriture). La formule avec hématocrite reste plus prudente que la simplifiée, car elle ne compte que le débit plasmatique réel.",
+    texte: "Le guide écrit la formule avec hématocrite FF = UF/[Qsg×(1−Hte/100) + pré×Hte/100]. Le terme « pré×Hte » est faux : la pré-dilution est un liquide acellulaire, elle s'ajoute <b>en totalité</b> au débit plasmatique qui entre dans le filtre. La formule de la conférence de nomenclature est FF = UF/[Qsg×(1−Hte) + pré], où UF = pré + post + perte patient (Neri et al., 2016) ; on retrouve la même chose en écrivant (Qsg + pré) × (1 − Hte dilué), avec Hte dilué = Qsg×Hte/(Qsg + pré). Multiplier la pré-dilution par l'hématocrite revenait à n'en compter que 30 % (pour Hte 30 %) : la FF était surestimée, donc le Qsg calculé trop élevé ; en citrate, la PPS (indexée au Qsg) était surestimée et la post-dilution sous-estimée, jusqu'à 0 pour une FF cible de 25 %. Exemple de l'annexe du guide (70 kg, 30 mL/kg/h, 1/3 en pré, FF 25 %, Hte 30 %) : formule simplifiée 128 mL/mn ; formule avec hématocrite correcte 183 mL/mn (et non 195 mL/mn avec l'ancienne écriture). La formule avec hématocrite reste plus prudente que la simplifiée, car elle ne compte que le débit plasmatique réel.",
     source: "Neri M, Villa G, Garzotto F, et al. Nomenclature for renal replacement therapy in acute kidney injury: basic principles. Crit Care 2016;20:318 (tableau 2 : QP = (1 − HCT)·QB ; FF = QUF/[QB(1 − HCT) + QR pré]). doi:10.1186/s13054-016-1489-9 ; PMID 27719682."
   },
   {
@@ -1139,12 +1146,12 @@ function renderPrescription(){
 
   <div class="panel" id="rappel-panel">
     <h3>Rappel — formule utilisée pour le débit sang</h3>
-    <div class="formula-box">FF = UF / [Qsg×(1−Hte/100) + pré]<br>→ Qsg = [ UF/FF − pré ] / (1−Hte/100)<br>Citrate (pré = k × Qsg, k = dose/18) : Qsg = (UF/FF) / [ (1−Hte/100) + k ]<br>Qsg retenu = le plus élevé de : Qsg selon la FF et 100 mL/mn</div>
-    <p class="small"><span id="rappel-formula-used"></span><br>UF = ultrafiltration totale (pré + post + perte patient). Formule de la conférence de nomenclature (Neri et al., <i>Crit Care</i> 2016). <b>Corrigée le 16/12/2026</b> : les versions précédentes multipliaient la pré-dilution par l'hématocrite (« pré×Hte »), ce qui surestimait la FF, donc le Qsg, la PPS citrate, et sous-estimait la post-dilution.</p>
+    <div class="formula-box math"><div class="fx-label">Fraction de filtration (avec hématocrite)</div><div class="fx">FF = <span class="frac"><span>UF</span><span>Qsg × (1 − Hte) + pré</span></span></div><div class="fx-label">Débit sang pour une FF cible</div><div class="fx">Qsg = <span class="frac"><span>UF / FF − pré</span><span>1 − Hte</span></span></div><div class="fx-label">En citrate : pré = k × Qsg, avec k = dose / 18</div><div class="fx">Qsg = <span class="frac"><span>UF / FF</span><span>(1 − Hte) + k</span></span></div><div class="fx-label">Débit sang retenu</div><div class="fx" style="white-space:normal">Qsg = max ( <span>Qsg<sub>FF</sub></span> ; 100 mL/mn )</div><div class="fx-label">Qsg<sub>FF</sub> = Qsg calculé pour la FF cible.<br>Hte exprimé en fraction (ex. 0,30) ; UF = pré + post + perte patient.</div></div>
+    <p class="small"><span id="rappel-formula-used"></span><br>UF = ultrafiltration totale (pré + post + perte patient). Formule de la conférence de nomenclature (Neri et al., <i>Crit Care</i> 2016).</p>
     <details class="acc">
       <summary>Formule simplifiée de l'annexe du guide (non utilisée par défaut ici)</summary>
       <div class="acc-body">
-        <div class="formula-box">Qsg = UF / FF − pré</div>
+        <div class="formula-box math"><div class="fx-label">Fraction de filtration (simplifiée)</div><div class="fx">FF = <span class="frac"><span>UF</span><span>Qsg + pré</span></span></div><div class="fx-label">Débit sang pour une FF cible</div><div class="fx">Qsg = <span class="frac"><span>UF</span><span>FF</span></span> − pré</div></div>
         <p>Exemple du guide : patient 70 kg, CVVH en HNF, sans perte patient. UF = 30 mL/kg/h = 2100 mL/h. Pré-dilution = 2100/3 = 700 mL/h. FF cible &lt; 25 %.<br>
         Qsg = 2100/0,25 − 700 = 8400 − 700 = 7700 mL/h → 7700/60 ≈ <b>128 mL/mn</b> (formule simplifiée).</p>
         <p>Avec la formule avec hématocrite (Hte 30 %), ce même exemple donne <b>≈ 183 mL/mn</b> ([8400 − 700]/0,7 = 11 000 mL/h) — un écart net, pas seulement en Hte extrême. La pré-dilution étant un liquide acellulaire qui dilue le sang, le débit « plasma-équivalent » réellement filtré est Qsg×(1−Hte) + pré, plus faible que Qsg + pré utilisé par la formule simplifiée. Pour une même FF cible, la formule avec hématocrite est donc plus prudente : elle impose un Qsg plus élevé, ce qui protège davantage du colmatage.</p>
@@ -1660,7 +1667,7 @@ function renderBases(){
     ${LEXIQUE.map(l => `
     <details class="acc">
       <summary>${l.terme}</summary>
-      <div class="acc-body">${aerate(l.def)}${l.formule ? `<span class="formula">${l.formule.replace(/\n/g,'<br>')}</span>`:''}</div>
+      <div class="acc-body">${aerate(l.def)}${l.formule ? `<span class="formula${l.math?' math':''}">${l.formule.replace(/\n/g,'<br>')}</span>`:''}</div>
     </details>`).join('')}
   </div>
   `;
@@ -2481,7 +2488,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.23-bêta';
+  var APP_VERSION='0.24-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
