@@ -490,7 +490,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.16-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.17-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -945,9 +945,27 @@ function renderPrescription(){
     <h2>1 — Patient &amp; objectif</h2>
     <div class="grid3">
       <label class="field">
+        <span class="lbl">Taille <span class="unit">cm</span></span>
+        <input type="number" id="in-taille" placeholder="ex. 175" min="120" max="220" step="1">
+      </label>
+      <label class="field">
+        <span class="lbl">Sexe</span>
+        <div class="seg" id="seg-sexe">
+          <button data-v="h" class="on">Homme</button>
+          <button data-v="f">Femme</button>
+        </div>
+      </label>
+      <label class="field">
+        <span class="lbl">Poids réel <span class="unit">kg</span></span>
+        <input type="number" id="in-poidsreel" placeholder="ex. 95" min="30" max="300" step="1">
+      </label>
+    </div>
+    <div id="poids-calc"></div>
+    <div class="grid3">
+      <label class="field">
         <span class="lbl">Poids de prescription <span class="unit">kg</span></span>
         <input type="number" id="in-weight" value="70" min="30" max="200" step="1">
-        <div class="pedago">Poids prédit pour la taille (PPT) ou <b>poids ajusté</b> (PPT + 30–40 % de l'excès de masse grasse) chez le patient obèse — pas le poids réel brut.</div>
+        <div class="pedago">Poids prédit pour la taille (PIT) ou <b>poids ajusté</b> (PIT + 30–40 % de l'excès de poids) chez le patient obèse — pas le poids réel brut.<br>Rempli automatiquement à partir de la taille, du sexe et du poids réel ; modifiable à la main.</div>
       </label>
       <label class="field">
         <span class="lbl">Hématocrite <span class="unit">%</span></span>
@@ -1148,10 +1166,38 @@ function attachPrescriptionEvents(){
       recompute();
     });
   });
+  ['in-taille','in-poidsreel'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{ WSRC_USER=false; updatePoids(); recompute(); }));
+  document.querySelectorAll('#seg-sexe button').forEach(btn=>btn.addEventListener('click',()=>{ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); updatePoids(); recompute(); }));
+  document.getElementById('poids-calc').addEventListener('click',e=>{ const b=e.target.closest('[data-wsrc]'); if(!b) return; WSRC=b.dataset.wsrc; WSRC_USER=true; updatePoids(); recompute(); });
   ['in-weight','in-hte','in-dose','in-ff','in-pp','in-citrate','in-qd-split','in-verif-qsg','in-verif-pre','in-verif-post','in-verif-pp','in-ica-postfiltre','in-ica-patient'].forEach(id=>{
     document.getElementById(id).addEventListener('input', recompute);
   });
   document.getElementById('in-context').addEventListener('change', recompute);
+}
+
+// ---- Poids : PIT (formule de Devine, = poids prédit de l'ARDSnet) et poids ajusté ----
+let WSRC = 'pit', WSRC_USER = false;
+function updatePoids(){
+  const t = parseFloat(document.getElementById('in-taille').value);
+  const pr = parseFloat(document.getElementById('in-poidsreel').value);
+  const sexe = getSeg('seg-sexe');
+  const box = document.getElementById('poids-calc');
+  if(!(t >= 120 && t <= 220)){ box.innerHTML = ''; return; }
+  const pit = (sexe === 'f' ? 45.5 : 50) + 0.91 * (t - 152.4);
+  const hasPR = pr >= 30;
+  const imc = hasPR ? pr / Math.pow(t/100, 2) : NaN;
+  const aj = hasPR ? pit + 0.4 * (pr - pit) : NaN;
+  if(!WSRC_USER) WSRC = (hasPR && imc > 30) ? 'aj' : 'pit';
+  if(!hasPR && WSRC !== 'pit') WSRC = 'pit';
+  const val = WSRC === 'aj' ? aj : (WSRC === 'reel' ? pr : pit);
+  if(isFinite(val)) document.getElementById('in-weight').value = Math.round(val);
+  const btn = (k, lbl, v, sub) => `<button type="button" data-wsrc="${k}" class="res-card ${WSRC===k?'accent':''}" style="text-align:left;cursor:pointer;${WSRC===k?'outline:2px solid var(--teal);':''}"><div class="k">${lbl}${WSRC===k?' ✓':''}</div><div class="v">${fmt(v,1)}<span class="u">kg</span></div>${sub?`<div class="small muted">${sub}</div>`:''}</button>`;
+  box.innerHTML = `<div class="reslist" style="margin:.3rem 0 .8rem;">
+      ${btn('pit','PIT (poids idéal théorique)',pit, sexe==='f'?'45,5 + 0,91 × (T − 152,4)':'50 + 0,91 × (T − 152,4)')}
+      ${hasPR ? btn('aj','Poids ajusté',aj,'PIT + 0,4 × (poids réel − PIT)') : ''}
+      ${hasPR ? btn('reel','Poids réel',pr,`IMC ${fmt(imc,1)} kg/m²`) : ''}
+    </div>
+    <p class="pedago">Choix automatique (guide) : poids ajusté si IMC &gt; 30, PIT sinon.<br>Toucher une case pour en choisir une autre (par exemple le poids réel chez un patient maigre, nettement sous son PIT).<br>Le guide retient le PIT, ou le poids ajusté chez l'obèse (PIT + 30–40 % de l'excès de poids : 40 % retenu ici, comme pour l'ajustement des posologies).</p>`;
 }
 
 const PLATFORM_BY_MODE = { cvvh:'prismaflex', cvvhdf:'prismaflex', cvvhd:'fresenius', hdi:'autre' };
@@ -2403,7 +2449,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.16-bêta';
+  var APP_VERSION='0.17-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
