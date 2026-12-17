@@ -2,7 +2,7 @@
    Réseau d'abord (contenu toujours à jour quand le réseau répond), cache en secours.
    Ne touche qu'aux caches de cette appli (préfixe eer-). */
 const APP = 'eer';
-const CACHE = APP + '-5bce1cf-off1';
+const CACHE = APP + '-bed8cdd-off1';
 const SCOPE = new URL(self.registration.scope).pathname;
 const PRECACHE = ["", "apple-touch-icon.png", "chu-bordeaux.jpg", "favicon-32.png", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
 const OWN_ONLY = false;          // portail : ne gérer que ses propres fichiers

@@ -490,7 +490,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   D'après le guide EER (I. Mesli, 2025), confronté à la littérature. Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.18-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.19-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -1233,7 +1233,10 @@ function recompute(){
   const predilStrategy = getSeg('seg-predil');
   const citrateTarget = parseFloat(document.getElementById('in-citrate').value) || 3;
   const hyperk = getSeg('seg-hyperk') === 'oui';
-  { const h=document.getElementById('hyperk-help'); if(h){ h.style.display = hyperk ? '' : 'none'; h.innerHTML = hyperk ? 'Post-dilution (et dialysat en CVVHDF) : <b>Hemosol B0</b> (K 0 mM) ou <b>Prismasol 2</b> (K 2 mM).<br>En citrate, le Regiocit reste en PPS : seule la post-dilution change.<br>Relais par Biphozyl/Phoxilium (K 4) dès la correction de la kaliémie.' : ''; } }
+  { const h=document.getElementById('hyperk-help'); if(h){ h.style.display = hyperk ? '' : 'none'; h.innerHTML = !hyperk ? '' : (mode==='cvvhd'
+      ? (anticoag==='citrate' ? 'Dialysat : <b>Ci-Ca Dialysate K2</b> (le plus pauvre en potassium de la gamme Ci-Ca ; pas de multiBic sans K avec le citrate).<br>Contrôler la kaliémie toutes les 2–4 h.' : 'Dialysat : <b>multiBic sans potassium</b> (K 0 mM).<br>Repasser à un dialysat K 2 ou K 4 dès la correction de la kaliémie.')
+      : (mode==='hdi' ? 'Dialysat pauvre en potassium, selon le générateur.<br>Contrôler la kaliémie en fin de séance.'
+      : (mode==='cvvhdf' ? 'Post-dilution et dialysat' : 'Post-dilution') + ' : <b>Hemosol B0</b> (K 0 mM) ou <b>Prismasol 2</b> (K 2 mM).<br>' + (anticoag==='citrate' ? 'En citrate, le Regiocit reste en PPS : seule la post-dilution' + (mode==='cvvhdf' ? ' (et le dialysat)' : '') + ' change.<br>' : '') + 'Relais par Biphozyl/Phoxilium (K 4) dès la correction de la kaliémie.')); } }
   // Compartimentage NAR : CVVH/CVVHDF sur Prismaflex/PrisMax, CVVHD sur multiFiltrate (Ci-Ca), HDI sur générateur
   const platform = PLATFORM_BY_MODE[mode];
   document.getElementById('platform-badge').innerHTML = PLATFORM_LABEL[platform];
@@ -1542,7 +1545,11 @@ function renderSuggestion(anticoag, hyperk, context, mode, platform, predilStrat
     }
   } else {
     membraneSug = platform === 'prismaflex' ? "ST 150 (standard)" : (platform === 'fresenius' ? "Ultraflux standard (ex. AV1000S)" : "Membrane high-flux standard de votre plateforme");
-    note = "Si épuration insuffisante malgré post-dilution appropriée, changer la membrane même si PTM/ΔP restent corrects.";
+    note = mode==='cvvhd' || mode==='hdi'
+      ? "Si épuration insuffisante malgré un débit de dialysat approprié, changer la membrane même si PTM/ΔP restent corrects."
+      : (mode==='cvvhdf'
+        ? "Si épuration insuffisante malgré des débits de post-dilution et de dialysat appropriés, changer la membrane même si PTM/ΔP restent corrects."
+        : "Si épuration insuffisante malgré une post-dilution appropriée, changer la membrane même si PTM/ΔP restent corrects.");
   }
 
   // Contexte "CI citrate + CI anticoagulation systémique" : le citrate est contre-indiqué par
@@ -2452,7 +2459,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.18-bêta';
+  var APP_VERSION='0.19-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
