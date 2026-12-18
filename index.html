@@ -554,7 +554,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.33-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.34-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -971,7 +971,7 @@ const CITRATE_COMPLICATIONS = [
     steps:[
       "Fréquente en EER prolongée : le phosphore est épuré dans l'effluent.",
       "Conséquences : sevrage respiratoire difficile, majoration du risque d'alcalose.",
-      "Hypophosphorémie persistante : supplémentation par Phocytan sur KTc possible (protocole de Rouen).<br>Le Phocytan apporte du sodium : surveiller la natrémie et l'alcalose."
+      "Hypophosphorémie persistante : supplémentation par Phocytan sur KTc possible.<br>Le Phocytan apporte du sodium : surveiller la natrémie et l'alcalose."
     ],
     cvvh:["Prévention : soluté de réinjection contenant du phosphore (Phoxilium, Biphozyl)."],
     cvvhd:["Prévention : dialysat Ci-Ca « Plus », qui contient 1,25 mmol/L de phosphate."]
@@ -982,7 +982,7 @@ const CITRATE_COMPLICATIONS = [
       "Le citrate chélate aussi le magnésium, à un moindre degré que le calcium.",
       "Apport sous forme de <b>chlorure de magnésium</b> (MgCl₂, pas de MgSO₄) sur KTc."
     ],
-    cvvh:["MgCl₂ systématique : 2 g/j sous Phoxilium (protocole du service) ; 1 à 2 g/j sous Biphozyl, 3 à 5 g/j sous Hemosol B0 (protocole de Rouen)."],
+    cvvh:["MgCl₂ systématique : 2 g/j sous Phoxilium (protocole du service) ; 1 à 2 g/j sous Biphozyl, 3 à 5 g/j sous Hemosol B0."],
     cvvhd:["Dialysat Ci-Ca à 0,75 mmol/L de magnésium (1,0 en version « Plus ») : compléter en MgCl₂ selon la magnésémie."]
   },
   {
@@ -1316,7 +1316,7 @@ function renderPrescription(){
 
   <div class="panel" id="kp-panel">
     <h2>Potassium et phosphore dans les poches</h2>
-    <p class="hint">Protocole de la réanimation cardiaque du CHU de Rouen (V. Wurtz, 2025). Ajouts par poche de 5 L.</p>
+    <p class="hint">Ajouts par poche de 5 L.</p>
     <div class="grid2">
       <label class="field">
         <span class="lbl">Kaliémie <span class="unit">mmol/L</span></span>
@@ -1558,7 +1558,7 @@ function recompute(){
       <div class="table-scroll"><table><tr><th>Poids</th>${cvRows.map((r,i)=>`<th${i===cvIdx?' style="color:var(--teal-bright)"':''}>${r[0]}</th>`).join('')}</tr>
       <tr><td>Qd</td>${cvRows.map((r,i)=>`<td class="num"${i===cvIdx?' style="font-weight:700;color:var(--teal-bright)"':''}>${fmt(r[1])} mL/h</td>`).join('')}</tr>
       <tr><td>Qsg</td>${cvRows.map((r,i)=>`<td class="num"${i===cvIdx?' style="font-weight:700;color:var(--teal-bright)"':''}>${fmt(r[2])} mL/mn</td>`).join('')}</tr></table></div>
-      <p class="small" style="margin-top:1rem;"><b>Exemples de la brochure Fresenius</b> (non indexés au poids) :</p>
+      <p class="small" style="margin-top:1rem;"><b>Exemples de réglages types</b> (non indexés au poids) :</p>
       <div class="table-scroll"><table>
         <tr><th>Débit sang</th><th>Débit dialysat</th></tr>
         <tr><td class="num">80 mL/mn</td><td class="num">1 600 mL/h</td></tr>
@@ -1816,8 +1816,7 @@ function adaptTablesCvvhdHTML(pf, pt){
   const PF=[['&gt; 0,40','+ 0,2 mmol/L, prévenir le médecin','6 h',1,v=>v>0.40],['0,35 – 0,40','+ 0,1 mmol/L','6 h',0,v=>v>=0.35&&v<=0.40],['0,25 – 0,34','Pas de changement (cible)','6 h',2,v=>v>=0.25&&v<0.35],['0,20 – 0,24','− 0,1 mmol/L','6 h',0,v=>v>=0.20&&v<0.25],['&lt; 0,20','− 0,2 mmol/L','6 h',1,v=>v<0.20]];
   const tb=(rows,val,h1,h2)=>`<div class="table-scroll"><table><tr><th>${h1}</th><th>${h2}</th><th>Recontrôle</th></tr>${rows.map(r=>{const on=!isNaN(val)&&r[4](val);return `<tr${on?' style="outline:2px solid var(--teal-bright);outline-offset:-2px"':''}><td class="num">${r[0]}</td><td${r[3]===1?' style="color:var(--red);font-weight:600"':(r[3]===2?' style="color:var(--teal-bright);font-weight:600"':'')}>${r[1]}</td><td class="num">${r[2]}</td></tr>`;}).join('')}</table></div>`;
   return `<details class="acc" style="margin-top:.8rem;"><summary>Tableau d'adaptation de la dose de calcium (iCa systémique)</summary><div class="acc-body">${tb(PT,pt,'iCa systémique (mmol/L)','Dose de calcium (par litre d\'effluent)')}<p class="hint">iCa systémique sur le cathéter artériel. Premier contrôle à H6 (pas de contrôle immédiat nécessaire).</p></div></details>
-    <details class="acc"><summary>Tableau d'adaptation du citrate (iCa post-filtre)</summary><div class="acc-body">${tb(PF,pf,'iCa post-filtre (mmol/L)','Dose de citrate (par litre de sang)')}<p class="hint">Premier contrôle 5 min après le démarrage, puis toutes les 6 h : un contrôle plus rapproché ne laisse pas le temps au changement précédent d'agir.</p></div></details>
-    <p class="hint">Brochure Fresenius Ci-Ca (2016) et protocole NHS Lothian (2018).</p>`;
+    <details class="acc"><summary>Tableau d'adaptation du citrate (iCa post-filtre)</summary><div class="acc-body">${tb(PF,pf,'iCa post-filtre (mmol/L)','Dose de citrate (par litre de sang)')}<p class="hint">Premier contrôle 5 min après le démarrage, puis toutes les 6 h : un contrôle plus rapproché ne laisse pas le temps au changement précédent d'agir.</p></div></details>`;
 }
 
 
@@ -1922,7 +1921,7 @@ function computeCitrateAdaptation(mode){
     : `<br><br><b>Avant tout branchement</b>, vérifier la calcémie ionisée patient : si &lt; 1,1 mmol/L, corriger avant de débuter par <b>2 g de gluconate de calcium en IVD lente</b>, sur VVC (ou à défaut sur une veine périphérique de bon calibre).`;
 
   document.getElementById('citrate-ca-protocol-note').innerHTML = (isCvvhd
-    ? "Tables d'adaptation CVVHD : protocole Ci-Ca (Fresenius) — cible iCa post-filtre 0,25–0,34 mmol/L, cible iCa patient 1,12–1,20 mmol/L."
+    ? "Tables d'adaptation CVVHD (Ci-Ca) : cible iCa post-filtre 0,25–0,34 mmol/L, cible iCa patient 1,12–1,20 mmol/L."
     : "Tables d'adaptation CVVH (Prismaflex/PrisMax, Regiocit) : protocole du service — cible iCa post-filtre 0,3–0,4 mmol/L, cible iCa patient 1,10–1,20 mmol/L.") + preConnectWarn;
 }
 
@@ -2166,7 +2165,6 @@ function renderSevrage(){
       <li>Régler Qd, Qsg (rapport 20:1), dose de citrate 4 mmol/L et dose de calcium.</li>
       <li>iCa post-filtre 5 minutes après le démarrage, puis adapter.</li>
     </ol>
-    <p class="hint">D'après le protocole NHS Lothian (2018) et la brochure Fresenius Ci-Ca (2016).</p>
   </div>
 
   <div class="panel">
@@ -2398,7 +2396,7 @@ const FIG_COUPLAGE = `<figure class="fig"><div class="fig-scroll">
   <text x="150" y="150" class="tc">alcalose</text>
   <text x="430" y="264" class="ta">acidose</text>
 </svg></div>
-<figcaption>Couplage Qd/Qsg en Ci-Ca : un écart de 20 % du rapport modifie la bicarbonatémie d'environ 4 mmol/L, en 6 à 8 h. Schéma linéaire simplifié établi d'après cette règle de la brochure Fresenius : un ordre de grandeur, pas un abaque.</figcaption>
+<figcaption>Couplage Qd/Qsg en Ci-Ca : un écart de 20 % du rapport modifie la bicarbonatémie d'environ 4 mmol/L, en 6 à 8 h. Schéma linéaire simplifié : un ordre de grandeur, pas un abaque.</figcaption>
 </figure>`;
 const FIG_COLMATAGE = `<figure class="fig"><div class="fig-scroll">
 <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thrombose et colmatage d'une fibre">
@@ -2447,7 +2445,7 @@ function renderCitrate(){
     <h2>Situations à haut risque d'accumulation</h2>
     <div class="banner danger"><span class="ic">⛔</span><span><b>Metformine</b> (en intoxication, pas en prise régulière) : inhibe le complexe I de la chaîne mitochondriale.<br><b>PRIS</b> (Propofol-Related Infusion Syndrome) : inhibe les complexes II et IV.<br><b>Paracétamol</b> (intoxication) : insuffisance hépatique aiguë sévère.<br><b>Hypercapnie non contrôlée</b>, <b>insuffisance hépatocellulaire sévère</b>, <b>lactate &gt; 6 mM</b> (repère de service) ou ne s'améliorant pas, choc sévère avec hypoxémie.</span></div>
     <p class="small">Choc et insuffisance hépatique ne sont pas des contre-indications absolues : citrate possible à dose réduite, sous surveillance rapprochée du lactate et du rapport Ca<sub>tot</sub>/iCa (recommandations germano-autrichiennes 2026 ; Delphi 2026).<br>À éviter si l'acidose lactique est marquée et s'aggrave.</p>
-    <p class="small mb0">Insuffisance hépatique avec coagulopathie sévère : une EER sans aucune anticoagulation, ni citrate ni héparine, peut suffire (protocole NHS Lothian).</p>
+    <p class="small mb0">Insuffisance hépatique avec coagulopathie sévère : une EER sans aucune anticoagulation, ni citrate ni héparine, peut suffire.</p>
   </div>
 
   <div class="panel">
@@ -2673,7 +2671,7 @@ function renderCitrate(){
       <tr><td>Qd (mL/h)</td><td class="num">1 400</td><td class="num">1 600</td><td class="num">1 800</td><td class="num">2 000</td><td class="num">2 200</td></tr>
       <tr><td>Qsg (mL/mn)</td><td class="num">70</td><td class="num">80</td><td class="num">90</td><td class="num">100</td><td class="num">110</td></tr>
     </table></div>
-    <p class="hint">Repères du protocole NHS Lothian (≈ 25 mL/kg/h, citrate 4 mmol/L).</p>
+    <p class="hint">Repères à ≈ 25 mL/kg/h, citrate 4 mmol/L.</p>
     <p class="small mb0">Passer à 35 mL/kg/h si : pH &lt; 7, kaliémie &gt; 6,5 mmol/L, intoxication dialysable (éthylène glycol…), ou réponse insuffisante.<br>Si l'acidose vient d'une accumulation de citrate, augmenter le débit peut l'aggraver (plus de citrate perfusé).</p>
   </div>
 
@@ -2691,14 +2689,14 @@ function renderCitrate(){
 
   <div class="panel">
     <h2>Calcium au départ et surveillance</h2>
-    <p class="small">Dose de calcium de départ selon l'iCa systémique (protocole NHS Lothian, en mmol par litre d'effluent) :</p>
+    <p class="small">Dose de calcium de départ selon l'iCa systémique (en mmol par litre d'effluent) :</p>
     <div class="table-scroll"><table style="min-width:520px;">
       <tr><th>iCa systémique</th><th>&lt; 1,01</th><th>1,01–1,11</th><th>1,12–1,20</th><th>1,21–1,45</th><th>&gt; 1,45</th></tr>
       <tr><td>Bolus de CaCl₂ avant</td><td>oui</td><td>oui</td><td>non</td><td>non</td><td>non</td></tr>
       <tr><td>Dose de départ</td><td class="num">2,2</td><td class="num">2,0</td><td class="num">1,9</td><td class="num">1,5</td><td class="num">1,4</td></tr>
       <tr><td>Insuffisance hépatique (lactate &gt; 8 et Ca<sub>tot</sub>/iCa &gt; 2)</td><td class="num">2,4</td><td class="num">2,2</td><td class="num">2,0</td><td class="num">1,5</td><td class="num">1,4</td></tr>
     </table></div>
-    <p class="hint">Bolus NHS : CaCl₂ 10 % 10 mL dans 50 mL de NaCl 0,9 % en 30 min (systématique chez l'insuffisant hépatique). Dans le service, la recalcification avant branchement suit le protocole de l'onglet Démarrage &amp; sevrage.</p>
+    <p class="hint">Bolus proposé : CaCl₂ 10 % 10 mL dans 50 mL de NaCl 0,9 % en 30 min (systématique chez l'insuffisant hépatique). Dans le service, la recalcification avant branchement suit le protocole de l'onglet Démarrage &amp; sevrage.</p>
     <div class="table-scroll"><table style="min-width:480px;">
       <tr><th>Paramètre</th><th>Au départ</th><th>Ensuite</th></tr>
       <tr><td>iCa post-filtre</td><td>à 5 min, et après chaque changement de citrate</td><td>toutes les 6 h, puis 8 à 12 h si stable</td></tr>
@@ -2732,7 +2730,7 @@ function renderCitrate(){
       <li>Hypernatrémie : le sodium du citrate n'est plus épuré.</li>
       <li>Urée et créatinine qui remontent.</li>
     </ul>
-    <p class="small mb0">Les pressions bougent peu en diffusion : la brochure Fresenius décrit un colmatage sans hausse de la perte de charge, le protocole NHS une PTM et une pression pré-filtre qui montent. Se fier surtout à la biologie.<br>Conduite : changer le filtre sans attendre ; changement préventif toutes les 24 h chez les patients qui colmatent souvent.</p>
+    <p class="small mb0">Les pressions bougent peu en diffusion : le colmatage s'accompagne parfois d'une hausse de la PTM et de la pression pré-filtre, parfois d'aucune. Se fier surtout à la biologie.<br>Conduite : changer le filtre sans attendre ; changement préventif toutes les 24 h chez les patients qui colmatent souvent.</p>
   </div>
 
   <div class="panel">
@@ -2751,7 +2749,7 @@ function renderCitrate(){
       <li>Les lignes de citrate et de calcium sont amorcées en premier ; les clamper d'abord, côté poche, pour créer le vide.</li>
       <li>Set : 72 h au maximum.</li>
     </ul>
-    <p class="small">Déconnexion temporaire (protocole NHS Lothian) :</p>
+    <p class="small">Déconnexion temporaire :</p>
     <ul class="small mb0">
       <li><b>Restitution puis recirculation sur NaCl 0,9 %</b> : 4 h au maximum, perte patient à 0 pendant la recirculation.</li>
       <li><b>Recirculation du sang</b> (lignes rouge et bleue reliées, par exemple pour un transfert de lit) : 30 min au maximum.</li>
@@ -2830,7 +2828,7 @@ function renderAlarmes(){
       <tr><th>Pression d'entrée</th><th>Pression du filtre</th><th>Pression de retour</th><th>PTM</th><th>ΔP</th></tr>
       <tr><td class="num">−25 à −150</td><td class="num">+100 à +300</td><td class="num">+25 à +150</td><td class="num">&lt; 300</td><td class="num">&lt; 200</td></tr>
     </table></div>
-    <p class="hint">Valeurs normales en mmHg (protocole de la réanimation cardiaque du CHU de Rouen).</p>
+    <p class="hint">Valeurs normales en mmHg.</p>
     <h3>Seuils d'alerte (protocole du service)</h3>
     <div class="table-scroll"><table style="min-width:460px;">
       <tr><th>Paramètre</th><th>Seuil</th><th>Conduite à tenir</th></tr>
@@ -2852,7 +2850,7 @@ function renderAlarmes(){
     </table></div>
     <p class="small">Fenêtres réglables entre 40 et 200 mmHg. La touche <b>Automatique</b> recentre toutes les fenêtres sur les valeurs du moment.<br>Pression artérielle trop basse (cathéter qui aspire mal) : la touche <b>Réduire</b> permet de la faire remonter.</p>
     <p class="small mb0">Une PTM qui monte traduit une perte de performance du filtre (colmatage, coagulation) : prévoir le changement du filtre et du circuit à temps, avant que la restitution ne devienne impossible.</p>
-    <p class="hint">Manuel d'utilisation multiFiltratePRO, Fresenius, 2022 (sections 3.5, 5.12, 12.11). Pas de seuils propres au service.</p>
+    <p class="hint">Réglages de la machine, pas des seuils propres au service.</p>
   </div>
 
   <div class="panel">
@@ -3294,7 +3292,7 @@ function renderMedicaments(){
 // ============================================================
 function renderLitterature(){
   return `
-  <div class="banner info"><span class="ic">📚</span><span>Confrontation du guide de service (I. Mesli, 2025) aux grandes guidelines (KDIGO) et à la littérature récente. La plupart des points sont concordants ; les points de vigilance identifiés sont détaillés ci-dessous avec leurs sources.</span></div>
+  <div class="banner info"><span class="ic">📚</span><span>Confrontation du guide de service aux grandes guidelines (KDIGO) et à la littérature récente. La plupart des points sont concordants ; les points de vigilance identifiés sont détaillés ci-dessous avec leurs sources.</span></div>
 
   ${DISCORDANCES.map(d => `
   <div class="discord ${d.statut==='ok'?'ok':''} ${d.modes||''}">
@@ -3345,7 +3343,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.33-bêta';
+  var APP_VERSION='0.34-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
