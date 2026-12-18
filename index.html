@@ -496,7 +496,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.28-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.29-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -1051,7 +1051,7 @@ function renderPrescription(){
           <button data-v="cvvhd">CVVHD<span class="mach">multiFiltrate</span></button>
           <button data-v="hdi">HDI<span class="mach">Générateur</span></button>
         </div>
-        <div class="pedago"><b>CVVH</b> : convection pure (pré/post-dilution), sur <b>Prismaflex/PrisMax</b>, avec le citrate Regiocit en PPS.<br><br><b>CVVHD</b> : diffusion pure, faite sur <b>multiFiltrate</b> avec le Ci-Ca (citrate 4 % concentré en petit volume).<br>Pas de CVVHD au citrate sur Prismaflex : le Regiocit en PPS est ultrafiltré et crée de la convection.<br><br><b>HDI</b> : hémodialyse intermittente.</div>
+        <div class="pedago" id="mode-help"></div>
       </label>
     </div>
     <div class="grid3">
@@ -1071,12 +1071,12 @@ function renderPrescription(){
       <label class="field" id="wrap-dose">
         <span class="lbl">Dose prescrite <span class="unit">mL/kg/h</span></span>
         <input type="number" id="in-dose" value="35" min="15" max="50" step="0.5">
-        <div class="pedago">Cible : 30–35 mL/kg/h prescrits pour obtenir 20–25 mL/kg/h réellement délivrés.<br><br>En CVVH : <b>débit d'effluent = débit de filtration = débit d'ultrafiltration = débit de convection</b> (pré + post + perte patient).<br>En CVVHD, l'effluent est le dialysat (+ perte patient).</div>
+        <div class="pedago" id="dose-help"></div>
       </label>
       <label class="field" id="wrap-qsg-hnf" style="display:none">
         <span class="lbl">Débit sang <span class="unit">mL/mn</span></span>
         <input type="number" id="in-qsg-hnf" value="200" min="80" max="350" step="10">
-        <div class="pedago">CVVH sous HNF (protocole du service) : débit sang de 200 mL/mn, à baisser si le cathéter ne le permet pas (en dessous de 150 mL/mn : changer le cathéter).<br>La FF est vérifiée avec la formule choisie : si elle dépasse le seuil, l'appli passe en 1/3 pré + 2/3 post.</div>
+        <div class="pedago" id="qsg-fixed-help"></div>
       </label>
       <label class="field" id="wrap-ff">
         <span class="lbl">FF cible <span class="unit">%</span></span>
@@ -1368,7 +1368,19 @@ function recompute(){
   const postDriven = (mode==='cvvh' && getSeg('seg-anticoag')==='citrate');
   document.getElementById('wrap-post').style.display = postDriven ? '' : 'none';
   const hnfFixed = (mode==='cvvh' && getSeg('seg-anticoag')==='hnf');
-  document.getElementById('wrap-qsg-hnf').style.display = hnfFixed ? '' : 'none';
+  const cvvhdFixed = (mode==='cvvhd' && getSeg('seg-anticoag')!=='citrate');
+  document.getElementById('wrap-qsg-hnf').style.display = (hnfFixed || cvvhdFixed) ? '' : 'none';
+  document.getElementById('mode-help').innerHTML = mode==='cvvh'
+    ? '<b>CVVH</b> : convection pure (pré- et post-dilution), sur <b>Prismaflex/PrisMax</b>.<br>Au citrate, le Regiocit est perfusé en pré-dilution (PPS).'
+    : mode==='cvvhd'
+    ? '<b>CVVHD</b> : diffusion pure, sur <b>multiFiltrate</b>.<br>Au citrate, protocole Ci-Ca : citrate 4 % en petit volume et dialysat sans calcium, calcium réinjecté par la machine.'
+    : '<b>HDI</b> : hémodialyse intermittente sur générateur.';
+  document.getElementById('dose-help').innerHTML = mode==='cvvhd'
+    ? 'Cible : 30–35 mL/kg/h prescrits pour obtenir 20–25 mL/kg/h réellement délivrés.<br><br>En CVVHD, la dose correspond au <b>débit de dialysat</b> (+ perte patient) : Qd = dose × poids.'
+    : 'Cible : 30–35 mL/kg/h prescrits pour obtenir 20–25 mL/kg/h réellement délivrés.<br><br><b>Débit d\'effluent = débit de filtration = débit de convection</b> (pré + post + perte patient).';
+  document.getElementById('qsg-fixed-help').innerHTML = mode==='cvvhd'
+    ? 'CVVHD sans citrate : aucune recommandation ne fixe le débit sang.<br>Repère proposé : <b>200 mL/mn</b>, comme en CVVH sous HNF dans le service (150–250 mL/mn en pratique courante).<br><br>Un essai randomisé n\'a pas montré de durée de vie du circuit plus longue à 250 qu\'à 150 mL/mn (Fealy, <i>Crit Care Med</i> 2017).<br>Garder un débit sang au moins égal au double du débit de dialysat (See et Bellomo, <i>Crit Care</i> 2021).'
+    : 'CVVH sous HNF (protocole du service) : débit sang de 200 mL/mn, à baisser si le cathéter ne le permet pas (en dessous de 150 mL/mn : changer le cathéter).<br>La FF est vérifiée avec la formule choisie : si elle dépasse le seuil, l\'appli passe en 1/3 pré + 2/3 post.';
   document.querySelector('#wrap-ff .lbl').innerHTML = hnfFixed ? 'FF maximale <span class="unit">%</span>' : 'FF cible <span class="unit">%</span>';
   document.getElementById('wrap-dose').style.display = postDriven ? 'none' : '';
   document.getElementById('ff-formula-help').innerHTML = hnfFixed
@@ -1409,21 +1421,82 @@ function recompute(){
     <p class="pedago">Paramètres détaillés dans le panneau « Paramètres spécifiques HDI » ci-dessous.</p>`;
   } else if(mode === 'cvvhd'){
     const qd = doseTarget * weight; // mL/h
-    const qsgMlMn = qd / 20; // per guide formula
+    // Ci-Ca : couplage Qd (mL/h) : Qsg (mL/mn) = 20:1 (rapport de débits réels 1/3, Fresenius). Sans citrate : Qsg fixé (200 par défaut)
+    const qsgFixedD = parseFloat(document.getElementById('in-qsg-hnf').value) || 200;
+    const qsgMlMn = anticoag==='citrate' ? qd / 20 : qsgFixedD;
     html += `<h2>Résultats — CVVHD</h2>
     <div class="reslist">
       <div class="res-card accent"><div class="k">Débit dialysat (Qd)</div><div class="v">${fmt(qd)}<span class="u">mL/h</span></div></div>
       <div class="res-card accent"><div class="k">Débit sang (Qsg)</div><div class="v">${fmt(qsgMlMn)}<span class="u">mL/mn</span></div></div>
       <div class="res-card"><div class="k">Perte patient</div><div class="v">${fmt(ppTarget)}<span class="u">mL/h</span></div></div>
     </div>
-    <p class="pedago">L'épuration dépend surtout du Qd, peu du Qsg (FF &lt; 5 %, non pertinente ici).<br><br>Garder le couplage Qsg–Qd, car le Qsg fixe l'apport de citrate (tampon) et le Qd son élimination :<br>• augmenter le Qsg proportionnellement plus que le Qd → risque d'<b>alcalose</b> ;<br>• augmenter le Qd proportionnellement plus que le Qsg → risque d'<b>acidose</b>.</p>`;
+    ${anticoag==='citrate' ? `<p class="pedago">L'épuration dépend surtout du Qd, peu du Qsg (FF &lt; 5 %, non pertinente ici).<br><br>Garder le couplage Qsg–Qd, car le Qsg fixe l'apport de citrate (tampon) et le Qd son élimination :<br>• augmenter le Qsg proportionnellement plus que le Qd → risque d'<b>alcalose</b> ;<br>• augmenter le Qd proportionnellement plus que le Qsg → risque d'<b>acidose</b>.</p>` : `<p class="pedago">L'épuration dépend surtout du Qd ; le débit sang est fixé (${fmt(qsgMlMn)} mL/mn).<br>Sans citrate, le couplage Qd/Qsg du Ci-Ca n'a pas lieu d'être : il sert à équilibrer l'apport et l'épuration du citrate.</p>
+    ${qsgMlMn*60 < 2*qd ? `<div class="banner warn"><span class="ic">⚠️</span><span>Débit sang inférieur au double du débit de dialysat : l'épuration diffusive devient limitée par le débit sang. Augmenter le Qsg ou baisser le Qd.</span></div>` : ''}
+    <div class="banner danger"><span class="ic">⛔</span><span>Sans citrate, la machine ne réinjecte pas de calcium : dialysat <b>multiBic</b>, qui contient du calcium.<br><b>Jamais de dialysat Ci-Ca</b> : il n'en contient pas, et le patient serait décalcifié par le circuit.</span></div>`}`;
     if(anticoag==='citrate'){
       const tscMlH = qsgMlMn * 60 * citrateTarget / 136; // dose en mmol/L de sang (Ci-Ca)
+      const cvRows = [['50–60 kg',55],['60–70 kg',65],['70–80 kg',75],['80–90 kg',85]].map(([l,w])=>{ const q=Math.round(doseTarget*w/50)*50; return [l,q,Math.min(200,Math.round(q/20/5)*5)]; });
+      const cvIdx = weight<60?0:(weight<70?1:(weight<80?2:3));
       html += `<div class="reslist" style="margin-top:.6rem;">
         <div class="res-card"><div class="k">Citrate 4 % (estimation)</div><div class="v">${fmt(tscMlH)}<span class="u">mL/h</span></div></div>
         <div class="res-card"><div class="k">Dialysat</div><div class="v" style="font-size:1rem;">${hyperk?'Ci-Ca K2':'Ci-Ca K2 / K4'}<span class="u"> (version « Plus » si phosphore bas)</span></div></div>
       </div>
-      <div class="banner info"><span class="ic">ℹ️</span><span><b>Ci-Ca CVVHD sur multiFiltrate</b><br>• Dose de citrate initiale : <b>3,8–4,1 mmol/L de sang</b>.<br>• Compensation calcique initiale : <b>1,7–1,9 mmol par litre d'effluent</b>.<br><br>Le logiciel Ci-Ca calcule lui-même les débits de citrate et de CaCl₂ à partir du Qsg et du Qd : le débit de citrate affiché ci-dessus n'est qu'un ordre de grandeur.<br>Apport calorique du citrate : voir l'onglet Nutrition &amp; EER.</span></div>`;
+      <div class="banner info"><span class="ic">ℹ️</span><span><b>Ci-Ca CVVHD sur multiFiltrate</b><br>• Dose de citrate initiale : <b>3,8–4,1 mmol/L de sang</b>.<br>• Compensation calcique initiale : <b>1,7–1,9 mmol par litre d'effluent</b>.<br><br>Le logiciel Ci-Ca calcule lui-même les débits de citrate et de CaCl₂ à partir du Qsg et du Qd : le débit de citrate affiché ci-dessus n'est qu'un ordre de grandeur.<br>Apport calorique du citrate : voir l'onglet Nutrition &amp; EER.</span></div>
+      <details class="acc"><summary>Repères selon le poids et réglages de départ</summary><div class="acc-body">
+      <p class="small">Calculés avec la dose prescrite (${fmt(doseTarget,1)} mL/kg/h, milieu de chaque tranche de poids) et le couplage Qd/Qsg de 20:1.</p>
+      <div class="table-scroll"><table><tr><th>Poids</th>${cvRows.map((r,i)=>`<th${i===cvIdx?' style="color:var(--teal-bright)"':''}>${r[0]}</th>`).join('')}</tr>
+      <tr><td>Qd</td>${cvRows.map((r,i)=>`<td class="num"${i===cvIdx?' style="font-weight:700;color:var(--teal-bright)"':''}>${fmt(r[1])} mL/h</td>`).join('')}</tr>
+      <tr><td>Qsg</td>${cvRows.map((r,i)=>`<td class="num"${i===cvIdx?' style="font-weight:700;color:var(--teal-bright)"':''}>${fmt(r[2])} mL/mn</td>`).join('')}</tr></table></div>
+      <p class="small" style="margin-top:.8rem;">Exemples de la brochure Fresenius (Ci-Ca, 2016), sans indexation au poids :</p>
+      <div class="table-scroll"><table style="min-width:420px;">
+        <tr><th></th><th>Exemple 1</th><th>Exemple 2</th><th>Exemple 3</th></tr>
+        <tr><td>Débit sang</td><td class="num">80 mL/mn</td><td class="num">100 mL/mn</td><td class="num">120 mL/mn</td></tr>
+        <tr><td>Débit dialysat</td><td class="num">1 600 mL/h</td><td class="num">2 000 mL/h</td><td class="num">2 400 mL/h</td></tr>
+        <tr><td>Dose de citrate</td><td class="num" colspan="3">4,0 mmol/L de sang</td></tr>
+        <tr><td>Dose de calcium</td><td class="num" colspan="3">1,7 mmol par litre d'effluent</td></tr>
+      </table></div>
+      <p class="small">Régler d'abord le <b>Qd</b> (il fixe l'efficacité), puis le Qsg selon la bicarbonatémie visée.<br>Qsg jamais sous 80 mL/mn. Limites de la machine : Qsg ≤ 200 mL/mn, dose de citrate 2 à 6 mmol/L.<br>La pompe à citrate s'arrête si le débit sang s'arrête ; la pompe à calcium s'arrête si le dialysat s'arrête.</p>
+      </div></details>
+
+      <details class="acc"><summary>Ajuster la bicarbonatémie avec le rapport Qd / Qsg</summary><div class="acc-body">
+      <div class="table-scroll"><table style="min-width:420px;">
+        <tr><th>Situation</th><th>Option 1</th><th>Option 2</th></tr>
+        <tr><td>Alcalose métabolique</td><td>Augmenter le Qd (plus de tampons épurés)</td><td>Baisser le Qsg (moins de citrate perfusé)</td></tr>
+        <tr><td>Acidose métabolique</td><td>Baisser le Qd (moins de tampons épurés)</td><td>Augmenter le Qsg (plus de citrate perfusé)</td></tr>
+      </table></div>
+      <p class="small">Un changement de 20 % du Qd ou du Qsg modifie la bicarbonatémie d'environ 4 mmol/L, en quelques heures : réévaluer après 6–8 h.<br>Revenir au rapport standard (20:1) quand l'équilibre acido-basique est normalisé.<br>Alcalose avec hypercalcémie (ou compensation calcique &lt; 1,3 mmol/L) et natrémie qui monte : penser au <b>colmatage</b> du filtre et le changer.<br>Acidose inexpliquée : penser à l'<b>accumulation de citrate</b>.</p>
+      </div></details>
+
+      <details class="acc"><summary>Surveillance (patient stable)</summary><div class="acc-body">
+      <div class="table-scroll"><table style="min-width:420px;">
+        <tr><th>Paramètre</th><th>Au départ</th><th>Ensuite</th><th>Où</th></tr>
+        <tr><td>iCa post-filtre</td><td>à 5 min, et après chaque changement de dose de citrate</td><td>toutes les 8 à 12 h</td><td>site post-filtre de la ligne veineuse, avant l'arrivée du calcium</td></tr>
+        <tr><td>iCa systémique</td><td>valeur de base (± contrôle à H2–H3)</td><td>toutes les 6 à 8 h</td><td>cathéter artériel, à défaut veine</td></tr>
+        <tr><td>Bicarbonatémie</td><td>valeur de base</td><td>toutes les 6 à 8 h</td><td>sang du patient</td></tr>
+      </table></div>
+      <p class="small">Ne pas prélever l'iCa systémique au site rouge de la cassette : la recirculation au bout du cathéter donne des valeurs faussement basses, et l'on augmenterait le calcium à tort.<br>Après un ajustement de la dose de calcium, attendre 6 à 8 h avant le suivant.<br>iCa post-filtre &lt; 0,20 ou &gt; 0,40, ou iCa systémique &lt; 1,00 ou &gt; 1,35 : vérifier les solutions et les réglages.</p>
+      </div></details>
+
+      <details class="acc"><summary>Lecture de la dose de calcium</summary><div class="acc-body">
+      <div class="table-scroll"><table style="min-width:420px;">
+        <tr><th>Dose de calcium (mmol/L d'effluent)</th><th>Interprétation</th></tr>
+        <tr><td class="num">0 – 1,2</td><td>Bilan calcique négatif, ou <b>colmatage</b> du filtre (surtout avec alcalose)</td></tr>
+        <tr><td class="num">1,3 – 2,1</td><td>Plage attendue</td></tr>
+        <tr><td class="num">2,2 – 3,0</td><td>Bilan positif, ou <b>accumulation de citrate</b> : doser la calcémie totale</td></tr>
+        <tr><td class="num">&gt; 3,0</td><td>Non sélectionnable : envisager l'arrêt du Ci-Ca et le calcium IV</td></tr>
+      </table></div>
+      </div></details>
+
+      <details class="acc">
+        <summary>Situations particulières (Fresenius)</summary>
+        <div class="acc-body">
+          <p><b>Coagulation malgré le citrate</b><br>Vérifier que l'iCa post-filtre est dans la cible et que la dose de citrate est plausible.<br>Rechercher une TIH de type II méconnue, une CIVD, un fibrinogène ou des lipides très élevés.<br>Discuter un inhibiteur direct de la thrombine (argatroban) ; si héparine, l'HNF est préférable à l'HBPM.</p>
+          <p><b>Colmatage de la membrane</b> (dépôts qui bloquent les échanges, sans hausse de la perte de charge)<br>Signes : hypercalcémie ou besoins en calcium qui baissent, alcalose, moins bonne épuration de l'urée et de la créatinine, hypernatrémie.<br>Conduite : changer le filtre sans attendre. Chez les patients qui colmatent souvent, changement préventif toutes les 24 h.</p>
+          <p><b>Accumulation de citrate</b><br>Signes : iCa qui baisse malgré l'augmentation du calcium, besoins en calcium &gt; 2,1 mmol/L (souvent le premier signe), calcémie totale &gt; 3 mmol/L, rapport Ca<sub>tot</sub>/iCa &gt; 2,25 (seuil sensible selon Fresenius ; 2,5 dans l'appli), acidose à trou anionique élevé.<br>Terrains : choc avec acidose lactique sévère, hypoxémie, intoxication au paracétamol, acidose lactique à la metformine. L'insuffisance hépatique n'est pas une contre-indication absolue, mais impose une surveillance rapprochée.<br>Conduite :<br>• formes sévères (choc) : arrêter le citrate ;<br>• formes modérées : baisser la dose de citrate en visant une iCa post-filtre de 0,30–0,35, voire 0,40–0,50 mmol/L (filtre souvent perméable ≥ 24 h) ; bicarbonate IV si acidose ;<br>• sans alternative d'anticoagulation, calcémie totale tolérée jusqu'à 3 mmol/L si l'iCa reste normale ; si elle continue de monter, arrêter le citrate (EER sans anticoagulation).</p>
+          <p><b>Solution de calcium</b> : CaCl₂ en première intention, à 100 mmol/L de préférence (50 à 500 possibles). Entrer sa concentration dans la machine, et n'utiliser qu'un seul type de solution dans le service.</p>
+          <p><b>Cibles particulières</b> : dans le sepsis, une supplémentation calcique élevée est associée à un pronostic plus sombre ; le médecin peut fixer des cibles d'iCa différentes (sepsis, rhabdomyolyse).</p>
+        </div>
+      </details>`;
     }
   } else {
     // CVVH — convective dosing with FF+hematocrite
@@ -1542,11 +1615,11 @@ function recompute(){
     if(mode==='cvvh' && anticoag==='citrate'){
       const rows=[['50–60 kg','120','1 200'],['60–70 kg','140','1 400'],['70–80 kg','160','1 600'],['&gt; 80 kg','180','2 000']];
       const idx = weight<60?0:(weight<70?1:(weight<80?2:3));
-      assoc += `<p class="small"><b>Repères selon le poids</b> (protocole citrate du service) :</p>
+      assoc += `<details class="acc"><summary>Repères selon le poids (protocole citrate du service)</summary><div class="acc-body">
       <div class="table-scroll"><table><tr><th>Poids</th>${rows.map((r,i)=>`<th${i===idx?' style="color:var(--teal-bright)"':''}>${r[0]}</th>`).join('')}</tr>
       <tr><td>Qsg</td>${rows.map((r,i)=>`<td class="num"${i===idx?' style="font-weight:700;color:var(--teal-bright)"':''}>${r[1]} mL/mn</td>`).join('')}</tr>
       <tr><td>Post-dilution (Phoxilium)</td>${rows.map((r,i)=>`<td class="num"${i===idx?' style="font-weight:700;color:var(--teal-bright)"':''}>${r[2]} mL/h</td>`).join('')}</tr></table></div>
-      <p class="hint">Repère à confronter au Qsg calculé ci-dessus, qui part de la FF cible.<br>Inutile de dépasser 200 mL/mn en citrate.</p>`;
+      <p class="hint">À titre indicatif, à confronter au Qsg calculé ci-dessus, qui part de la FF cible.<br>Inutile de dépasser 200 mL/mn en citrate.</p></div></details>`;
     }
     if(anticoag==='hnf'){
       assoc += `<div class="res-card accent" style="margin:.4rem 0;"><div class="k">Héparine non fractionnée</div><div class="v" style="font-size:1rem;">Seringue de 10 000 UI dans 24 mL</div></div>
@@ -2792,7 +2865,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.28-bêta';
+  var APP_VERSION='0.29-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
