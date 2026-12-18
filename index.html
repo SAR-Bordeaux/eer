@@ -426,7 +426,7 @@ details.chapter{
   overflow:hidden;
   background: var(--panel);
 }
-details.chapter summary{
+details.chapter > summary{
   padding: .9rem 1.1rem;
   cursor:pointer;
   font-family: var(--serif);
@@ -438,10 +438,60 @@ details.chapter summary{
   justify-content:space-between;
   align-items:center;
 }
-details.chapter summary::-webkit-details-marker{ display:none; }
-details.chapter summary:after{ content:'+'; color: var(--teal-bright); font-size:1.3rem; }
-details.chapter[open] summary:after{ content:'–'; }
+details.chapter > summary::-webkit-details-marker{ display:none; }
+details.chapter > summary:after{ content:'+'; color: var(--teal-bright); font-size:1.3rem; }
+details.chapter[open] > summary:after{ content:'–'; }
 details.chapter .chapter-body{ padding: 1rem 1.1rem 0.2rem; }
+body.eer-cvvh :is(.m-cvvhd,.m-hdi), body.eer-cvvhd :is(.m-cvvh,.m-hdi), body.eer-hdi :is(.m-cvvh,.m-cvvhd,.m-cont){ display:none !important; }
+#eer-chip{ background:var(--panel-2); border:1px solid var(--teal); color:var(--ink); border-radius:999px; padding:.4rem .9rem; font:600 .85rem var(--sans); cursor:pointer; white-space:nowrap; }
+#eer-chip b{ color:var(--teal-bright); }
+#eer-chooser{ position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:20px; }
+#eer-chooser[hidden]{ display:none; }
+#eer-chooser .box{ max-width:480px; width:100%; background:var(--panel); border:1px solid var(--teal); border-radius:16px; padding:22px; color:var(--ink); }
+#eer-chooser h2{ font-family:var(--serif); font-weight:400; font-size:1.35rem; margin:0 0 .4rem; color:var(--ink); }
+#eer-chooser p{ font-size:.86rem; color:var(--ink-dim); margin:0 0 1rem; line-height:1.5; }
+#eer-chooser .opt{ display:block; width:100%; text-align:left; background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem; margin:.55rem 0; cursor:pointer; color:var(--ink); font-family:var(--sans); }
+#eer-chooser .opt:hover, #eer-chooser .opt.last{ border-color:var(--teal-bright); }
+#eer-chooser .opt b{ display:block; font-size:1.1rem; color:var(--teal-bright); }
+#eer-chooser .opt span{ display:block; font-size:.82rem; color:var(--ink-dim); margin-top:.15rem; }
+details.panel-fold > summary{ list-style:none; cursor:pointer; font-family: var(--serif); font-weight:400; font-size:1.15rem; color: var(--ink); display:flex; justify-content:space-between; align-items:center; gap:.8rem; }
+details.panel-fold > summary::-webkit-details-marker{ display:none; }
+details.panel-fold > summary:after{ content:'+'; color: var(--teal-bright); font-size:1.3rem; flex:none; }
+details.panel-fold[open] > summary:after{ content:'–'; }
+details.panel-fold[open] > summary{ margin-bottom:.9rem; }
+.mode-sub{ margin:.6rem 0 .2rem; padding:.55rem .8rem; border-left:3px solid var(--teal); background: var(--teal-tint2); border-radius:6px; }
+.mode-sub-h{ font-size:.74rem; font-weight:600; color: var(--teal-bright); margin-bottom:.25rem; }
+.mode-sub p{ font-size:.84rem; color: var(--ink-dim); margin:.25rem 0; line-height:1.5; }
+.fig{ margin:1rem 0 1.2rem; }
+.fig-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.fig svg{ width:100%; min-width:540px; max-width:640px; height:auto; display:block; margin:0 auto; font-family: system-ui, -apple-system, sans-serif; }
+.fig figcaption{ font-size:.78rem; color: var(--ink-faint); text-align:center; margin-top:.5rem; line-height:1.45; }
+.fig .bx{ fill: var(--panel-2); stroke: var(--line); stroke-width:1.5; }
+.fig .bx-blood{ fill: var(--red-soft); stroke: var(--red); stroke-width:1.2; }
+.fig .bx-dia{ fill: var(--teal-tint); stroke: var(--teal); stroke-width:1.2; }
+.fig .t{ fill: var(--ink); font-size:15px; font-weight:600; }
+.fig .td{ fill: var(--ink-dim); font-size:13px; }
+.fig .tx{ fill: var(--ink); font-size:12px; font-weight:700; }
+.fig .ta{ fill: var(--teal-bright); font-size:13.5px; font-weight:600; }
+.fig .tc{ fill: var(--citrate); font-size:13.5px; font-weight:600; }
+.fig .tam{ fill: var(--amber); font-size:13px; font-weight:600; }
+.fig .tr{ fill: var(--red); font-size:13px; font-weight:600; }
+.fig .f-ink{ fill: var(--ink-dim); }
+.fig .l-red{ stroke: var(--red); stroke-width:3; fill:none; }
+.fig .l-blue{ stroke: var(--blue); stroke-width:3; fill:none; }
+.fig .l-dia{ stroke: var(--teal); stroke-width:2.5; fill:none; stroke-dasharray:6 4; }
+.fig .l-cit{ stroke: var(--citrate); stroke-width:2.5; fill:none; }
+.fig .l-ca{ stroke: var(--amber); stroke-width:2.5; fill:none; }
+.fig .pump{ fill: var(--panel); stroke: var(--ink-dim); stroke-width:1.5; }
+.fig .smp{ fill: var(--panel); stroke: var(--teal-bright); stroke-width:2.5; }
+.fig .axis{ stroke: var(--line); stroke-width:1.5; }
+.fig .curve{ stroke: var(--teal-bright); stroke-width:3; }
+.fig .pt{ fill: var(--teal-bright); }
+.fig .fiber{ fill: var(--panel-2); stroke: var(--ink-faint); stroke-width:1.5; }
+.fig .lumen{ fill: var(--red-soft); }
+.fig .clot{ fill: var(--red); opacity:.85; }
+.fig .cake{ fill: var(--amber); opacity:.8; }
+
 
 .footer-note{
   text-align:center;
@@ -487,7 +537,15 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
     <button id="btn-mode-expert" class="active" onclick="setMode('expert')">Expert</button>
     <button id="btn-mode-pedago" onclick="setMode('pedago')">Pédagogique</button>
   </div>
+  <button type="button" id="eer-chip" onclick="openChooser()">Technique : <b id="eer-chip-v">à choisir</b></button>
 </header>
+<div id="eer-chooser" role="dialog" aria-modal="true" aria-labelledby="eer-ch-t"><div class="box">
+  <h2 id="eer-ch-t">Quelle technique d'EER ?</h2>
+  <p>L'appli n'affichera plus que ce qui concerne la technique choisie, et ce qui est commun à toutes.<br>Pour en changer : bouton « Technique » en haut de l'écran.</p>
+  <button type="button" class="opt" data-m="cvvh"><b>CVVH</b><span>Hémofiltration continue · Prismaflex/PrisMax · citrate Regiocit</span></button>
+  <button type="button" class="opt" data-m="cvvhd"><b>CVVHD</b><span>Hémodialyse continue · multiFiltrate · citrate Ci-Ca</span></button>
+  <button type="button" class="opt" data-m="hdi"><b>HDI</b><span>Hémodialyse intermittente · générateur</span></button>
+</div></div>
 
 <nav class="tabs" id="tabs"></nav>
 
@@ -496,7 +554,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.30-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.33-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -685,7 +743,7 @@ const NUTRITION = {
 // Discordances / points de vigilance vs littérature récente et grandes guidelines
 const DISCORDANCES = [
   {
-    titre: "« CVVHD au citrate » sur Prismaflex/PrisMax : pas une vraie CVVHD",
+    modes:"m-cont", titre: "« CVVHD au citrate » sur Prismaflex/PrisMax : pas une vraie CVVHD",
     statut: "vigilance",
     texte: "Le guide propose une CVVHD au citrate avec une cible de 3,8–4,1 mM, valeurs issues du protocole Ci-Ca de Fresenius (citrate trisodique 4 %, 136 mmol/L, en petit volume). Baxter ne propose pas de citrate concentré : sur PrisMax, le citrate passe par la PPS sous forme de Regiocit (18 mmol/L), soit environ 7,5 fois plus de volume. Ce volume entre avant le filtre et est ultrafiltré à travers la membrane pour tenir le bilan : il crée une hémofiltration en pré-dilution. Exemple : Qsg 150 mL/mn et cible 4 mM donnent environ 2 L/h de PPS, une FF d'environ 24 % et une clairance réduite d'environ 25 % par la dilution. Le mode affiché « CVVHD » comporte donc une part convective imposée par le citrate et non réglée. Dans le service : citrate en CVVH sur Prismaflex/PrisMax, CVVHD uniquement en Ci-Ca sur multiFiltrate. Utiliser le citrate 4 % Fresenius sur PrisMax sortirait de l'usage prévu par le fabricant : pompe externe non asservie, volume hors bilan, charge sodée, module calcium intégré inutilisable.",
     source: "Fiche produit Regiocit (Baxter) ; protocole Ci-Ca CVVHD (Fresenius) ; formule de FF avec hématocrite et clairance machine du guide."
@@ -697,19 +755,19 @@ const DISCORDANCES = [
     source: "RFE SFAR/HAS 2026 (nutrition en soins critiques, R2.5.3–R2.5.4) ; protocole nutrition NAR 2026 (appli Nutrition, version du 24/09/2026)."
   },
   {
-    titre: "La pré-dilution citrate (PPS) doit être indexée au débit sang, pas au poids",
+    modes:"m-cvvh", titre: "La pré-dilution citrate (PPS) doit être indexée au débit sang, pas au poids",
     statut: "vigilance",
     texte: "Le guide de service estime la PPS citrate par une règle fixe (« ≈ 15 mL/kg/h »). Cette approximation n'est valable que dans le contexte précis où elle a été établie (CVVH, dose ~35 mL/kg/h) : elle ne généralise pas à d'autres réglages (FF ou dose de citrate différentes), où elle peut sous- ou sur-estimer fortement la PPS et fausser en cascade le débit de post-dilution affiché. La fiche produit Regiocit est explicite : le débit de PPS doit être <b>indexé au débit sang (Qsg)</b> pour atteindre une concentration cible de citrate dans le sang, selon PPS = Qsg × [dose de citrate]/18, la dose étant exprimée en mmol par litre de <b>sang</b> (table 1 de la notice : Qsg 100 mL/mn → Regiocit 1 000 mL/h pour 3 mmol/L ; 150 mL/mn → 1 500 mL/h). Le calculateur résout cette relation conjointement avec la formule de FF, au lieu d'appliquer un ratio fixe au poids. Pour le citrate 4 % du Ci-Ca : débit = Qsg × dose / 136. La FF cible est un maximum : le Qsg ne descend pas sous 100 mL/mn (guide ; RCP Regiocit : 100–200 mL/mn).",
     source: "FDA Healthcare Provider Fact Sheet — Regiocit ; Morabito et al., Hemodial Int 2013 (PMC3363785) ; protocole Medanta ICCU (PMC11443258)."
   },
   {
-    titre: "Épuration de la myoglobine en CVVH : ne pas surestimer le bénéfice d'une membrane standard",
+    modes:"m-cvvh", titre: "Épuration de la myoglobine en CVVH : ne pas surestimer le bénéfice d'une membrane standard",
     statut: "vigilance",
     texte: "Point complémentaire à la stratégie « EMiC2 pour la rhabdomyolyse » : l'essai pilote randomisé ReplaceRhabdo (Weidhase et al., 2025, 15 patients) a comparé CVVH, CVVHD avec filtre high cut-off (CVVHD-HCO) et CVVHD haute-perméabilité + CytoSorb (CVVHD-CS) — le CVVH classique reste inférieur aux deux autres bras pour l'épuration de la myoglobine. Une étude antérieure (Guzman et al., 2013) avait même conclu à une élimination « négligeable » de la myoglobine malgré une hémofiltration à haut volume avec un filtre pourtant assez perméable (cutoff 65 kDa). Sur Prismaflex/PrisMax en CVVH (ST150 uniquement disponible), augmenter la post-dilution et le Qsg en parallèle (pour maintenir la FF ≈ 20–25 % et limiter la chute du coefficient de tamisage avec le colmatage) reste la meilleure option disponible, mais le gain clinique attendu est modeste comparé à un vrai cut-off moyen/haut en CVVHD ou en HDI.",
     source: "Weidhase et al., BMC Nephrol 2025 (ReplaceRhabdo) ; Guzman et al., Blood Purif 2013 ; Gubensek et al., Crit Care 2021."
   },
   {
-    titre: "Formule de FF avec hématocrite : erreur d'écriture dans le guide (la pré-dilution compte en totalité)",
+    modes:"m-cvvh", titre: "Formule de FF avec hématocrite : erreur d'écriture dans le guide (la pré-dilution compte en totalité)",
     statut: "vigilance",
     texte: "Le guide écrit la formule avec hématocrite FF = UF/[Qsg×(1−Hte/100) + pré×Hte/100]. Le terme « pré×Hte » est faux : la pré-dilution est un liquide acellulaire, elle s'ajoute <b>en totalité</b> au débit plasmatique qui entre dans le filtre. La formule de la conférence de nomenclature est FF = UF/[Qsg×(1−Hte) + pré], où UF = pré + post + perte patient (Neri et al., 2016) ; on retrouve la même chose en écrivant (Qsg + pré) × (1 − Hte dilué), avec Hte dilué = Qsg×Hte/(Qsg + pré). Multiplier la pré-dilution par l'hématocrite revenait à n'en compter que 30 % (pour Hte 30 %) : la FF était surestimée, donc le Qsg calculé trop élevé ; en citrate, la PPS (indexée au Qsg) était surestimée et la post-dilution sous-estimée, jusqu'à 0 pour une FF cible de 25 %. Exemple de l'annexe du guide (70 kg, 30 mL/kg/h, 1/3 en pré, FF 25 %, Hte 30 %) : formule simplifiée 128 mL/mn ; formule avec hématocrite correcte 183 mL/mn (et non 195 mL/mn avec l'ancienne écriture). La formule avec hématocrite reste plus prudente que la simplifiée, car elle ne compte que le débit plasmatique réel.",
     source: "Neri M, Villa G, Garzotto F, et al. Nomenclature for renal replacement therapy in acute kidney injury: basic principles. Crit Care 2016;20:318 (tableau 2 : QP = (1 − HCT)·QB ; FF = QUF/[QB(1 − HCT) + QR pré]). doi:10.1186/s13054-016-1489-9 ; PMID 27719682."
@@ -751,13 +809,13 @@ const DISCORDANCES = [
     source: "Parienti et al., JAMA 2008 (Cathedia) ; KDIGO 2012."
   },
   {
-    titre: "Cibles de fraction de filtration (&lt;20–25 % en HNF, &lt;40–45 % en citrate)",
+    modes:"m-cvvh", titre: "Cibles de fraction de filtration (&lt;20–25 % en HNF, &lt;40–45 % en citrate)",
     statut: "ok",
     texte: "Concordant avec les recommandations de bonne pratique (SFAR/SRLF, fabricants) qui situent la FF cible sous 20–25 % en anticoagulation systémique/absence d'anticoagulation, et acceptent une FF plus élevée sous citrate du fait de la pré-dilution qui limite l'hémoconcentration intra-filtre malgré la post-dilution ajoutée.",
     source: "SFAR — Actualités en épuration extra-rénale, 2017 ; RFE SRLF/SFAR 2021."
   },
   {
-    titre: "Cibles citrate (2,5–3 mM) et calcémie ionisée post-filtre (0,3–0,4 mM)",
+    modes:"m-cvvh", titre: "Cibles citrate (2,5–3 mM) et calcémie ionisée post-filtre (0,3–0,4 mM)",
     statut: "ok",
     texte: "Concordant avec les protocoles de citrate régional publiés (dont ceux utilisant Regiocit) qui ciblent une calcémie ionisée post-filtre de 0,25–0,35 à 0,30–0,40 mM comme reflet de l'anticoagulation (cible du service : 0,3–0,4 mM ; l'étude Ca-CIBLE n'a pas montré de raccourcissement de la durée de vie du filtre avec la cible la plus haute), et une calcémie ionisée systémique de 1,0–1,2 mM comme reflet de la compensation calcique (objectif du service : 1,1–1,2 mM).",
     source: "Protocoles citrate régional (Prismocitrate/Regiocit), essais RICH, KDIGO 2012 (anticoagulation)."
@@ -787,13 +845,13 @@ const DISCORDANCES = [
     source: "Jung et al., JAMA 2025 — doi:10.1001/jama.2025.20231"
   },
   {
-    titre: "LIBERATE-D : stratégie de dialyse conservatrice (HDI)",
+    modes:"m-hdi", titre: "LIBERATE-D : stratégie de dialyse conservatrice (HDI)",
     statut: "ok",
     texte: "Chez des patients stables en hémodialyse intermittente pour IRA, dialyser seulement sur indication métabolique ou clinique plutôt que 3 fois par semaine : récupération rénale à la sortie 64 % contre 50 % (significatif en analyse brute, pas après ajustement prévu), moins de séances et moins d'hypotensions per-dialytiques. Concerne la phase de sevrage en HDI.",
     source: "Liu et al., JAMA 2026 — doi:10.1001/jama.2025.21530"
   },
   {
-    titre: "ADQI 36 / ELSO : IRA, bilan hydrique et EER continue sous ECMO",
+    modes:"m-cont", titre: "ADQI 36 / ELSO : IRA, bilan hydrique et EER continue sous ECMO",
     statut: "ok",
     texte: "Conférence de consensus internationale : épidémiologie, gestion hydrique, indications et bonnes pratiques de l'EER continue pendant l'ECMO, pharmacocinétique. Référence à consulter pour les patients sous ECMO.",
     source: "Gist et al., Intensive Care Med 2026 — doi:10.1007/s00134-026-08440-3"
@@ -803,7 +861,7 @@ const DISCORDANCES = [
 // Alarmes — arbres de décision
 const ALARMES = [
   {
-    titre:"Alarme « début de coagulation du filtre »",
+    modes:"m-cvvh", titre:"Alarme « début de coagulation du filtre »",
     steps:[
       "<b>Ne pas diminuer le débit sang</b> : la FF augmenterait et aggraverait la coagulation.",
       "Faire baisser la FF : monter le Qsg de 30 mL/mn ou, si impossible, baisser la post-dilution de 300 mL/h.",
@@ -863,14 +921,22 @@ const CITRATE_COMPLICATIONS = [
     titre:"Alcalose métabolique au citrate (pH &gt; 7,50–7,55)",
     steps:[
       "Mécanisme : charge en Na (citrate bien métabolisé, donc surdosage sans accumulation) augmentant le SID plasmatique — apports de citrate excessifs ou clairance insuffisante des complexes Ci-Ca.",
-      "Diminuer l'apport en citrate : <b>diminuer le Qsg</b> en maintenant FF &lt; 40 % (et Qsg &gt; 100 mL/mn), et diminuer la cible [citrate] si Ca post-filtre trop bas.",
-      "Augmenter la clairance : augmenter le débit de post-dilution (CVVH) ou de dialysat (CVVHD).",
-      "Utiliser des solutés plus chlorés : préférer un soluté à HCO3 22 mM plutôt que 32 mM (ex. Biphozyl) ; magnésium sous forme de MgCl₂.",
-      "Changer le filtre si baisse d'épuration associée (↑ urée/créat, ↑ PTM…)."
+      "Changer le filtre si l'épuration baisse : un filtre colmaté épure moins de citrate."
+    ],
+    cvvh:[
+      "Diminuer l'apport en citrate : <b>diminuer le Qsg</b> en maintenant la FF &lt; 40 % et le Qsg ≥ 100 mL/mn ; baisser la dose de citrate si l'iCa machine est basse.",
+      "Augmenter la post-dilution.",
+      "Préférer un soluté moins tamponné : HCO₃ 22 mM (Biphozyl) plutôt que 32 mM ; magnésium sous forme de MgCl₂."
+    ],
+    cvvhd:[
+      "Augmenter le Qd ou baisser le Qsg (jamais sous 80 mL/mn) : un écart de 20 % du rapport Qd/Qsg change la bicarbonatémie d'environ 4 mmol/L ; réévaluer après 6 à 8 h.",
+      "Rechercher un colmatage (dose de calcium &lt; 1,3, hypernatrémie) et une erreur de poche (multiBic au lieu de Ci-Ca)."
     ]
   },
   {
-    titre:"Compensation calcique &lt; 70 % (citrate)",
+    titre:"Besoins en calcium qui baissent",
+    cvvh:["Compensation calcique &lt; 70 %."],
+    cvvhd:["Dose de calcium &lt; 1,3 mmol par litre d'effluent, souvent avec alcalose et hypernatrémie : changer le filtre sans attendre."],
     steps:[
       "Évoque une membrane colmatée ou thrombosée : clairance du filtre altérée → les complexes citrate-calcium ne sont plus filtrés mais sont métabolisés, rendant le calcium disponible.",
       "Vérifier PTM/ΔP et l'aspect du filtre (face veineuse).",
@@ -878,7 +944,9 @@ const CITRATE_COMPLICATIONS = [
     ]
   },
   {
-    titre:"Compensation calcique &gt; 130–140 % (citrate)",
+    titre:"Besoins en calcium qui augmentent",
+    cvvh:["Compensation calcique &gt; 130–140 %, ou 3 augmentations successives."],
+    cvvhd:["Dose de calcium &gt; 2,1 mmol par litre d'effluent : la machine alerte sur une possible accumulation.","Forme modérée : baisser la dose de citrate en visant une iCa post-filtre de 0,30–0,35, voire 0,40–0,50 mmol/L (le filtre tient souvent ≥ 24 h) ; bicarbonate IV si acidose."],
     steps:[
       "Évoque une accumulation de citrate par insuffisance de métabolisme (cycle de Krebs ralenti) : le calcium systémique reste chélaté.",
       "Vérifier le ratio Ca<sub>tot</sub>/Ca<sub>i</sub> (prudence si &lt; 2,5 mais en augmentation, ou Ca<sub>tot</sub> &gt; 3 mM).",
@@ -903,16 +971,19 @@ const CITRATE_COMPLICATIONS = [
     steps:[
       "Fréquente en EER prolongée : le phosphore est épuré dans l'effluent.",
       "Conséquences : sevrage respiratoire difficile, majoration du risque d'alcalose.",
-      "Prévention : soluté de réinjection contenant du phosphore (Phoxilium, Biphozyl).",
       "Hypophosphorémie persistante : supplémentation par Phocytan sur KTc possible (protocole de Rouen).<br>Le Phocytan apporte du sodium : surveiller la natrémie et l'alcalose."
-    ]
+    ],
+    cvvh:["Prévention : soluté de réinjection contenant du phosphore (Phoxilium, Biphozyl)."],
+    cvvhd:["Prévention : dialysat Ci-Ca « Plus », qui contient 1,25 mmol/L de phosphate."]
   },
   {
     titre:"Hypomagnésémie",
     steps:[
       "Le citrate chélate aussi le magnésium, à un moindre degré que le calcium.",
-      "Apport systématique de <b>chlorure de magnésium</b> (MgCl₂, pas de MgSO₄) sur KTc :<br>• 2 g/j sous Phoxilium (protocole du service) ;<br>• 1 à 2 g/j sous Biphozyl, 3 à 5 g/j sous Hemosol B0 (protocole de Rouen)."
-    ]
+      "Apport sous forme de <b>chlorure de magnésium</b> (MgCl₂, pas de MgSO₄) sur KTc."
+    ],
+    cvvh:["MgCl₂ systématique : 2 g/j sous Phoxilium (protocole du service) ; 1 à 2 g/j sous Biphozyl, 3 à 5 g/j sous Hemosol B0 (protocole de Rouen)."],
+    cvvhd:["Dialysat Ci-Ca à 0,75 mmol/L de magnésium (1,0 en version « Plus ») : compléter en MgCl₂ selon la magnésémie."]
   },
   {
     titre:"Hypochlorémie",
@@ -972,6 +1043,9 @@ function boot(){
     if(el.children.length && el.querySelector('p,div,table,ul,ol,details')) return;
     if(el.textContent.length > 260 && !/<br>/i.test(el.innerHTML)) el.innerHTML = aerate(el.innerHTML);
   });
+  foldPanels();
+  document.querySelectorAll('#eer-chooser .opt').forEach(o=>o.addEventListener('click',()=>setEerMode(o.dataset.m)));
+  openChooser();
   switchTab('prescription');
   attachPrescriptionEvents();
   recompute();
@@ -984,6 +1058,37 @@ function attachNutritionEvents(){
   ['in-nut-height','in-nut-weight','in-nut-qsg','in-nut-ff','in-nut-citrate','in-nut-propofol','in-nut-g25','in-nut-g5','in-nut-g10','in-nut-g30','in-nut-feed-rate','in-nut-feed-kcal','in-nut-feed-prot'].forEach(id=>{
     document.getElementById(id).addEventListener('input', computeNutritionCitrateCalories);
   });
+}
+
+// Chaque encadré titré des onglets de cours devient un dépliant (fermé par défaut, ouvert s'il contient un calculateur)
+function foldPanels(){
+  document.querySelectorAll('#views section:not(#view-prescription) .panel').forEach(p=>{
+    const h=p.firstElementChild; if(!h || h.tagName!=='H2') return;
+    const d=document.createElement('details'); d.className=p.className+' panel-fold'; if(p.id) d.id=p.id;
+    if(p.querySelector('input,select')) d.open=true;
+    const sm=document.createElement('summary'); sm.innerHTML=h.innerHTML; h.remove(); d.appendChild(sm);
+    while(p.firstChild) d.appendChild(p.firstChild);
+    p.replaceWith(d);
+  });
+}
+
+function setEerMode(m){
+  document.body.classList.remove('eer-cvvh','eer-cvvhd','eer-hdi'); document.body.classList.add('eer-'+m);
+  try{ localStorage.setItem('eerMode', m); }catch(e){}
+  const btn=document.querySelector(`#seg-mode button[data-v="${m}"]`);
+  if(btn && !btn.classList.contains('on')){
+    btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on')); btn.classList.add('on');
+    onModeChange(m); recompute();
+  }
+  document.getElementById('eer-chip-v').textContent = {cvvh:'CVVH', cvvhd:'CVVHD', hdi:'HDI'}[m];
+  ['citrate','complications-citrate'].forEach(id=>{ const b=document.getElementById('tabbtn-'+id); if(b) b.style.display = (m==='hdi') ? 'none' : ''; });
+  const act=document.querySelector('#tabs button.active'); if(act && act.style.display==='none') switchTab('prescription');
+  document.getElementById('eer-chooser').hidden = true;
+}
+function openChooser(){
+  let last=null; try{ last=localStorage.getItem('eerMode'); }catch(e){}
+  document.querySelectorAll('#eer-chooser .opt').forEach(o=>o.classList.toggle('last', o.dataset.m===last));
+  document.getElementById('eer-chooser').hidden = false;
 }
 
 function switchTab(id){
@@ -1254,6 +1359,7 @@ function attachPrescriptionEvents(){
       if(btn.parentElement.id === 'seg-mode') onModeChange(btn.dataset.v);
       if(btn.parentElement.id === 'seg-anticoag') onAnticoagChange(btn.dataset.v);
       recompute();
+      if(btn.parentElement.id === 'seg-mode') setEerMode(btn.dataset.v);
     });
   });
   ['in-taille','in-poidsreel'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{ WSRC_USER=false; updatePoids(); recompute(); }));
@@ -1443,62 +1549,86 @@ function recompute(){
       const cvIdx = weight<60?0:(weight<70?1:(weight<80?2:3));
       html += `<div class="reslist" style="margin-top:.6rem;">
         <div class="res-card"><div class="k">Citrate 4 % (estimation)</div><div class="v">${fmt(tscMlH)}<span class="u">mL/h</span></div></div>
-        <div class="res-card"><div class="k">Dialysat</div><div class="v" style="font-size:1rem;">${hyperk?'Ci-Ca K2':'Ci-Ca K2 / K4'}<span class="u"> (version « Plus » si phosphore bas)</span></div></div>
+        <div class="res-card"><div class="k">Dialysat</div><div class="v" style="font-size:1rem;">${hyperk?'Ci-Ca K2':'Ci-Ca K4'}<span class="u"> (« Plus » si phosphore bas)</span></div></div>
       </div>
-      <div class="banner info"><span class="ic">ℹ️</span><span><b>Ci-Ca CVVHD sur multiFiltrate</b><br>• Dose de citrate initiale : <b>3,8–4,1 mmol/L de sang</b>.<br>• Compensation calcique initiale : <b>1,7–1,9 mmol par litre d'effluent</b>.<br><br>Le logiciel Ci-Ca calcule lui-même les débits de citrate et de CaCl₂ à partir du Qsg et du Qd : le débit de citrate affiché ci-dessus n'est qu'un ordre de grandeur.<br>Apport calorique du citrate : voir l'onglet Nutrition &amp; EER.</span></div>
+      <div class="banner info"><span class="ic">ℹ️</span><span><b>Ci-Ca sur multiFiltrate : réglages de départ</b><br>• Dose de citrate : <b>4 mmol par litre de sang</b>.<br>• Dose de calcium : <b>1,7 mmol par litre d'effluent</b>.<br><br>La machine calcule elle-même les débits de citrate et de CaCl₂ à partir du Qsg et du Qd : le débit de citrate affiché ci-dessus n'est qu'un ordre de grandeur.</span></div>
+
       <details class="acc"><summary>Repères selon le poids et réglages de départ</summary><div class="acc-body">
-      <p class="small">Calculés avec la dose prescrite (${fmt(doseTarget,1)} mL/kg/h, milieu de chaque tranche de poids) et le couplage Qd/Qsg de 20:1.</p>
+      <p class="small">Calculés avec la dose prescrite (<b>${fmt(doseTarget,1)} mL/kg/h</b>, milieu de chaque tranche de poids) et le couplage Qd/Qsg de <b>20:1</b>.</p>
       <div class="table-scroll"><table><tr><th>Poids</th>${cvRows.map((r,i)=>`<th${i===cvIdx?' style="color:var(--teal-bright)"':''}>${r[0]}</th>`).join('')}</tr>
       <tr><td>Qd</td>${cvRows.map((r,i)=>`<td class="num"${i===cvIdx?' style="font-weight:700;color:var(--teal-bright)"':''}>${fmt(r[1])} mL/h</td>`).join('')}</tr>
       <tr><td>Qsg</td>${cvRows.map((r,i)=>`<td class="num"${i===cvIdx?' style="font-weight:700;color:var(--teal-bright)"':''}>${fmt(r[2])} mL/mn</td>`).join('')}</tr></table></div>
-      <p class="small" style="margin-top:.8rem;">Exemples de la brochure Fresenius (Ci-Ca, 2016), sans indexation au poids :</p>
-      <div class="table-scroll"><table style="min-width:420px;">
-        <tr><th></th><th>Exemple 1</th><th>Exemple 2</th><th>Exemple 3</th></tr>
-        <tr><td>Débit sang</td><td class="num">80 mL/mn</td><td class="num">100 mL/mn</td><td class="num">120 mL/mn</td></tr>
-        <tr><td>Débit dialysat</td><td class="num">1 600 mL/h</td><td class="num">2 000 mL/h</td><td class="num">2 400 mL/h</td></tr>
-        <tr><td>Dose de citrate</td><td class="num" colspan="3">4,0 mmol/L de sang</td></tr>
-        <tr><td>Dose de calcium</td><td class="num" colspan="3">1,7 mmol par litre d'effluent</td></tr>
+      <p class="small" style="margin-top:1rem;"><b>Exemples de la brochure Fresenius</b> (non indexés au poids) :</p>
+      <div class="table-scroll"><table>
+        <tr><th>Débit sang</th><th>Débit dialysat</th></tr>
+        <tr><td class="num">80 mL/mn</td><td class="num">1 600 mL/h</td></tr>
+        <tr><td class="num">100 mL/mn</td><td class="num">2 000 mL/h</td></tr>
+        <tr><td class="num">120 mL/mn</td><td class="num">2 400 mL/h</td></tr>
       </table></div>
-      <p class="small">Régler d'abord le <b>Qd</b> (il fixe l'efficacité), puis le Qsg selon la bicarbonatémie visée.<br>Qsg jamais sous 80 mL/mn. Limites de la machine : Qsg ≤ 200 mL/mn, dose de citrate 2 à 6 mmol/L.<br>La pompe à citrate s'arrête si le débit sang s'arrête ; la pompe à calcium s'arrête si le dialysat s'arrête.</p>
+      <p class="small" style="margin-top:1rem;"><b>Ordre de réglage</b> : d'abord le <b>Qd</b> (il fixe l'épuration), puis le Qsg.</p>
+      <p class="small"><b>Limites</b> : Qsg <b>jamais sous 80 mL/mn</b>, et au plus 200 mL/mn ; dose de citrate entre 2 et 6 mmol/L.</p>
+      <p class="small mb0"><b>Sécurités</b> : la pompe à citrate s'arrête avec la pompe à sang, la pompe à calcium avec le dialysat.</p>
       </div></details>
 
-      <details class="acc"><summary>Ajuster la bicarbonatémie avec le rapport Qd / Qsg</summary><div class="acc-body">
-      <div class="table-scroll"><table style="min-width:420px;">
-        <tr><th>Situation</th><th>Option 1</th><th>Option 2</th></tr>
-        <tr><td>Alcalose métabolique</td><td>Augmenter le Qd (plus de tampons épurés)</td><td>Baisser le Qsg (moins de citrate perfusé)</td></tr>
-        <tr><td>Acidose métabolique</td><td>Baisser le Qd (moins de tampons épurés)</td><td>Augmenter le Qsg (plus de citrate perfusé)</td></tr>
+      <details class="acc"><summary>Ajuster la bicarbonatémie</summary><div class="acc-body">
+      <p class="small">Le <b style="color:var(--citrate)">Qsg</b> fixe l'apport de citrate, donc la production de bicarbonate.<br>Le <b style="color:var(--teal-bright)">Qd</b> fixe l'épuration du citrate et des bicarbonates.</p>
+      <div class="table-scroll"><table>
+        <tr><th>Situation</th><th>Que faire</th></tr>
+        <tr><td><b>Alcalose</b></td><td><b>↑ Qd</b> ou <b>↓ Qsg</b> (Qsg ≥ 80 mL/mn)</td></tr>
+        <tr><td><b>Acidose</b></td><td><b>↓ Qd</b> ou <b>↑ Qsg</b>, après avoir éliminé une accumulation de citrate</td></tr>
       </table></div>
-      <p class="small">Un changement de 20 % du Qd ou du Qsg modifie la bicarbonatémie d'environ 4 mmol/L, en quelques heures : réévaluer après 6–8 h.<br>Revenir au rapport standard (20:1) quand l'équilibre acido-basique est normalisé.<br>Alcalose avec hypercalcémie (ou compensation calcique &lt; 1,3 mmol/L) et natrémie qui monte : penser au <b>colmatage</b> du filtre et le changer.<br>Acidose inexpliquée : penser à l'<b>accumulation de citrate</b>.</p>
+      <p class="small"><b>Effet attendu</b> : un changement de 20 % du Qd ou du Qsg modifie la bicarbonatémie d'environ <b>4 mmol/L</b>.<br>Réévaluer après <b>6 à 8 h</b>.</p>
+      <p class="small mb0">Revenir au rapport <b>20:1</b> quand l'équilibre acido-basique est normalisé.</p>
       </div></details>
 
-      <details class="acc"><summary>Surveillance (patient stable)</summary><div class="acc-body">
-      <div class="table-scroll"><table style="min-width:420px;">
-        <tr><th>Paramètre</th><th>Au départ</th><th>Ensuite</th><th>Où</th></tr>
-        <tr><td>iCa post-filtre</td><td>à 5 min, et après chaque changement de dose de citrate</td><td>toutes les 8 à 12 h</td><td>site post-filtre de la ligne veineuse, avant l'arrivée du calcium</td></tr>
-        <tr><td>iCa systémique</td><td>valeur de base (± contrôle à H2–H3)</td><td>toutes les 6 à 8 h</td><td>cathéter artériel, à défaut veine</td></tr>
-        <tr><td>Bicarbonatémie</td><td>valeur de base</td><td>toutes les 6 à 8 h</td><td>sang du patient</td></tr>
+      <details class="acc"><summary>Surveillance</summary><div class="acc-body">
+      <div class="table-scroll"><table>
+        <tr><th>Quoi</th><th>Quand</th><th>Où</th></tr>
+        <tr><td><b>iCa post-filtre</b></td><td>à <b>5 min</b>, et après chaque changement de citrate ; puis toutes les <b>6 h</b></td><td>ligne de retour, avant l'arrivée du calcium</td></tr>
+        <tr><td><b>iCa systémique</b></td><td>valeur de base, puis toutes les <b>6 h</b> (2 h si &lt; 1,00)</td><td><b>cathéter artériel</b></td></tr>
+        <tr><td><b>Bicarbonatémie</b></td><td>toutes les 6 à 8 h</td><td>sang du patient</td></tr>
+        <tr><td><b>Ca<sub>tot</sub>/iCa</b></td><td>1 fois par jour</td><td>Ca total non corrigé / iCa</td></tr>
       </table></div>
-      <p class="small">Ne pas prélever l'iCa systémique au site rouge de la cassette : la recirculation au bout du cathéter donne des valeurs faussement basses, et l'on augmenterait le calcium à tort.<br>Après un ajustement de la dose de calcium, attendre 6 à 8 h avant le suivant.<br>iCa post-filtre &lt; 0,20 ou &gt; 0,40, ou iCa systémique &lt; 1,00 ou &gt; 1,35 : vérifier les solutions et les réglages.</p>
+      <div class="banner warn" style="margin-top:.8rem;"><span class="ic">⚠️</span><span>Ne pas prélever l'iCa systémique au <b>site rouge</b> de la cassette : la recirculation donne une valeur faussement basse, et on augmenterait le calcium à tort.</span></div>
+      <p class="small mb0">Attendre 6 h entre deux ajustements : avant, le changement précédent n'a pas fini d'agir.</p>
       </div></details>
 
-      <details class="acc"><summary>Lecture de la dose de calcium</summary><div class="acc-body">
-      <div class="table-scroll"><table style="min-width:420px;">
-        <tr><th>Dose de calcium (mmol/L d'effluent)</th><th>Interprétation</th></tr>
-        <tr><td class="num">0 – 1,2</td><td>Bilan calcique négatif, ou <b>colmatage</b> du filtre (surtout avec alcalose)</td></tr>
-        <tr><td class="num">1,3 – 2,1</td><td>Plage attendue</td></tr>
-        <tr><td class="num">2,2 – 3,0</td><td>Bilan positif, ou <b>accumulation de citrate</b> : doser la calcémie totale</td></tr>
-        <tr><td class="num">&gt; 3,0</td><td>Non sélectionnable : envisager l'arrêt du Ci-Ca et le calcium IV</td></tr>
+      <details class="acc"><summary>Comprendre la dose de calcium</summary><div class="acc-body">
+      <p class="small"><b>Ce que c'est</b> : la quantité de CaCl₂ que la machine réinjecte, exprimée en <b>mmol par litre d'effluent</b>.<br>Le débit de la pompe à calcium suit donc automatiquement le débit d'effluent.</p>
+      <p class="small"><b>Pourquoi 1,7</b> : c'est à peu près ce que le patient perd dans l'effluent, sous forme de complexes citrate-calcium.<br>Avec 1,7, on rend au patient ce que le filtre lui retire.</p>
+      <p class="small"><b>Ce qu'elle apprend</b> : une fois la dose ajustée sur l'iCa systémique, sa valeur montre si le bilan calcique est normal.</p>
+      <div class="table-scroll"><table>
+        <tr><th>Dose nécessaire</th><th>Ce que ça veut dire</th><th>Que faire</th></tr>
+        <tr><td class="num" style="color:var(--amber);font-weight:600">&lt; 1,3</td><td>Le patient perd <b>moins</b> de calcium que prévu : le filtre épure mal les complexes, souvent un <b>colmatage</b></td><td>Changer le filtre</td></tr>
+        <tr><td class="num" style="color:var(--teal-bright);font-weight:600">1,3 – 2,1</td><td>Bilan attendu</td><td>Rien de particulier</td></tr>
+        <tr><td class="num" style="color:var(--amber);font-weight:600">2,2 – 3,0</td><td>Le patient a besoin de <b>plus</b> de calcium : le citrate qui lui revient n'est pas métabolisé et garde son calcium, une <b>accumulation</b> est possible</td><td>Doser le Ca total, calculer Ca<sub>tot</sub>/iCa</td></tr>
+        <tr><td class="num" style="color:var(--red);font-weight:600">&gt; 3,0</td><td>Non réglable sur la machine</td><td>Arrêter le Ci-Ca, calcium IV</td></tr>
       </table></div>
       </div></details>
 
       <details class="acc">
-        <summary>Situations particulières (Fresenius)</summary>
+        <summary>Situations particulières</summary>
         <div class="acc-body">
-          <p><b>Coagulation malgré le citrate</b><br>Vérifier que l'iCa post-filtre est dans la cible et que la dose de citrate est plausible.<br>Rechercher une TIH de type II méconnue, une CIVD, un fibrinogène ou des lipides très élevés.<br>Discuter un inhibiteur direct de la thrombine (argatroban) ; si héparine, l'HNF est préférable à l'HBPM.</p>
-          <p><b>Colmatage de la membrane</b> (dépôts qui bloquent les échanges, sans hausse de la perte de charge)<br>Signes : hypercalcémie ou besoins en calcium qui baissent, alcalose, moins bonne épuration de l'urée et de la créatinine, hypernatrémie.<br>Conduite : changer le filtre sans attendre. Chez les patients qui colmatent souvent, changement préventif toutes les 24 h.</p>
-          <p><b>Accumulation de citrate</b><br>Signes : iCa qui baisse malgré l'augmentation du calcium, besoins en calcium &gt; 2,1 mmol/L (souvent le premier signe), calcémie totale &gt; 3 mmol/L, rapport Ca<sub>tot</sub>/iCa &gt; 2,25 (seuil sensible selon Fresenius ; 2,5 dans l'appli), acidose à trou anionique élevé.<br>Terrains : choc avec acidose lactique sévère, hypoxémie, intoxication au paracétamol, acidose lactique à la metformine. L'insuffisance hépatique n'est pas une contre-indication absolue, mais impose une surveillance rapprochée.<br>Conduite :<br>• formes sévères (choc) : arrêter le citrate ;<br>• formes modérées : baisser la dose de citrate en visant une iCa post-filtre de 0,30–0,35, voire 0,40–0,50 mmol/L (filtre souvent perméable ≥ 24 h) ; bicarbonate IV si acidose ;<br>• sans alternative d'anticoagulation, calcémie totale tolérée jusqu'à 3 mmol/L si l'iCa reste normale ; si elle continue de monter, arrêter le citrate (EER sans anticoagulation).</p>
-          <p><b>Solution de calcium</b> : CaCl₂ en première intention, à 100 mmol/L de préférence (50 à 500 possibles). Entrer sa concentration dans la machine, et n'utiliser qu'un seul type de solution dans le service.</p>
-          <p><b>Cibles particulières</b> : dans le sepsis, une supplémentation calcique élevée est associée à un pronostic plus sombre ; le médecin peut fixer des cibles d'iCa différentes (sepsis, rhabdomyolyse).</p>
+          <div class="mode-sub"><div class="mode-sub-h">Le filtre coagule malgré le citrate</div>
+            <p>1. Vérifier que l'iCa post-filtre est bien dans la cible (0,25–0,34).</p>
+            <p>2. Chercher une cause : <b>TIH de type II</b> méconnue, <b>CIVD</b>, fibrinogène ou lipides très élevés.</p>
+            <p>3. <b>Si TIH</b> : arrêter toute héparine (amorçage compris) et passer à un anticoagulant non héparinique, comme l'<b>argatroban</b>.</p>
+            <p>4. <b>Sans TIH</b>, si l'on doit ajouter une héparine au citrate : <b>HNF plutôt qu'HBPM</b> (demi-vie courte, antagonisable, pas d'accumulation).</p>
+          </div>
+          <div class="mode-sub"><div class="mode-sub-h">Colmatage</div>
+            <p>Le filtre épure moins de citrate, donc davantage arrive au patient.</p>
+            <p><b>Signes</b> : alcalose, besoins en calcium qui baissent (dose &lt; 1,3) voire hypercalcémie, hypernatrémie, urée et créatinine qui remontent.</p>
+            <p><b>Conduite</b> : changer le filtre sans attendre ; changement préventif toutes les 24 h chez les patients qui colmatent souvent.</p>
+          </div>
+          <div class="mode-sub"><div class="mode-sub-h">Accumulation de citrate</div>
+            <p><b>Signes</b> : iCa qui baisse malgré plus de calcium, dose de calcium &gt; 2,1 (souvent le premier signe), Ca total &gt; 3 mmol/L, Ca<sub>tot</sub>/iCa &gt; 2,5, acidose à trou anionique élevé.</p>
+            <p><b>Terrains</b> : choc avec acidose lactique sévère, hypoxémie, intoxication au paracétamol ou à la metformine, insuffisance hépatique.</p>
+            <p><b>Forme sévère</b> (choc) : <b>arrêter le citrate</b>, poursuivre l'EER.</p>
+            <p><b>Forme modérée</b> : baisser la dose de citrate en visant une iCa post-filtre de 0,30–0,35, voire 0,40–0,50 ; bicarbonate IV si acidose.</p>
+          </div>
+          <div class="mode-sub"><div class="mode-sub-h">Solution de calcium</div>
+            <p><b>CaCl₂ à 100 mmol/L</b> ; entrer sa concentration dans la machine, et n'utiliser qu'un seul type de solution dans le service.</p>
+          </div>
         </div>
       </details>`;
     }
@@ -1678,9 +1808,16 @@ function adaptTablesHTML(pf, pt){
   const PT=[['&lt; 0,85',"Arrêt du citrate, maintenir l'EER",1,v=>v<0.85],['0,85 – 0,90','+ 20 %',1,v=>v>=0.85&&v<0.90],['0,90 – 1,00','+ 10 %',0,v=>v>=0.90&&v<1.00],['1,00 – 1,10','+ 5 %',0,v=>v>=1.00&&v<1.10],['1,10 – 1,20','Pas de changement (cible)',2,v=>v>=1.10&&v<=1.20],['1,20 – 1,30','− 5 %',0,v=>v>1.20&&v<=1.30],['1,30 – 1,40','− 10 %',0,v=>v>1.30&&v<=1.40],['1,40 – 1,50','− 20 %',1,v=>v>1.40&&v<=1.50],['&gt; 1,50','Arrêt de la supplémentation',1,v=>v>1.50]];
   const PF=[['&lt; 0,1','Appeler le MAR',1,v=>v<0.1],['0,1 – 0,2','− 0,4',0,v=>v>=0.1&&v<0.2],['0,2 – 0,3','− 0,2',0,v=>v>=0.2&&v<0.3],['0,3 – 0,4','Pas de changement (cible)',2,v=>v>=0.3&&v<=0.4],['0,4 – 0,5','+ 0,2',0,v=>v>0.4&&v<=0.5],['&gt; 0,5','+ 0,4',1,v=>v>0.5]];
   const tb=(rows,val,h1,h2)=>`<div class="table-scroll"><table><tr><th>${h1}</th><th>${h2}</th><th></th></tr>${rows.map(r=>{const on=!isNaN(val)&&r[3](val);return `<tr${on?' style="outline:2px solid var(--teal-bright);outline-offset:-2px"':''}><td class="num"${r[2]===1?' style="color:var(--red-strong);font-weight:600"':(r[2]===2?' style="color:var(--teal-bright);font-weight:600"':'')}>${r[0]}</td><td>${r[1]}</td><td>${r[2]===1?'<b style="color:var(--red-strong)">Appel MAR</b>':(r[2]===2?'<b>CIBLE</b>':'')}</td></tr>`}).join('')}</table></div>`;
-  return `<h3 style="margin-top:.8rem;">Tableaux d'adaptation (protocole du service)</h3>
-    ${tb(PT,pt,'iCa patient (mmol/L)','Supplémentation calcique')}
-    ${tb(PF,pf,'iCa machine (mmol/L)','Dose de citrate (mmol/L)')}`;
+  return `<details class="acc" style="margin-top:.8rem;"><summary>Tableau d'adaptation de la compensation calcique (iCa patient)</summary><div class="acc-body">${tb(PT,pt,'iCa patient (mmol/L)','Supplémentation calcique')}</div></details>
+    <details class="acc"><summary>Tableau d'adaptation du citrate (iCa machine)</summary><div class="acc-body">${tb(PF,pf,'iCa machine (mmol/L)','Dose de citrate (mmol/L)')}</div></details>`;
+}
+function adaptTablesCvvhdHTML(pf, pt){
+  const PT=[['&gt; 1,35',"− 0,4 mmol/L, prévenir le médecin",'6 h',1,v=>v>1.35],['1,21 – 1,35','− 0,2 mmol/L','6 h',0,v=>v>=1.21&&v<=1.35],['1,12 – 1,20','Pas de changement (cible)','6 h',2,v=>v>=1.12&&v<1.21],['1,00 – 1,11','+ 0,2 mmol/L','6 h',0,v=>v>=1.00&&v<1.12],['&lt; 1,00','+ 0,4 mmol/L, prévenir le médecin','2 h',1,v=>v<1.00]];
+  const PF=[['&gt; 0,40','+ 0,2 mmol/L, prévenir le médecin','6 h',1,v=>v>0.40],['0,35 – 0,40','+ 0,1 mmol/L','6 h',0,v=>v>=0.35&&v<=0.40],['0,25 – 0,34','Pas de changement (cible)','6 h',2,v=>v>=0.25&&v<0.35],['0,20 – 0,24','− 0,1 mmol/L','6 h',0,v=>v>=0.20&&v<0.25],['&lt; 0,20','− 0,2 mmol/L','6 h',1,v=>v<0.20]];
+  const tb=(rows,val,h1,h2)=>`<div class="table-scroll"><table><tr><th>${h1}</th><th>${h2}</th><th>Recontrôle</th></tr>${rows.map(r=>{const on=!isNaN(val)&&r[4](val);return `<tr${on?' style="outline:2px solid var(--teal-bright);outline-offset:-2px"':''}><td class="num">${r[0]}</td><td${r[3]===1?' style="color:var(--red);font-weight:600"':(r[3]===2?' style="color:var(--teal-bright);font-weight:600"':'')}>${r[1]}</td><td class="num">${r[2]}</td></tr>`;}).join('')}</table></div>`;
+  return `<details class="acc" style="margin-top:.8rem;"><summary>Tableau d'adaptation de la dose de calcium (iCa systémique)</summary><div class="acc-body">${tb(PT,pt,'iCa systémique (mmol/L)','Dose de calcium (par litre d\'effluent)')}<p class="hint">iCa systémique sur le cathéter artériel. Premier contrôle à H6 (pas de contrôle immédiat nécessaire).</p></div></details>
+    <details class="acc"><summary>Tableau d'adaptation du citrate (iCa post-filtre)</summary><div class="acc-body">${tb(PF,pf,'iCa post-filtre (mmol/L)','Dose de citrate (par litre de sang)')}<p class="hint">Premier contrôle 5 min après le démarrage, puis toutes les 6 h : un contrôle plus rapproché ne laisse pas le temps au changement précédent d'agir.</p></div></details>
+    <p class="hint">Brochure Fresenius Ci-Ca (2016) et protocole NHS Lothian (2018).</p>`;
 }
 
 
@@ -1778,7 +1915,7 @@ function computeCitrateAdaptation(mode){
   }
 
   document.getElementById('citrate-ca-result').innerHTML = html ? `<div class="reslist" style="margin-top:.8rem;">${html}</div>` : '';
-  document.getElementById('citrate-ca-result').innerHTML += isCvvhd ? '' : adaptTablesHTML(pf, pt);
+  document.getElementById('citrate-ca-result').innerHTML += isCvvhd ? adaptTablesCvvhdHTML(pf, pt) : adaptTablesHTML(pf, pt);
 
   const preConnectWarn = (!isNaN(pt) && pt < 1.1)
     ? `<br><br>⚠️ <b>Avant tout branchement</b> (et non en cours de traitement) : si la calcémie ionisée patient est &lt; 1,1 mmol/L, corriger avant de débuter par <b>2 g de gluconate de calcium en IVD lente</b>, sur VVC (ou à défaut sur une veine périphérique de bon calibre).`
@@ -1908,7 +2045,7 @@ function renderBases(){
     <p class="small mb0">Test de perméabilité des deux voies avant chaque branchement.</p>
   </div>
 
-  <div class="panel">
+  <div class="panel m-cont">
     <h2>Situations à haut risque d'accumulation de citrate</h2>
     <div class="banner danger">
       <span class="ic">⛔</span>
@@ -1923,8 +2060,8 @@ function renderBases(){
     <p class="hint">Détail des mécanismes (pourquoi ces situations bloquent le métabolisme du citrate) dans l'onglet « Citrate ».</p>
   </div>
 
-  <div class="panel">
-    <h2>Surveillance (citrate)</h2>
+  <div class="panel m-cvvh">
+    <h2>Surveillance du citrate en CVVH (Prismaflex)</h2>
     <p class="small"><b>Prélèvements</b> :<br>• iCa patient sur le cathéter artériel ;<br>• iCa machine au site de prélèvement de la voie bleue, à l'épicrânienne, de façon perpendiculaire, après désinfection à l'alcool à 70°.<br>Contrôle à H½ et H1 au démarrage et après tout changement, y compris de type de poche.</p>
     <div class="table-scroll"><table style="min-width:560px;">
       <tr><th>Moment</th><th>iCa patient</th><th>iCa machine</th><th>GDS</th><th>Bilan standard</th><th>Ca<sub>tot</sub>/iCa</th><th>Lactate, bilan hépatique</th><th>PTM, ΔP, P<sub>aff</sub></th></tr>
@@ -1942,6 +2079,19 @@ function renderBases(){
       </span>
     </div>
     <p class="small">Si acidose (pH ≤ 7,35) : lactate et rapport Ca<sub>tot</sub>/iCa ; si rapport ≥ 2,5 = accumulation : arrêt du citrate, poursuite de l'EER.<br>Si alcalose (pH ≥ 7,45) : surcharge en citrate, diminuer le débit sang ou augmenter la restitution.</p>
+  </div>
+
+  <div class="panel m-cvvhd">
+    <h2>Surveillance du citrate en CVVHD (Ci-Ca)</h2>
+    <div class="table-scroll"><table style="min-width:480px;">
+      <tr><th>Quoi</th><th>Quand</th><th>Où</th></tr>
+      <tr><td><b>iCa post-filtre</b></td><td>à <b>5 min</b>, et après chaque changement de citrate ; puis toutes les <b>6 h</b></td><td>ligne de retour, avant l'arrivée du calcium</td></tr>
+      <tr><td><b>iCa systémique</b></td><td>valeur de base, puis toutes les <b>6 h</b> (2 h si &lt; 1,00)</td><td><b>cathéter artériel</b></td></tr>
+      <tr><td><b>Bicarbonatémie</b></td><td>toutes les 6 à 8 h</td><td>sang du patient</td></tr>
+      <tr><td><b>Ca<sub>tot</sub>/iCa</b></td><td>1 fois par jour</td><td>Ca total non corrigé / iCa</td></tr>
+    </table></div>
+    <div class="banner warn" style="margin-top:.8rem;"><span class="ic">⚠️</span><span>Ne pas prélever l'iCa systémique au <b>site rouge</b> de la cassette : la recirculation donne une valeur faussement basse.</span></div>
+    <p class="small mb0">Cibles : iCa post-filtre <b>0,25–0,34</b> ; iCa systémique <b>1,12–1,20</b>.<br>Attendre 6 h entre deux ajustements.</p>
   </div>
 
   <div class="panel">
@@ -1974,12 +2124,14 @@ function renderSevrage(){
   return `
   <div class="panel">
     <h2>Avant le branchement</h2>
+    <div class="m-cont">
     <h3>Calcémie ionisée patient (indispensable si citrate)</h3>
     <div class="table-scroll"><table>
       <tr><th>iCa ≥ 1,10 mmol/L</th><th>iCa &lt; 1,10 mmol/L</th></tr>
       <tr><td>Brancher.<br>Compensation CaCl₂ 10 % à 120 %, puis adapter pour un iCa patient de 1,1–1,2 mmol/L.<br>Contrôle de l'iCa patient à 15 min.</td>
           <td>Retarder le branchement.<br>Recalcifier : 2 ampoules de gluconate de calcium 10 % en IVD lente sur VVP ou VVC, ou CaCl₂ en IV lente sur KT central.<br>Nouveau contrôle à 15 min et prévenir le MAR.<br>Si toujours &lt; 1,10 : recommencer.</td></tr>
     </table></div>
+    </div>
     <h3>Montage</h3>
     <ul class="small">
       <li>Montage par l'IDE, vérifié par le médecin.</li>
@@ -2000,9 +2152,21 @@ function renderSevrage(){
     </ul>
   </div>
 
-  <div class="panel">
-    <h2>Branchement : protocole de lancement</h2>
+  <div class="panel m-cvvh">
+    <h2>Branchement en CVVH : protocole de lancement</h2>
     <div class="algo"><div class="algo-head">Protocole de lancement</div><div class="algo-body"><div class="step"><div class="num">1</div><div class="txt">Brancher la ligne bleue (veineuse), puis la rouge (artérielle, avec le Y), puis déclamper.</div></div><div class="step"><div class="num">2</div><div class="txt">Démarrer avec un <b>Qsg de 80 mL/mn</b>, et <b>réinjection, pré-dilution, PPS et perte patient à 0</b> : pas de convection tant que le Qsg n'est pas atteint, pour éviter l'hémoconcentration dans le filtre.</div></div><div class="step"><div class="num">3</div><div class="txt">Monter le Qsg de <b>20 en 20 mL/mn</b>, en surveillant la pression afférente : continuer tant qu'elle reste entre 0 et −80 à −100 mmHg.</div></div><div class="step"><div class="num">4</div><div class="txt">Qsg cible :<br>• citrate : 120–180 mL/mn selon le poids (inutile de dépasser 200) ;<br>• HNF : 200 mL/mn.</div></div><div class="step"><div class="num">5</div><div class="txt">Si la pression afférente dépasse −100 mmHg avant la cible : appeler le MAR.<br>Chercher une hypovolémie et un cathéter positionnel ; changer le cathéter si le Qsg reste &lt; 120 mL/mn en citrate ou &lt; 150 mL/mn en HNF.</div></div><div class="step"><div class="num">6</div><div class="txt">Une fois le Qsg atteint : entrer la réinjection, la pré-dilution, la PPS et la perte patient.</div></div><div class="step"><div class="num">7</div><div class="txt">Vérifier la FF : &lt; 40 % en citrate, &lt; 25 % en HNF.<br>Si elle est dépassée : appeler le MAR. En HNF, passer à 1/3 de pré-dilution et 2/3 de post-dilution.</div></div><div class="step"><div class="num">8</div><div class="txt">Noter la ΔP et la PTM 15 min après la saisie des prescriptions : ce sont les valeurs de référence.</div></div></div></div>
+  </div>
+
+  <div class="panel m-cvvhd">
+    <h2>Branchement en CVVHD Ci-Ca (multiFiltrate)</h2>
+    <ol class="small mb0">
+      <li>Mettre la machine sous tension et attendre la fin du test de fonctionnement.</li>
+      <li>Nouveau traitement : <b>CVVHD avec anticoagulation Ci-Ca</b>.</li>
+      <li>Installer et amorcer en suivant le guide pas à pas de l'écran ; les lignes de citrate et de calcium sont amorcées en premier.</li>
+      <li>Régler Qd, Qsg (rapport 20:1), dose de citrate 4 mmol/L et dose de calcium.</li>
+      <li>iCa post-filtre 5 minutes après le démarrage, puis adapter.</li>
+    </ol>
+    <p class="hint">D'après le protocole NHS Lothian (2018) et la brochure Fresenius Ci-Ca (2016).</p>
   </div>
 
   <div class="panel">
@@ -2074,10 +2238,10 @@ function renderSevrage(){
 // MEMBRANES & SOLUTES
 // ============================================================
 function renderMembranes(){
-  const roleLabel = { reinjection:"Réinjection (CVVH)", dialysat:"Dialysat", citrate:"Citrate (anticoagulant)" };
+  const roleLabel = { reinjection:"Réinjection (post-dilution)", dialysat:"Dialysat", citrate:"Citrate (anticoagulant)" };
   const machineGroups = [
-    { machine:"Prismaflex / PrisMax", sub:"Baxter / Vantive" },
-    { machine:"Fresenius multiFiltrate", sub:"multiFiltrate / multiFiltratePRO" }
+    { machine:"Prismaflex / PrisMax", sub:"Baxter / Vantive", cls:"m-cvvh", roles:['reinjection','citrate'] },
+    { machine:"Fresenius multiFiltrate", sub:"multiFiltrate / multiFiltratePRO", cls:"m-cvvhd", roles:['dialysat','citrate'] }
   ];
   const membraneOrder = ["Prismaflex / PrisMax", "Fresenius multiFiltrate", "Générateur d'hémodialyse classique"];
 
@@ -2114,10 +2278,11 @@ function renderMembranes(){
   </div>
 
   ${membraneOrder.map(machine => {
+    const mcls = {"Prismaflex / PrisMax":"m-cvvh","Fresenius multiFiltrate":"m-cvvhd","Générateur d'hémodialyse classique":"m-hdi"}[machine]||'';
     const rows = MEMBRANES.filter(m=>m.machine===machine).sort((a,b)=>a.cutoffKda-b.cutoffKda);
     if(!rows.length) return '';
     return `
-  <div class="panel">
+  <div class="panel ${mcls}">
     <h2>Membranes — ${machine}</h2>
     <div class="table-scroll"><table style="min-width:640px;">
       <tr><th>Membrane</th><th>Catégorie</th><th>Cut-off</th></tr>
@@ -2128,14 +2293,12 @@ function renderMembranes(){
     </div>
   </div>`;
   }).join('')}
-  <div class="banner info"><span class="ic">ℹ️</span><span>Le CytoSorb apparaît dans les deux tableaux ci-dessus : c'est la seule cartouche universelle, montable en série sur n'importe quel circuit. Aucune autre membrane n'est interchangeable entre les deux écosystèmes (poches/cassettes propriétaires).</span></div>
+  <div class="banner info"><span class="ic">ℹ️</span><span>Le CytoSorb est la seule cartouche universelle, montable en série sur n'importe quel circuit. Aucune autre membrane n'est interchangeable entre les deux écosystèmes (poches/cassettes propriétaires).</span></div>
 
   ${machineGroups.map(g => `
-  <div class="panel">
+  <div class="panel ${g.cls}">
     <h2>Solutés — ${g.machine} <span class="hint" style="display:inline; margin-left:.4rem;">${g.sub}</span></h2>
-    ${soluteTableFor(g.machine, 'reinjection')}
-    ${soluteTableFor(g.machine, 'dialysat')}
-    ${soluteTableFor(g.machine, 'citrate')}
+    ${g.roles.map(r=>soluteTableFor(g.machine, r)).join('')}
     <p class="hint" style="margin-top:.8rem;">Valeurs en mM. SID = Na+K+Ca+Mg−Cl−lactate (le citrate n'est volontairement pas soustrait — voir onglet Citrate pour pourquoi cela compte).</p>
     <div class="banner warn" style="margin-top:.6rem;"><span class="ic">⚠️</span><span>Le soluté entré dans la machine en début de set ne peut être modifié en cours de traitement : il faut restituer pour en changer — important car la machine en tient compte pour adapter la compensation calcique (citrate).</span></div>
     <div style="margin-top:1rem;">
@@ -2149,21 +2312,216 @@ function renderMembranes(){
 // ============================================================
 // CITRATE
 // ============================================================
+const FIG_CICA = `<figure class="fig"><div class="fig-scroll">
+<svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuit CVVHD Ci-Ca">
+  <defs><marker id="ah-c" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="f-ink"/></marker></defs>
+  <rect x="14" y="95" width="104" height="80" rx="10" class="bx"/>
+  <text x="66" y="128" class="t" text-anchor="middle">Patient</text>
+  <text x="66" y="148" class="td" text-anchor="middle">iCa 1,12–1,20</text>
+  <text x="66" y="163" class="td" text-anchor="middle">(cathéter artériel)</text>
+  <path d="M118,115 H160 V60 H300" class="l-red" marker-end="url(#ah-c)"/>
+  <circle cx="200" cy="60" r="13" class="pump"/><text x="200" y="64" class="tx" text-anchor="middle">P</text>
+  <text x="200" y="38" class="td" text-anchor="middle">pompe à sang</text>
+  <path d="M250,16 V54" class="l-cit" marker-end="url(#ah-c)"/>
+  <text x="250" y="12" class="tc" text-anchor="middle">Citrate 4 % (dose par litre de sang)</text>
+  <rect x="300" y="44" width="160" height="32" rx="6" class="bx-blood"/>
+  <rect x="300" y="76" width="160" height="34" rx="6" class="bx-dia"/>
+  <text x="380" y="65" class="td" text-anchor="middle">sang : iCa ≈ 0,25–0,34</text>
+  <text x="380" y="98" class="td" text-anchor="middle">dialysat ← contre-courant</text>
+  <path d="M520,150 H452 V112" class="l-dia" marker-end="url(#ah-c)"/>
+  <text x="560" y="146" class="ta" text-anchor="middle">Dialysat Ci-Ca</text>
+  <text x="560" y="162" class="td" text-anchor="middle">sans calcium (Qd)</text>
+  <path d="M308,112 V160 H250" class="l-dia" marker-end="url(#ah-c)"/>
+  <text x="220" y="176" class="td" text-anchor="middle">Effluent : dialysat +</text>
+  <text x="220" y="191" class="td" text-anchor="middle">complexes citrate-Ca (~ 50 %)</text>
+  <path d="M460,60 H600 V235 H160 V155 H120" class="l-blue" marker-end="url(#ah-c)"/>
+  <circle cx="560" cy="60" r="6" class="smp"/>
+  <text x="560" y="40" class="td" text-anchor="middle">iCa post-filtre</text>
+  <path d="M470,262 V241" class="l-ca" marker-end="url(#ah-c)"/>
+  <text x="470" y="215" class="tam" text-anchor="middle">CaCl₂ (dose par litre d'effluent)</text>
+</svg></div>
+<figcaption>CVVHD Ci-Ca : le citrate entre avant le filtre, le dialysat ne contient pas de calcium, et la machine réinjecte du CaCl₂ sur la ligne de retour, après le site de prélèvement post-filtre.</figcaption>
+</figure>`;
+const FIG_CVVH = `<figure class="fig"><div class="fig-scroll">
+<svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuit CVVH au citrate">
+  <defs><marker id="ah-h" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="f-ink"/></marker></defs>
+  <rect x="14" y="95" width="104" height="80" rx="10" class="bx"/>
+  <text x="66" y="128" class="t" text-anchor="middle">Patient</text>
+  <text x="66" y="148" class="td" text-anchor="middle">iCa 1,10–1,20</text>
+  <path d="M118,115 H150 V60 H310" class="l-red" marker-end="url(#ah-h)"/>
+  <path d="M180,16 V54" class="l-cit" marker-end="url(#ah-h)"/>
+  <text x="180" y="12" class="tc" text-anchor="middle">PPS : Regiocit 18 mM</text>
+  <circle cx="240" cy="60" r="13" class="pump"/><text x="240" y="64" class="tx" text-anchor="middle">P</text>
+  <text x="240" y="38" class="td" text-anchor="middle">pompe à sang</text>
+  <rect x="310" y="44" width="150" height="32" rx="6" class="bx-blood"/>
+  <rect x="310" y="76" width="150" height="26" rx="6" class="bx-dia"/>
+  <text x="385" y="65" class="td" text-anchor="middle">sang : iCa 0,3–0,4</text>
+  <path d="M385,102 V150" class="l-dia" marker-end="url(#ah-h)"/>
+  <text x="385" y="168" class="ta" text-anchor="middle">Ultrafiltrat (effluent)</text>
+  <text x="385" y="183" class="td" text-anchor="middle">= PPS + post + perte patient</text>
+  <path d="M460,60 H600 V230 H160 V155 H120" class="l-blue" marker-end="url(#ah-h)"/>
+  <circle cx="490" cy="60" r="6" class="smp"/>
+  <text x="490" y="40" class="td" text-anchor="middle">iCa machine</text>
+  <path d="M545,16 V54" class="l-dia" marker-end="url(#ah-h)"/>
+  <text x="560" y="12" class="ta" text-anchor="middle">Post-dilution</text>
+  <path d="M190,258 V236" class="l-ca" marker-end="url(#ah-h)"/>
+  <text x="300" y="214" class="tam" text-anchor="middle">CaCl₂ : seringue sur voie dédiée, au plus près du patient</text>
+</svg></div>
+<figcaption>CVVH au citrate : le Regiocit, perfusé en grand volume avant la pompe (PPS), est lui aussi ultrafiltré. Il participe donc à la convection et à la FF.</figcaption>
+</figure>`;
+const FIG_COUPLAGE = `<figure class="fig"><div class="fig-scroll">
+<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Couplage Qd/Qsg et bicarbonatémie">
+  <rect x="14" y="10" width="290" height="70" rx="10" class="bx"/>
+  <text x="159" y="34" class="tc" text-anchor="middle">Qsg ↑ = plus de citrate perfusé</text>
+  <text x="159" y="54" class="td" text-anchor="middle">(dose fixe par litre de sang)</text>
+  <text x="159" y="70" class="td" text-anchor="middle">→ plus de bicarbonate produit : alcalose</text>
+  <rect x="336" y="10" width="290" height="70" rx="10" class="bx"/>
+  <text x="481" y="34" class="ta" text-anchor="middle">Qd ↑ = plus de citrate épuré</text>
+  <text x="481" y="54" class="td" text-anchor="middle">(dialysat à 20 mmol/L de HCO₃)</text>
+  <text x="481" y="70" class="td" text-anchor="middle">→ moins de bicarbonate : acidose</text>
+  <line x1="90" y1="190" x2="600" y2="190" class="axis"/>
+  <line x1="345" y1="100" x2="345" y2="280" class="axis"/>
+  <line x1="140" y1="118" x2="550" y2="262" class="curve"/>
+  <circle cx="345" cy="190" r="6" class="pt"/>
+  <text x="352" y="184" class="t">20:1 (réglage standard)</text>
+  <text x="140" y="290" class="td" text-anchor="middle">−40 %</text>
+  <text x="243" y="290" class="td" text-anchor="middle">−20 %</text>
+  <text x="448" y="290" class="td" text-anchor="middle">+20 %</text>
+  <text x="550" y="290" class="td" text-anchor="middle">+40 %</text>
+  <text x="600" y="208" class="td" text-anchor="end">rapport Qd/Qsg</text>
+  <text x="84" y="122" class="td" text-anchor="end">+8</text>
+  <text x="84" y="158" class="td" text-anchor="end">+4</text>
+  <text x="84" y="194" class="td" text-anchor="end">0</text>
+  <text x="84" y="230" class="td" text-anchor="end">−4</text>
+  <text x="84" y="266" class="td" text-anchor="end">−8</text>
+  <text x="96" y="104" class="td">Δ HCO₃ attendu (mmol/L)</text>
+  <text x="150" y="150" class="tc">alcalose</text>
+  <text x="430" y="264" class="ta">acidose</text>
+</svg></div>
+<figcaption>Couplage Qd/Qsg en Ci-Ca : un écart de 20 % du rapport modifie la bicarbonatémie d'environ 4 mmol/L, en 6 à 8 h. Schéma linéaire simplifié établi d'après cette règle de la brochure Fresenius : un ordre de grandeur, pas un abaque.</figcaption>
+</figure>`;
+const FIG_COLMATAGE = `<figure class="fig"><div class="fig-scroll">
+<svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thrombose et colmatage d'une fibre">
+  <text x="160" y="22" class="t" text-anchor="middle">Thrombose (coagulation)</text>
+  <rect x="30" y="50" width="260" height="60" rx="30" class="fiber"/>
+  <rect x="44" y="62" width="232" height="36" rx="18" class="lumen"/>
+  <path d="M170,62 C150,70 150,92 172,98 C200,104 215,92 210,78 C206,64 190,58 170,62 Z" class="clot"/>
+  <path d="M60,80 H140" class="l-red" marker-end="url(#ah-k)"/>
+  <text x="160" y="138" class="td" text-anchor="middle">un caillot obstrue la lumière des fibres</text>
+  <text x="160" y="160" class="tr" text-anchor="middle">pression pré-filtre et ΔP ↑</text>
+  <text x="160" y="180" class="td" text-anchor="middle">filtre sombre, stries, caillots visibles</text>
+  <text x="480" y="22" class="t" text-anchor="middle">Colmatage</text>
+  <rect x="350" y="50" width="260" height="60" rx="30" class="fiber"/>
+  <rect x="364" y="62" width="232" height="36" rx="18" class="lumen"/>
+  <rect x="364" y="62" width="232" height="8" rx="4" class="cake"/>
+  <rect x="364" y="90" width="232" height="8" rx="4" class="cake"/>
+  <path d="M380,80 H560" class="l-red" marker-end="url(#ah-k)"/>
+  <text x="480" y="138" class="td" text-anchor="middle">protéines déposées sur la membrane : pores bouchés</text>
+  <text x="480" y="160" class="tam" text-anchor="middle">PTM ↑, épuration ↓, ΔP peu modifiée</text>
+  <text x="480" y="180" class="td" text-anchor="middle">le sang passe toujours, mais n'est plus épuré</text>
+  <defs><marker id="ah-k" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" class="f-ink"/></marker></defs>
+  <text x="320" y="218" class="td" text-anchor="middle">Coupe longitudinale schématique d'une fibre creuse</text>
+</svg></div>
+<figcaption>Thrombose et colmatage n'ont ni le même mécanisme, ni les mêmes signes, ni la même prévention.</figcaption>
+</figure>`;
 function renderCitrate(){
   return `
+  <div class="banner info m-cvvh"><span class="ic">🧭</span><span>D'abord ce qui est <b>commun</b> à toutes les techniques, puis ce qui est propre à la <b>CVVH</b> (Prismaflex/PrisMax, Regiocit).</span></div>
+  <div class="banner info m-cvvhd"><span class="ic">🧭</span><span>D'abord ce qui est <b>commun</b> à toutes les techniques, puis ce qui est propre à la <b>CVVHD</b> (multiFiltrate, Ci-Ca).</span></div>
+
   <details class="chapter" open>
-    <summary>Cours</summary>
+    <summary>Commun : citrate, calcium, filtre</summary>
     <div class="chapter-body">
   <div class="panel">
     <h2>Principe de l'anticoagulation régionale au citrate</h2>
-    <p class="small">Le citrate est un <b>chélateur du calcium</b> (et du magnésium). Deux citrates trisodiques libèrent 6 Na⁺ et récupèrent 3 Ca²⁺ pour former un complexe citrate-calcium, ce qui abaisse localement la calcémie ionisée dans le circuit et bloque la cascade de la coagulation <i>uniquement dans le filtre</i> — d'où le caractère « régional » de l'anticoagulation, sans effet systémique si bien conduite.</p>
-    <p class="small">Le citrate est administré en <b>pré-dilution</b>, sur la PPS (Pré-Pompe Sang). Sur Prismaflex/PrisMax, toujours prescrire le citrate sur la PPS et régler la pré-dilution classique à 0 %, sinon la machine utilise la même poche pour la pré- et la post-dilution.</p>
-    <p class="small">40 à 60 % des complexes citrate-calcium sont épurés lors de leur passage à travers la membrane — le reste rejoint la circulation systémique et doit être compensé.</p>
+    <p class="small">Le citrate est un <b>chélateur du calcium</b> (et du magnésium).<br>Il forme avec le calcium ionisé des complexes citrate-calcium : la calcémie ionisée s'effondre dans le circuit, et la cascade de la coagulation, dépendante du calcium, est bloquée <i>uniquement dans le filtre</i>. C'est le caractère « régional » de l'anticoagulation.</p>
+    <p class="small">Une partie des complexes est épurée à travers la membrane et part dans l'effluent : ce calcium perdu doit être compensé.<br>Le reste rejoint le patient, où le citrate est métabolisé : il libère son calcium et produit du bicarbonate (3 HCO₃⁻ par citrate).</p>
+    <p class="small">Le citrate a donc <b>deux rôles</b> : anticoagulant du circuit, et tampon pour le patient.<br>D'où les deux grands risques : trop de citrate métabolisé (alcalose), ou citrate non métabolisé (accumulation).</p>
     <h3>Métabolisme</h3>
-    <p class="small">Foie (60 %), muscle (30 %), rein (10 %). Le citrate s'accumule dans toute situation où le cycle de Krebs est ralenti.</p>
-    <h3>Situations à haut risque d'accumulation</h3>
-    <div class="banner danger"><span class="ic">⛔</span><span><b>Metformine</b> (en intoxication, pas en prise régulière) : inhibe le complexe I de la chaîne mitochondriale. <b>PRIS</b> (Propofol-Related Infusion Syndrome) : inhibe les complexes II et IV. <b>Paracétamol</b> (intoxication) : insuffisance hépatique aiguë sévère, inhibition de la chaîne respiratoire mitochondriale (complexe non identifié). <b>Hypercapnie non contrôlée</b>, <b>insuffisance hépatocellulaire sévère</b>, <b>lactate &gt; 6 mM</b> (repère de service) ou ne s'améliorant pas.</span></div>
-    <p class="small">Choc et insuffisance hépatique : pas de contre-indication absolue — citrate possible à dose réduite sous surveillance rapprochée (lactate, Ca total/Ca ionisé) ; à éviter si acidose lactique marquée et progressive (recommandations germano-autrichiennes 2026 ; Delphi 2026).</p>
+    <p class="small">Foie (60 %), muscle (30 %), rein (10 %).<br>Le citrate s'accumule dans toute situation où le cycle de Krebs est ralenti.</p>
+    <h3>Avantages</h3>
+    <ul class="small mb0"><li>Pas d'anticoagulation systémique : moins de saignements, pas de TIH.</li><li>Durée de vie des filtres plus longue qu'avec l'héparine.</li><li>Moins de manipulations pour l'équipe.</li></ul>
+  </div>
+
+  <div class="panel">
+    <h2>Situations à haut risque d'accumulation</h2>
+    <div class="banner danger"><span class="ic">⛔</span><span><b>Metformine</b> (en intoxication, pas en prise régulière) : inhibe le complexe I de la chaîne mitochondriale.<br><b>PRIS</b> (Propofol-Related Infusion Syndrome) : inhibe les complexes II et IV.<br><b>Paracétamol</b> (intoxication) : insuffisance hépatique aiguë sévère.<br><b>Hypercapnie non contrôlée</b>, <b>insuffisance hépatocellulaire sévère</b>, <b>lactate &gt; 6 mM</b> (repère de service) ou ne s'améliorant pas, choc sévère avec hypoxémie.</span></div>
+    <p class="small">Choc et insuffisance hépatique ne sont pas des contre-indications absolues : citrate possible à dose réduite, sous surveillance rapprochée du lactate et du rapport Ca<sub>tot</sub>/iCa (recommandations germano-autrichiennes 2026 ; Delphi 2026).<br>À éviter si l'acidose lactique est marquée et s'aggrave.</p>
+    <p class="small mb0">Insuffisance hépatique avec coagulopathie sévère : une EER sans aucune anticoagulation, ni citrate ni héparine, peut suffire (protocole NHS Lothian).</p>
+  </div>
+
+  <div class="panel">
+    <h2>Deux calcémies à ne pas confondre</h2>
+    <div class="grid2">
+      <div>
+        <h3>iCa post-filtre (machine)</h3>
+        <p class="small">Prélevée sur la ligne de retour, <b>avant</b> l'arrivée du calcium.<br>Reflète la chélation dans le circuit : elle pilote la <b>dose de citrate</b>.</p>
+      </div>
+      <div>
+        <h3>iCa systémique (patient)</h3>
+        <p class="small">Prélevée sur le <b>cathéter artériel</b>, jamais sur le circuit.<br>Reflète le bilan calcique du patient : elle pilote la <b>compensation calcique</b>.</p>
+      </div>
+    </div>
+    <p class="small mb0">Les cibles et les unités dépendent de la technique : voir la partie propre à la technique, plus bas.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Corriger l'hypocalcémie avant de brancher</h2>
+    <p class="small">Démarrer sur une hypocalcémie expose à une chute supplémentaire, car le circuit capte du calcium dès les premières minutes.<br>Une légère baisse initiale de l'iCa est habituelle.</p>
+    <p class="small mb0">Conduite du service : iCa patient &lt; 1,10 mmol/L → recalcifier avant le branchement (détail dans l'onglet Démarrage &amp; sevrage).</p>
+  </div>
+
+  <div class="panel">
+    <h2>Le rapport calcium total / calcium ionisé</h2>
+    <p class="small">À calculer <b>chaque jour</b> : calcémie totale du laboratoire, <b>non corrigée</b> par l'albumine, divisée par l'iCa systémique du gaz du sang le plus récent.</p>
+    <p class="small">Pourquoi il monte en cas d'accumulation :<br>• le citrate non métabolisé garde son calcium : l'iCa baisse, et il faut augmenter la compensation ;<br>• l'automate dose tout le calcium, y compris celui lié au citrate : la calcémie totale monte.<br>Calcium total qui monte et calcium ionisé qui baisse : le rapport augmente.</p>
+    <div class="table-scroll"><table>
+      <tr><th>Ca<sub>tot</sub>/iCa</th><th>Interprétation</th></tr>
+      <tr><td class="num">&lt; 2,25</td><td>Pas d'argument pour une accumulation</td></tr>
+      <tr><td class="num">2,25 – 2,5</td><td>Accumulation possible si besoins en calcium croissants, iCa qui baisse ou acidose</td></tr>
+      <tr><td class="num">&gt; 2,5</td><td>Accumulation : voir l'onglet Complications du citrate</td></tr>
+    </table></div>
+  </div>
+
+  <div class="panel">
+    <h2>Thrombose et colmatage du filtre</h2>
+    ${FIG_COLMATAGE}
+    <div class="table-scroll"><table style="min-width:520px;">
+      <tr><th></th><th>Thrombose</th><th>Colmatage</th></tr>
+      <tr><td>Mécanisme</td><td>Coagulation du sang dans les fibres</td><td>Couche de protéines sur la membrane, qui bouche les pores</td></tr>
+      <tr><td>Pressions</td><td>Pression pré-filtre et <b>ΔP</b> qui montent</td><td><b>PTM</b> qui monte (surtout en convection), ΔP peu modifiée</td></tr>
+      <tr><td>Épuration</td><td>Arrêt brutal quand le filtre se bouche</td><td>Baisse progressive : urée et créatinine remontent</td></tr>
+      <tr><td>Favorisée par</td><td>Anticoagulation insuffisante, débit sang instable (cathéter), arrêts répétés de la pompe</td><td>Hémoconcentration dans le filtre, durée d'utilisation, terrain inflammatoire</td></tr>
+      <tr><td>Conduite</td><td>Restituer si possible, changer le circuit, rechercher la cause</td><td>Changer le filtre, même si les pressions restent acceptables</td></tr>
+    </table></div>
+    <p class="small mb0">Les signes propres à la technique sont détaillés dans sa partie, plus bas.<br>Coagulation malgré un citrate bien conduit : rechercher une TIH de type II méconnue, une CIVD, un fibrinogène ou des lipides très élevés.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Chlorure ou gluconate de calcium ?</h2>
+    <p class="small">Chaque molécule ne contient qu'<b>un seul</b> atome de calcium : CaCl₂ (un Ca, deux Cl) comme gluconate de calcium (un Ca, deux gluconates).<br>La différence vient de la <b>masse molaire</b> : le gluconate est une molécule très lourde, il apporte donc environ 3 fois moins de calcium à poids égal.</p>
+    <div class="table-scroll"><table>
+      <tr><th>Ampoule de 10 mL à 10 % (1 g)</th><th>CaCl₂</th><th>Gluconate de Ca</th></tr>
+      <tr><td>Calcium par ampoule</td><td class="num">≈ 6,8 mmol (270 mg)</td><td class="num">≈ 2,2 mmol (90 mg)</td></tr>
+      <tr><td>Calcium par mL</td><td class="num">≈ 0,68 mmol</td><td class="num">≈ 0,22 mmol</td></tr>
+      <tr><td>Administration</td><td>IV <b>très lente</b> : 10 mL en 10 à 15 min, patient allongé, sur une veine de gros calibre, au mieux une voie centrale.<br>Très irritant : nécrose en cas d'extravasation.</td><td>IVD <b>lente</b> possible, y compris sur voie périphérique (pas plus de 2 mL/mn, soit au moins 5 min par ampoule).</td></tr>
+      <tr><td>Usage en EER au citrate</td><td>Compensation continue sur la machine (voie dédiée) : solution concentrée, petit volume.</td><td>Bolus de correction : 2 ampoules (≈ 4,5 mmol) avant branchement ou si iCa &lt; 0,85.</td></tr>
+    </table></div>
+    <p class="small mb0">Ne jamais remplacer le CaCl₂ par du gluconate dans la compensation machine : à débit égal, l'apport de calcium serait divisé par 3.<br>Le gluconate n'a pas besoin du foie pour libérer son calcium : il se dissocie directement dans le plasma.</p>
+  </div>
+
+
+  <div class="panel">
+    <h2>Ce que dit vraiment la littérature sur le lien iCa post-filtre / anticoagulation</h2>
+    <p class="small">Le guide (comme la plupart des protocoles) présente la calcémie ionisée post-filtre comme un reflet direct et fiable de l'anticoagulation dans le circuit. La figure classique reliant iCa post-filtre et temps de coagulation activé (ACT) est protégée par le droit d'auteur des ouvrages qui la publient — nous ne pouvons pas la reproduire ici. Le tableau ci-dessous résume plutôt ce que montrent les études publiées sur cette relation, qui est plus nuancée qu'il n'y paraît :</p>
+    <div class="table-scroll"><table style="min-width:560px;">
+      <tr><th>Étude</th><th>Design</th><th>Résultat</th></tr>
+      <tr><td>Kreuzer et al., 2010 (pédiatrique)</td><td>Corrélation iCa post-filtre / ACT</td><td class="small">iCa post-filtre ≤ 0,30 mmol/L prédit un ACT &gt; 120 s avec une sensibilité élevée — c'est l'origine du seuil classique de 0,30 mmol/L.</td></tr>
+      <tr><td>Khadzhynov et al., 2020 (rétrospectif, 1070 patients)</td><td>iCa post-filtre cible 0,25–0,35 mmol/L, citrate 4 mM</td><td class="small">Aucune corrélation forte retrouvée entre l'iCa post-filtre et la durée de vie du filtre jusqu'au colmatage.</td></tr>
+      <tr><td>NPC trial, 2023 (Clin Kidney J)</td><td>Monitorage standard vs absence de monitorage de l'iCa post-filtre</td><td class="small">Durée de vie du filtre et incidence du colmatage similaires dans les deux groupes.</td></tr>
+      <tr><td>Ca-CIBLE / étude avant-après, Pitié-Salpêtrière, 2023</td><td>Cible iCa post-filtre 0,25–0,35 vs 0,30–0,40 mmol/L</td><td class="small">Élargir la cible (donc réduire l'exposition au citrate) n'a pas raccourci la durée de vie du filtre.</td></tr>
+    </table></div>
+    <p class="hint">Message pratique : l'iCa post-filtre reste un outil de titration commode et largement utilisé pour standardiser la dose de citrate, mais son lien direct avec le risque réel de coagulation du filtre est plus faible que ne le suggère l'enseignement classique — la durée de vie du filtre dépend aussi de la FF, de la membrane, et du terrain pro-coagulant du patient.</p>
   </div>
 
   <div class="panel">
@@ -2245,72 +2603,170 @@ function renderCitrate(){
     </ul>
     <p class="hint">Sources : Stewart PA, Can J Physiol Pharmacol 1983 ; Kellum JA, Crit Care 2000 ; LITFL — Strong Ion Difference (litfl.com).</p>
   </div>
+
     </div>
   </details>
 
-  <details class="chapter">
-    <summary>Gestion</summary>
+  <details class="chapter m-cvvh">
+    <summary>CVVH au citrate : Prismaflex/PrisMax, Regiocit</summary>
     <div class="chapter-body">
   <div class="panel">
-    <h2>Le carré calcium — ne pas confondre les deux calcémies</h2>
-    <div class="grid2">
-      <div>
-        <h3>Anticoagulation</h3>
-        <p class="small">Pilotée sur la <b>calcémie ionisée machine (post-filtre)</b>. Cible <b>0,3–0,4 mM</b> (protocole du service, Regiocit). Reflète l'efficacité de la chélation du calcium par le citrate dans le circuit.</p>
-      </div>
-      <div>
-        <h3>Compensation calcique</h3>
-        <p class="small">Pilotée sur la <b>calcémie ionisée patient (systémique)</b>. Objectif <b>1,1–1,2 mM</b>. Compense les complexes citrate-calcium éliminés dans l'effluent (40–60 %) — apportée par une seringue de CaCl₂ pur, connectée au plus près du patient sur une voie dédiée.</p>
-      </div>
-    </div>
-    <p class="hint">Réglage : on programme un pourcentage, et la machine adapte le débit en fonction du soluté de substitution utilisé. Démarrer à 110–120 % pour éviter la chute liée au délai de relargage du calcium complexé, puis adapter selon la calcémie ionisée patient.</p>
+    <h2>Principe : citrate en pré-dilution</h2>
+    ${FIG_CVVH}
+    <p class="small">Le Regiocit (citrate 18 mmol/L) est perfusé en grand volume sur la <b>PPS</b> (pré-pompe sang).<br>Toujours prescrire le citrate sur la PPS et régler la pré-dilution classique à 0 % : sinon la machine utilise la même poche pour la pré- et la post-dilution.</p>
+    <p class="small">Le Regiocit est ultrafiltré : il fait partie de la dose convective et de la FF.<br>Augmenter la dose de citrate augmente donc la PPS, la pré-dilution et l'effluent.</p>
+    <p class="small mb0">40 à 60 % des complexes citrate-calcium partent dans l'ultrafiltrat ; la part épurée augmente avec la FF.</p>
   </div>
 
   <div class="panel">
-    <h2>Adaptations selon le mode d'EER</h2>
-    <table>
-      <tr><th>Mode</th><th>Machine · citrate</th><th>Dose de citrate initiale (mmol/L de sang)</th><th>Compensation calcique initiale</th></tr>
-      <tr><td>CVVH</td><td>Prismaflex/PrisMax · Regiocit 18 mM en PPS</td><td class="num">2,5 – 3 mM</td><td class="num">110 – 120 %</td></tr>
-      <tr><td>CVVHD</td><td>multiFiltrate · citrate 4 % (Ci-Ca)</td><td class="num">3,8 – 4,1 mM</td><td class="num">1,7 – 1,9 mmol par litre d'effluent</td></tr>
-    </table>
-    <p class="small">En CVVH, le Regiocit (18 mM) est perfusé en grand volume sur la PPS : il participe au débit convectif, et augmenter la dose de citrate augmente aussi la pré-dilution et la FF.<br><br>En CVVHD Ci-Ca, le citrate 4 % (136 mM) est perfusé en petit volume : il ne crée pas de convection, et une dose plus élevée est possible sans effet sur la FF.</p>
-    <p class="hint">Le calculateur de l'onglet « Prescription » propose 3 mmol/L en CVVH et 4 mmol/L en CVVHD.<br>Pourquoi la CVVHD n'est pas faite sur Prismaflex : voir l'onglet Repères littérature.</p>
-  </div>
-
-  <div class="panel">
-    <h2>Ce que dit vraiment la littérature sur le lien iCa post-filtre / anticoagulation</h2>
-    <p class="small">Le guide (comme la plupart des protocoles) présente la calcémie ionisée post-filtre comme un reflet direct et fiable de l'anticoagulation dans le circuit. La figure classique reliant iCa post-filtre et temps de coagulation activé (ACT) est protégée par le droit d'auteur des ouvrages qui la publient — nous ne pouvons pas la reproduire ici. Le tableau ci-dessous résume plutôt ce que montrent les études publiées sur cette relation, qui est plus nuancée qu'il n'y paraît :</p>
-    <div class="table-scroll"><table style="min-width:560px;">
-      <tr><th>Étude</th><th>Design</th><th>Résultat</th></tr>
-      <tr><td>Kreuzer et al., 2010 (pédiatrique)</td><td>Corrélation iCa post-filtre / ACT</td><td class="small">iCa post-filtre ≤ 0,30 mmol/L prédit un ACT &gt; 120 s avec une sensibilité élevée — c'est l'origine du seuil classique de 0,30 mmol/L.</td></tr>
-      <tr><td>Khadzhynov et al., 2020 (rétrospectif, 1070 patients)</td><td>iCa post-filtre cible 0,25–0,35 mmol/L, citrate 4 mM</td><td class="small">Aucune corrélation forte retrouvée entre l'iCa post-filtre et la durée de vie du filtre jusqu'au colmatage.</td></tr>
-      <tr><td>NPC trial, 2023 (Clin Kidney J)</td><td>Monitorage standard vs absence de monitorage de l'iCa post-filtre</td><td class="small">Durée de vie du filtre et incidence du colmatage similaires dans les deux groupes.</td></tr>
-      <tr><td>Ca-CIBLE / étude avant-après, Pitié-Salpêtrière, 2023</td><td>Cible iCa post-filtre 0,25–0,35 vs 0,30–0,40 mmol/L</td><td class="small">Élargir la cible (donc réduire l'exposition au citrate) n'a pas raccourci la durée de vie du filtre.</td></tr>
+    <h2>Réglages et cibles (protocole du service)</h2>
+    <div class="table-scroll"><table>
+      <tr><th></th><th>Départ</th><th>Cible</th></tr>
+      <tr><td>Dose de citrate</td><td class="num">3 mmol/L de sang</td><td>iCa machine 0,3–0,4 mmol/L</td></tr>
+      <tr><td>Compensation calcique</td><td class="num">120 % (80 % si Hemosol B0 ou Prismasol 2)</td><td>iCa patient 1,10–1,20 mmol/L</td></tr>
+      <tr><td>Post-dilution</td><td class="num">20 mL/kg/h</td><td>FF ≈ 40 % (formule avec Hte)</td></tr>
     </table></div>
-    <p class="hint">Message pratique : l'iCa post-filtre reste un outil de titration commode et largement utilisé pour standardiser la dose de citrate, mais son lien direct avec le risque réel de coagulation du filtre est plus faible que ne le suggère l'enseignement classique — la durée de vie du filtre dépend aussi de la FF, de la membrane, et du terrain pro-coagulant du patient.</p>
+    <p class="small mb0">La compensation est programmée en <b>pourcentage</b> : la machine adapte le débit de CaCl₂ au soluté utilisé.<br>Démarrer à 110–120 % pour éviter la chute liée au délai de relargage du calcium complexé.<br>Tableaux d'adaptation et surveillance : onglet Prescription et onglet Bases &amp; lexique.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Acide-base en CVVH</h2>
+    <p class="small">Le bicarbonate du patient vient du citrate métabolisé et des solutés de post-dilution (Phoxilium, Biphozyl).</p>
+    <ul class="small mb0">
+      <li>Alcalose : baisser le Qsg (moins de citrate), en gardant la FF sous la cible et le Qsg ≥ 100 mL/mn ; préférer un soluté moins tamponné.</li>
+      <li>Acidose : penser d'abord à l'accumulation de citrate (rapport Ca<sub>tot</sub>/iCa, lactate) avant d'augmenter l'apport de citrate.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Colmatage en CVVH</h2>
+    <p class="small">La convection concentre le sang dans le filtre : plus la <b>FF</b> est élevée, plus l'hémoconcentration et le colmatage sont rapides.</p>
+    <ul class="small mb0">
+      <li>Signes : PTM qui monte, épuration qui baisse, compensation calcique &lt; 70 % (les complexes ne sont plus épurés, leur calcium revient au patient).</li>
+      <li>Prévention : FF dans la cible ; la PPS citratée dilue le sang avant le filtre et limite l'hémoconcentration.</li>
+      <li>Si épuration insuffisante : passer sur membrane HF1400.</li>
+    </ul>
   </div>
     </div>
   </details>
 
+  <details class="chapter m-cvvhd">
+    <summary>CVVHD au citrate : multiFiltrate, Ci-Ca</summary>
+    <div class="chapter-body">
   <div class="panel">
-    <h2>Chlorure ou gluconate de calcium ?</h2>
-    <p class="small">Chaque molécule ne contient qu'<b>un seul</b> atome de calcium : CaCl₂ (un Ca, deux Cl) comme gluconate de calcium (un Ca, deux gluconates).<br>La différence vient de la <b>masse molaire</b> : le gluconate est une molécule très lourde, il apporte donc environ 3 fois moins de calcium à poids égal.</p>
-    <div class="table-scroll"><table>
-      <tr><th>Ampoule de 10 mL à 10 % (1 g)</th><th>CaCl₂</th><th>Gluconate de Ca</th></tr>
-      <tr><td>Calcium par ampoule</td><td class="num">≈ 6,8 mmol (270 mg)</td><td class="num">≈ 2,2 mmol (90 mg)</td></tr>
-      <tr><td>Calcium par mL</td><td class="num">≈ 0,68 mmol</td><td class="num">≈ 0,22 mmol</td></tr>
-      <tr><td>Administration</td><td>IV <b>très lente</b> : 10 mL en 10 à 15 min, patient allongé, sur une veine de gros calibre, au mieux une voie centrale.<br>Très irritant : nécrose en cas d'extravasation.</td><td>IVD <b>lente</b> possible, y compris sur voie périphérique (pas plus de 2 mL/mn, soit au moins 5 min par ampoule).</td></tr>
-      <tr><td>Usage en EER au citrate</td><td>Compensation continue sur la machine (voie dédiée) : solution concentrée, petit volume.</td><td>Bolus de correction : 2 ampoules (≈ 4,5 mmol) avant branchement ou si iCa &lt; 0,85.</td></tr>
-    </table></div>
-    <p class="small mb0">Ne jamais remplacer le CaCl₂ par du gluconate dans la compensation machine : à débit égal, l'apport de calcium serait divisé par 3.<br>Le gluconate n'a pas besoin du foie pour libérer son calcium : il se dissocie directement dans le plasma.</p>
+    <h2>Principe du Ci-Ca</h2>
+    ${FIG_CICA}
+    <ul class="small">
+      <li><b>Citrate 4 %</b> (136 mmol/L) en petit volume avant le filtre : il ne crée pas de convection, et la dose (4 mmol/L de sang) se règle sans effet sur la FF.</li>
+      <li><b>Dialysat Ci-Ca sans calcium</b> (Na 133, HCO₃ 20, Mg 0,75 ; versions « Plus » avec phosphate) : le circuit reste pauvre en calcium jusqu'au filtre.</li>
+      <li><b>CaCl₂ 100 mmol/L</b> réinjecté après le filtre. La dose se règle en mmol par litre d'effluent : 1,7 mmol/L correspond à la perte théorique.</li>
+    </ul>
+    <p class="small">Environ 50 % des complexes citrate-calcium sont dialysés, le reste retourne au patient.</p>
+    <p class="small mb0">La machine couple les pompes : la pompe à citrate s'arrête avec la pompe à sang, la pompe à calcium avec le dialysat.<br>Limites : Qsg ≤ 200 mL/mn, dose de citrate 2 à 6 mmol/L, dose de calcium ≤ 3 mmol/L.</p>
   </div>
+
+  <div class="panel">
+    <h2>Dose : le débit de dialysat</h2>
+    <p class="small">En diffusion, l'épuration dépend du <b>débit de dialysat</b> (Qd) : le Qsg sert surtout à apporter le citrate.<br>Réglage du service : <b>25 mL/kg/h</b>, Qsg = Qd/20.</p>
+    <div class="table-scroll"><table>
+      <tr><th>Poids</th><th>&lt; 60 kg</th><th>60–69</th><th>70–79</th><th>80–89</th><th>≥ 90</th></tr>
+      <tr><td>Qd (mL/h)</td><td class="num">1 400</td><td class="num">1 600</td><td class="num">1 800</td><td class="num">2 000</td><td class="num">2 200</td></tr>
+      <tr><td>Qsg (mL/mn)</td><td class="num">70</td><td class="num">80</td><td class="num">90</td><td class="num">100</td><td class="num">110</td></tr>
+    </table></div>
+    <p class="hint">Repères du protocole NHS Lothian (≈ 25 mL/kg/h, citrate 4 mmol/L).</p>
+    <p class="small mb0">Passer à 35 mL/kg/h si : pH &lt; 7, kaliémie &gt; 6,5 mmol/L, intoxication dialysable (éthylène glycol…), ou réponse insuffisante.<br>Si l'acidose vient d'une accumulation de citrate, augmenter le débit peut l'aggraver (plus de citrate perfusé).</p>
+  </div>
+
+  <div class="panel">
+    <h2>Le couplage Qd/Qsg et la bicarbonatémie</h2>
+    ${FIG_COUPLAGE}
+    <p class="small">Le rapport standard est de <b>20:1</b> en valeur absolue (Qd en mL/h, Qsg en mL/mn), soit un rapport réel de 1/3.<br>Le Qsg fixe l'apport de citrate (donc de bicarbonate), le Qd son épuration.</p>
+    <ul class="small">
+      <li>Alcalose : augmenter le Qd ou baisser le Qsg (jamais sous 80 mL/mn).</li>
+      <li>Acidose : baisser le Qd ou augmenter le Qsg, après avoir éliminé une accumulation.</li>
+      <li>Revenir au 20:1 quand l'équilibre acido-basique est normalisé.</li>
+    </ul>
+    <p class="small mb0">Sans citrate (HNF, aucune anticoagulation), le couplage n'a plus de raison d'être : le Qsg est réglé indépendamment.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Calcium au départ et surveillance</h2>
+    <p class="small">Dose de calcium de départ selon l'iCa systémique (protocole NHS Lothian, en mmol par litre d'effluent) :</p>
+    <div class="table-scroll"><table style="min-width:520px;">
+      <tr><th>iCa systémique</th><th>&lt; 1,01</th><th>1,01–1,11</th><th>1,12–1,20</th><th>1,21–1,45</th><th>&gt; 1,45</th></tr>
+      <tr><td>Bolus de CaCl₂ avant</td><td>oui</td><td>oui</td><td>non</td><td>non</td><td>non</td></tr>
+      <tr><td>Dose de départ</td><td class="num">2,2</td><td class="num">2,0</td><td class="num">1,9</td><td class="num">1,5</td><td class="num">1,4</td></tr>
+      <tr><td>Insuffisance hépatique (lactate &gt; 8 et Ca<sub>tot</sub>/iCa &gt; 2)</td><td class="num">2,4</td><td class="num">2,2</td><td class="num">2,0</td><td class="num">1,5</td><td class="num">1,4</td></tr>
+    </table></div>
+    <p class="hint">Bolus NHS : CaCl₂ 10 % 10 mL dans 50 mL de NaCl 0,9 % en 30 min (systématique chez l'insuffisant hépatique). Dans le service, la recalcification avant branchement suit le protocole de l'onglet Démarrage &amp; sevrage.</p>
+    <div class="table-scroll"><table style="min-width:480px;">
+      <tr><th>Paramètre</th><th>Au départ</th><th>Ensuite</th></tr>
+      <tr><td>iCa post-filtre</td><td>à 5 min, et après chaque changement de citrate</td><td>toutes les 6 h, puis 8 à 12 h si stable</td></tr>
+      <tr><td>iCa systémique</td><td>valeur de base</td><td>toutes les 6 h (2 h si &lt; 1,00)</td></tr>
+      <tr><td>Bicarbonatémie</td><td>valeur de base</td><td>toutes les 6 à 8 h</td></tr>
+      <tr><td>Ca<sub>tot</sub>/iCa</td><td>—</td><td>une fois par jour</td></tr>
+    </table></div>
+    <p class="small mb0">Ne pas prélever l'iCa systémique au site rouge de la cassette : la recirculation donne une valeur faussement basse.<br>Cibles : iCa post-filtre 0,25–0,34 ; iCa systémique 1,12–1,20. Tableaux d'adaptation : onglet Prescription.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Comprendre la dose de calcium</h2>
+      <p class="small"><b>Ce que c'est</b> : la quantité de CaCl₂ que la machine réinjecte, exprimée en <b>mmol par litre d'effluent</b>.<br>Le débit de la pompe à calcium suit donc automatiquement le débit d'effluent.</p>
+      <p class="small"><b>Pourquoi 1,7</b> : c'est à peu près ce que le patient perd dans l'effluent, sous forme de complexes citrate-calcium.<br>Avec 1,7, on rend au patient ce que le filtre lui retire.</p>
+      <p class="small"><b>Ce qu'elle apprend</b> : une fois la dose ajustée sur l'iCa systémique, sa valeur montre si le bilan calcique est normal.</p>
+      <div class="table-scroll"><table>
+        <tr><th>Dose nécessaire</th><th>Ce que ça veut dire</th><th>Que faire</th></tr>
+        <tr><td class="num" style="color:var(--amber);font-weight:600">&lt; 1,3</td><td>Le patient perd <b>moins</b> de calcium que prévu : le filtre épure mal les complexes, souvent un <b>colmatage</b></td><td>Changer le filtre</td></tr>
+        <tr><td class="num" style="color:var(--teal-bright);font-weight:600">1,3 – 2,1</td><td>Bilan attendu</td><td>Rien de particulier</td></tr>
+        <tr><td class="num" style="color:var(--amber);font-weight:600">2,2 – 3,0</td><td>Le patient a besoin de <b>plus</b> de calcium : le citrate qui lui revient n'est pas métabolisé et garde son calcium, une <b>accumulation</b> est possible</td><td>Doser le Ca total, calculer Ca<sub>tot</sub>/iCa</td></tr>
+        <tr><td class="num" style="color:var(--red);font-weight:600">&gt; 3,0</td><td>Non réglable sur la machine</td><td>Arrêter le Ci-Ca, calcium IV</td></tr>
+      </table></div>
+  </div>
+
+  <div class="panel">
+    <h2>Colmatage en CVVHD</h2>
+    <p class="small">Quand les pores se bouchent, le filtre épure moins de citrate : davantage de citrate arrive au patient.</p>
+    <ul class="small">
+      <li>Bicarbonatémie qui monte (alcalose).</li>
+      <li>Besoins en calcium qui baissent (dose &lt; 1,3), voire hypercalcémie.</li>
+      <li>Hypernatrémie : le sodium du citrate n'est plus épuré.</li>
+      <li>Urée et créatinine qui remontent.</li>
+    </ul>
+    <p class="small mb0">Les pressions bougent peu en diffusion : la brochure Fresenius décrit un colmatage sans hausse de la perte de charge, le protocole NHS une PTM et une pression pré-filtre qui montent. Se fier surtout à la biologie.<br>Conduite : changer le filtre sans attendre ; changement préventif toutes les 24 h chez les patients qui colmatent souvent.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Pièges propres au Ci-Ca</h2>
+    <ul class="small mb0">
+      <li><b>Dialysat multiBic pendant un Ci-Ca</b> (erreur de poche) : il apporte du calcium et plus de bicarbonate. Signes : bicarbonatémie et iCa systémique qui montent, iCa post-filtre élevée et besoins en citrate qui augmentent.</li>
+      <li><b>Dialysat Ci-Ca sans citrate</b> (HNF ou aucune anticoagulation) : sans pompe à calcium, le patient se décalcifie dans le circuit, hypocalcémie menaçante. Toujours repasser en multiBic.</li>
+      <li><b>Sous HNF</b>, sans pré-dilution possible en CVVHD, il faut souvent plus d'héparine qu'en CVVH.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Montage et déconnexions (multiFiltrate)</h2>
+    <ul class="small">
+      <li>Matériel : NaCl 0,9 % 1 L, citrate 4 % 1 500 mL, 2 poches de dialysat Ci-Ca (K4 ; K2 si kaliémie &gt; 6,5, retour en K4 à 5 mmol/L), CaCl₂ 100 mmol/L, filtre AV1000S (EMiC2 si rhabdomyolyse).</li>
+      <li>Les lignes de citrate et de calcium sont amorcées en premier ; les clamper d'abord, côté poche, pour créer le vide.</li>
+      <li>Set : 72 h au maximum.</li>
+    </ul>
+    <p class="small">Déconnexion temporaire (protocole NHS Lothian) :</p>
+    <ul class="small mb0">
+      <li><b>Restitution puis recirculation sur NaCl 0,9 %</b> : 4 h au maximum, perte patient à 0 pendant la recirculation.</li>
+      <li><b>Recirculation du sang</b> (lignes rouge et bleue reliées, par exemple pour un transfert de lit) : 30 min au maximum.</li>
+      <li>Rebranchement avec les mêmes débits et les mêmes doses de citrate et de calcium si le patient est stable et la déconnexion &lt; 4 h.</li>
+    </ul>
+  </div>
+    </div>
+  </details>
 
   <details class="chapter">
     <summary>Complications métaboliques</summary>
     <div class="chapter-body">
   <div class="panel">
     <h2>Complications métaboliques liées au citrate</h2>
-    <p class="small">Alcalose métabolique, accumulation/intoxication, anomalies de la compensation calcique : voir l'onglet dédié <b>« Complications du citrate »</b> pour les mécanismes, les signes cliniques et la conduite à tenir pas à pas.</p>
+    <p class="small">Alcalose, accumulation, anomalies de la compensation calcique : voir l'onglet <b>« Complications du citrate »</b>, avec une partie commune et la conduite propre à la technique.</p>
   </div>
     </div>
   </details>
@@ -2332,6 +2788,8 @@ function renderComplicationsCitrate(){
     <div class="algo-head">${a.titre}</div>
     <div class="algo-body">
       ${a.steps.map((s,i)=>`<div class="step"><div class="num">${i+1}</div><div class="txt">${s}</div></div>`).join('')}
+      ${a.cvvh?`<div class="mode-sub m-cvvh"><div class="mode-sub-h">En CVVH (Prismaflex, Regiocit)</div>${a.cvvh.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
+      ${a.cvvhd?`<div class="mode-sub m-cvvhd"><div class="mode-sub-h">En CVVHD (multiFiltrate, Ci-Ca)</div>${a.cvvhd.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
     </div>
   </div>`).join('')}
 
@@ -2357,16 +2815,16 @@ function renderAlarmes(){
   <div class="banner warn"><span class="ic">⚠️</span><span>Devant toute alarme non comprise ou interruption machine : <b>régime de sécurité</b> immédiat (Qsg 50–80 mL/mn, arrêt de toute convection), le temps de comprendre. Maximum 2 by-pass d'alarme.</span></div>
 
   ${ALARMES.map(a => `
-  <div class="algo">
+  <div class="algo ${a.modes||''}">
     <div class="algo-head">${a.titre}</div>
     <div class="algo-body">
-      ${a.steps.map((s,i)=>`<div class="step"><div class="num">${i+1}</div><div class="txt">${s}</div></div>`).join('')}
+      ${a.steps.map((s,i) =>`<div class="step"><div class="num">${i+1}</div><div class="txt">${s}</div></div>`).join('')}
     </div>
   </div>`).join('')}
 
   <div class="banner info"><span class="ic">ℹ️</span><span>Alcalose métabolique, anomalies de la compensation calcique, accumulation/intoxication au citrate : ces situations relèvent de l'onglet dédié <b>« Complications du citrate »</b>, pas des alarmes machine ci-dessus.</span></div>
 
-  <div class="panel">
+  <div class="panel m-cvvh">
     <h2>Pressions de la Prismax</h2>
     <div class="table-scroll"><table style="min-width:460px;">
       <tr><th>Pression d'entrée</th><th>Pression du filtre</th><th>Pression de retour</th><th>PTM</th><th>ΔP</th></tr>
@@ -2380,6 +2838,21 @@ function renderAlarmes(){
       <tr><td>ΔP (perte de charge)</td><td class="num">&gt; 200 mmHg</td><td>Restitution et changement de filtre</td></tr>
       <tr><td>Pression afférente (sortie artérielle du KTD)</td><td class="num">au-delà de −100 mmHg</td><td>Chercher une hypovolémie (échographie cardiaque) ; changer le cathéter si plicature ou thrombus</td></tr>
     </table></div>
+  </div>
+
+  <div class="panel m-cvvhd">
+    <h2>Pressions de la multiFiltrate</h2>
+    <p class="small">La notice ne donne pas de valeurs « normales » : la machine surveille chaque pression dans une <b>fenêtre d'alarme</b> centrée sur la valeur en cours.<br>Si la pression sort de la fenêtre, la machine sonne et s'arrête.</p>
+    <div class="table-scroll"><table style="min-width:460px;">
+      <tr><th>Pression</th><th>Plage affichée</th><th>Largeur de fenêtre par défaut (avec sang)</th></tr>
+      <tr><td><b>Artérielle</b> (accès)</td><td class="num">−300 à +300</td><td class="num">200 mmHg</td></tr>
+      <tr><td><b>Veineuse</b> (retour)</td><td class="num">−100 à +500</td><td class="num">100 mmHg, asymétrique pour réagir vite à une chute</td></tr>
+      <tr><td><b>Pré-filtre</b></td><td class="num">−50 à +750</td><td class="num">200 mmHg</td></tr>
+      <tr><td><b>PTM</b></td><td class="num">−300 à +500</td><td class="num">alarme sous −60 ou au-dessus de +520</td></tr>
+    </table></div>
+    <p class="small">Fenêtres réglables entre 40 et 200 mmHg. La touche <b>Automatique</b> recentre toutes les fenêtres sur les valeurs du moment.<br>Pression artérielle trop basse (cathéter qui aspire mal) : la touche <b>Réduire</b> permet de la faire remonter.</p>
+    <p class="small mb0">Une PTM qui monte traduit une perte de performance du filtre (colmatage, coagulation) : prévoir le changement du filtre et du circuit à temps, avant que la restitution ne devienne impossible.</p>
+    <p class="hint">Manuel d'utilisation multiFiltratePRO, Fresenius, 2022 (sections 3.5, 5.12, 12.11). Pas de seuils propres au service.</p>
   </div>
 
   <div class="panel">
@@ -2467,6 +2940,7 @@ function renderNutrition(){
     <div id="nut-phase-extra"></div>
     <div class="reslist" id="nut-phase-target" style="margin-top:.6rem;"></div>
 
+    <div class="m-cont">
     <h3 style="margin-top:1.2rem;">Citrate (EER)</h3>
     <div class="grid3">
       <label class="field">
@@ -2487,6 +2961,8 @@ function renderNutrition(){
       <div class="formula-box">Citrate (kcal/j) = Qsg (mL/mn) × dose (mmol/L) × 1,44 × 0,5 × 0,59</div>
       <p class="small">1,44 convertit les mL/mn en L/j ; 0,5 = hypothèse de la RFE que 50 % du citrate part dans l'effluent et 50 % entre dans la circulation du patient ; 0,59 kcal/mmol (≈ 3 kcal/g). Ordre de grandeur : ≈ 200–250 kcal/j.</p>
       <p class="small">La fraction réellement reçue par le patient dépend de la clairance du citrate, donc du mode et de la dose d'épuration. En CVVH avec citrate en pré-dilution, elle est proche de (1 − FF), soit souvent 65–75 % : le calcul RFE sous-estime alors l'apport. Si la FF est renseignée, une estimation fondée sur la FF est affichée à titre indicatif.</p>
+    </div>
+
     </div>
 
     <h3 style="margin-top:1.2rem;">Propofol</h3>
@@ -2821,7 +3297,7 @@ function renderLitterature(){
   <div class="banner info"><span class="ic">📚</span><span>Confrontation du guide de service (I. Mesli, 2025) aux grandes guidelines (KDIGO) et à la littérature récente. La plupart des points sont concordants ; les points de vigilance identifiés sont détaillés ci-dessous avec leurs sources.</span></div>
 
   ${DISCORDANCES.map(d => `
-  <div class="discord ${d.statut==='ok'?'ok':''}">
+  <div class="discord ${d.statut==='ok'?'ok':''} ${d.modes||''}">
     <div class="title">${d.titre} <span class="badge">${d.statut==='ok'?'Concordant':'Point de vigilance'}</span></div>
     <p>${aerate(d.texte)}</p>
     <div class="src">Sources : ${d.source}</div>
@@ -2869,7 +3345,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.30-bêta';
+  var APP_VERSION='0.33-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
