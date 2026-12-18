@@ -496,7 +496,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.27-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.28-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -803,6 +803,32 @@ const DISCORDANCES = [
 // Alarmes — arbres de décision
 const ALARMES = [
   {
+    titre:"Alarme « début de coagulation du filtre »",
+    steps:[
+      "<b>Ne pas diminuer le débit sang</b> : la FF augmenterait et aggraverait la coagulation.",
+      "Faire baisser la FF : monter le Qsg de 30 mL/mn ou, si impossible, baisser la post-dilution de 300 mL/h.",
+      "Ne pas rincer le filtre. Vérifier la PTM, la ΔP et l'iCa machine (adapter la dose de citrate).",
+      "Envisager la restitution si la coagulation progresse."
+    ]
+  },
+  {
+    titre:"Alarme « détection de fuite de sang »",
+    steps:[
+      "Faire une bandelette urinaire sur le liquide d'effluent, à la recherche de sang.",
+      "Négative : coloration possible par un antibiotique. Normaliser le détecteur (menu outils système).",
+      "Positive : chercher un faux positif (hémolyse, rhabdomyolyse) avant de conclure ; même procédure de normalisation.",
+      "Vraie fuite : arrêter le traitement <b>sans restituer</b> et faire une déclaration de matériovigilance."
+    ]
+  },
+  {
+    titre:"Alarme « pression d'entrée extrêmement négative »",
+    steps:[
+      "Arrêt temporaire du traitement.",
+      "Tester la perméabilité du cathéter avec 2 seringues de 10 mL de sérum physiologique.",
+      "Rechercher une hypovolémie, un cathéter positionnel ou plicaturé ; monter le niveau du lit si le réchauffeur décroche."
+    ]
+  },
+  {
     titre:"Alarme non comprise / interruption machine",
     steps:[
       "Mettre en <b>régime de sécurité</b> immédiatement : Qsg 50–80 mL/mn, arrêt de toute convection (pré + post + PP à 0).",
@@ -878,14 +904,14 @@ const CITRATE_COMPLICATIONS = [
       "Fréquente en EER prolongée : le phosphore est épuré dans l'effluent.",
       "Conséquences : sevrage respiratoire difficile, majoration du risque d'alcalose.",
       "Prévention : soluté de réinjection contenant du phosphore (Phoxilium, Biphozyl).",
-      "Si supplémentation nécessaire : éviter le Phocytan, qui apporte du sodium (risque d'hypernatrémie et d'alcalose ; peu adapté à l'insuffisant rénal ou cardiaque)."
+      "Hypophosphorémie persistante : supplémentation par Phocytan sur KTc possible (protocole de Rouen).<br>Le Phocytan apporte du sodium : surveiller la natrémie et l'alcalose."
     ]
   },
   {
     titre:"Hypomagnésémie",
     steps:[
       "Le citrate chélate aussi le magnésium, à un moindre degré que le calcium.",
-      "Apport systématique de <b>2 g/j de chlorure de magnésium</b> (protocole du service)."
+      "Apport systématique de <b>chlorure de magnésium</b> (MgCl₂, pas de MgSO₄) sur KTc :<br>• 2 g/j sous Phoxilium (protocole du service) ;<br>• 1 à 2 g/j sous Biphozyl, 3 à 5 g/j sous Hemosol B0 (protocole de Rouen)."
     ]
   },
   {
@@ -1183,6 +1209,26 @@ function renderPrescription(){
     <p class="pedago" id="citrate-ca-protocol-note"></p>
   </div>
 
+  <div class="panel" id="kp-panel">
+    <h2>Potassium et phosphore dans les poches</h2>
+    <p class="hint">Protocole de la réanimation cardiaque du CHU de Rouen (V. Wurtz, 2025). Ajouts par poche de 5 L.</p>
+    <div class="grid2">
+      <label class="field">
+        <span class="lbl">Kaliémie <span class="unit">mmol/L</span></span>
+        <input type="number" id="in-kal" min="1" max="9" step="0.1" placeholder="ex. 4,0">
+      </label>
+      <label class="field">
+        <span class="lbl">Phosphorémie <span class="unit">mmol/L</span></span>
+        <input type="number" id="in-phos" min="0" max="5" step="0.01" placeholder="vide = non dosée">
+      </label>
+    </div>
+    <div id="kp-result"></div>
+    <details class="acc">
+      <summary>Tableau complet</summary>
+      <div class="acc-body" id="kp-table"></div>
+    </details>
+  </div>
+
   <div class="panel" id="rappel-panel">
     <h3>Rappel — formule utilisée pour le débit sang</h3>
     <div class="formula-box math"><div class="fx-label">Fraction de filtration (avec hématocrite)</div><div class="fx">FF = <span class="frac"><span>UF</span><span>Qsg × (1 − Hte) + pré</span></span></div><div class="fx-label">Débit sang pour une FF cible</div><div class="fx">Qsg = <span class="frac"><span>UF / FF − pré</span><span>1 − Hte</span></span></div><div class="fx-label">En citrate : post-dilution fixée (20 mL/kg/h), PPS = k × Qsg avec k = dose / 18</div><div class="fx">Qsg = <span class="frac"><span>post + PP</span><span>FF × (1 − Hte + k) − k</span></span></div><div class="fx-label">Débit sang retenu</div><div class="fx" style="white-space:normal">Qsg = max ( <span>Qsg<sub>FF</sub></span> ; 100 mL/mn )</div><div class="fx-label">Qsg<sub>FF</sub> = Qsg calculé pour la FF cible.<br>Hte exprimé en fraction (ex. 0,30) ; UF = pré + post + perte patient.</div></div>
@@ -1213,7 +1259,7 @@ function attachPrescriptionEvents(){
   ['in-taille','in-poidsreel'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{ WSRC_USER=false; updatePoids(); recompute(); }));
   document.querySelectorAll('#seg-sexe button').forEach(btn=>btn.addEventListener('click',()=>{ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); updatePoids(); recompute(); }));
   document.getElementById('poids-calc').addEventListener('click',e=>{ const b=e.target.closest('[data-wsrc]'); if(!b) return; WSRC=b.dataset.wsrc; WSRC_USER=true; updatePoids(); recompute(); });
-  ['in-weight','in-hte','in-dose','in-post','in-qsg-hnf','in-ff','in-pp','in-citrate','in-verif-qsg','in-verif-pre','in-verif-post','in-verif-pp','in-ica-postfiltre','in-ica-patient'].forEach(id=>{
+  ['in-weight','in-hte','in-dose','in-post','in-qsg-hnf','in-kal','in-phos','in-ff','in-pp','in-citrate','in-verif-qsg','in-verif-pre','in-verif-post','in-verif-pp','in-ica-postfiltre','in-ica-patient'].forEach(id=>{
     document.getElementById(id).addEventListener('input', recompute);
   });
   document.getElementById('in-context').addEventListener('change', recompute);
@@ -1345,6 +1391,7 @@ function recompute(){
   document.getElementById('rappel-panel').style.display = (mode==='cvvh') ? '' : 'none';
   document.getElementById('citrate-ca-panel').style.display = (anticoag==='citrate' && mode!=='hdi') ? '' : 'none';
   computeCitrateAdaptation(mode);
+  renderKP(mode, getSeg('seg-anticoag'));
 
   let html = '';
   const ppWarnPerKg = ppTarget / weight; // mL/kg/h
@@ -1559,6 +1606,46 @@ function adaptTablesHTML(pf, pt){
     ${tb(PF,pf,'iCa machine (mmol/L)','Dose de citrate (mmol/L)')}`;
 }
 
+
+// ---------- Supplémentation K / P des poches (protocole Rouen, réa cardiaque 2025) ----------
+const KCL_BANDS = [[3.5,'2 g = 20 mL'],[4.2,'1,5 g = 15 mL'],[5.0,'1 g = 10 mL'],[5.5,'0,5 g = 5 mL'],[99,'0']];
+const KP_B0 = {
+  hyper:{pdk:'Pas de PDK', kcl:[[3.5,'2 g = 20 mL'],[4.2,'1,5 g = 15 mL'],[5.0,'1 g = 10 mL'],[5.5,'0,5 g = 5 mL'],[99,'0']]},
+  normo:{pdk:'PDK 7 mL', kcl:[[3.5,'0,7 g = 7 mL'],[4.2,'0,5 g = 5 mL'],[5.0,'0,3 g = 3 mL'],[99,'0']]},
+  hypo: {pdk:'PDK 10 mL', kcl:[[3.5,'0,5 g = 5 mL'],[4.2,'0,3 g = 3 mL'],[5.0,'0'],[99,'0']]}
+};
+function kclFor(bands,k){ for(const [lim,v] of bands){ if(k < lim) return v; } return '0'; }
+function renderKP(mode, anticoag){
+  const panel = document.getElementById('kp-panel'); if(!panel) return;
+  panel.style.display = (mode==='cvvh') ? '' : 'none';
+  if(mode!=='cvvh') return;
+  const k = parseFloat(document.getElementById('in-kal').value);
+  const ph = parseFloat(document.getElementById('in-phos').value);
+  const cls = isNaN(ph) ? 'hyper' : (ph < 0.8 ? 'hypo' : (ph > 1.45 ? 'hyper' : 'normo'));
+  const clsLbl = {hyper: isNaN(ph)?'non dosée (traitée comme une hyperphosphorémie)':'hyperphosphorémie', normo:'normophosphorémie', hypo:'hypophosphorémie'}[cls];
+  let out = '';
+  if(!isNaN(k)){
+    if(k > 6){
+      out = `<div class="banner danger"><span class="ic">⛔</span><span>Kaliémie &gt; 6 mmol/L : <b>ne pas ajouter de KCl</b>.<br>Contrôle de la kaliémie à H2.</span></div>`;
+    } else {
+      const b0 = KP_B0[cls];
+      out = `<div class="reslist" style="margin-top:.6rem;">
+        ${anticoag==='citrate' ? `<div class="res-card accent"><div class="k">Poche 1 : citrate (Regiocit)</div><div class="v" style="font-size:1rem;">KCl 10 % : ${kclFor(KCL_BANDS,k)}</div><div class="small muted">Jamais de PDK (incompatibilité)</div></div>` : ''}
+        <div class="res-card accent"><div class="k">Poches de réinjection si Hemosol B0</div><div class="v" style="font-size:1rem;">${b0.pdk} + KCl 10 % : ${kclFor(b0.kcl,k)}</div><div class="small muted">Phosphore : ${clsLbl}</div></div>
+        <div class="res-card"><div class="k">Phoxilium ou Biphozyl</div><div class="v" style="font-size:1rem;">Aucun ajout</div><div class="small muted">${cls==='hypo'?'Hypophosphorémie : discuter un passage au B0 supplémenté ou une supplémentation IV (MAR)':'K 4 mmol/L et phosphore déjà présents'}</div></div>
+      </div>`;
+    }
+  }
+  out += `<p class="small">KCl 10 % = 1,34 mmol/mL de K⁺.<br>Phosphate dipotassique (PDK) 17,42 % = 2 mmol/mL de K⁺ + 1 mmol/mL de phosphate.<br>Seuils de phosphorémie indicatifs : hypo &lt; 0,8 mmol/L, hyper &gt; 1,45 mmol/L.</p>`;
+  document.getElementById('kp-result').innerHTML = out;
+  const rowsK = ['&lt; 3,5','3,5 – 4,2','4,2 – 5,0','5,0 – 5,5','&gt; 5,5'];
+  const val = (bands,i)=>{ const lims=[3.4,3.9,4.6,5.2,5.8]; return kclFor(bands,lims[i]); };
+  document.getElementById('kp-table').innerHTML = `<div class="table-scroll"><table style="min-width:520px;">
+    <tr><th>Kaliémie (mmol/L)</th><th>Poche citrate</th><th>B0 si hyperphosphorémie ou non dosée</th><th>B0 si normophosphorémie (+ PDK 7 mL)</th><th>B0 si hypophosphorémie (+ PDK 10 mL)</th></tr>
+    ${rowsK.map((r,i)=>`<tr><td class="num">${r}</td><td>${val(KCL_BANDS,i)}</td><td>${val(KP_B0.hyper.kcl,i)}</td><td>${val(KP_B0.normo.kcl,i)}</td><td>${val(KP_B0.hypo.kcl,i)}</td></tr>`).join('')}
+  </table></div><p class="small">Kaliémie &gt; 6 mmol/L : aucun KCl, contrôle à H2.<br>Phoxilium / Biphozyl : aucun ajout.</p>`;
+}
+
 function computeCitrateAdaptation(mode){
   const isCvvhd = mode === 'cvvhd';
   const pf = parseFloat(document.getElementById('in-ica-postfiltre').value);
@@ -1566,7 +1653,7 @@ function computeCitrateAdaptation(mode){
 
   document.getElementById('citrate-ca-starting').innerHTML = `
     <div class="res-card accent"><div class="k">Citrate — réglage de départ</div><div class="v" style="font-size:1.05rem;">${isCvvhd?'4 mmol/L':'3 mmol/L'}</div></div>
-    <div class="res-card accent"><div class="k">Compensation calcique — réglage de départ</div><div class="v" style="font-size:1.05rem;">${isCvvhd?"1,7 mmol par litre d'effluent":'120 %'}</div></div>`;
+    <div class="res-card accent"><div class="k">Compensation calcique — réglage de départ</div><div class="v" style="font-size:1.05rem;">${isCvvhd?"1,7 mmol par litre d'effluent":(getSeg('seg-hyperk')==='oui'?'80 % si Hemosol B0 ou Prismasol 2 ; 120 % sinon':'120 %')}</div></div>`;
 
   let html = '';
 
@@ -1702,7 +1789,7 @@ function renderSuggestion(anticoag, hyperk, context, mode, platform, predilStrat
       cards.push(['Post-dilution', conv]);
     }
     if(hyperk) soluNote = "<b>Hyperkaliémie menaçante</b><br>• Hemosol B0 (K 0) pour la baisse la plus rapide ;<br>• Prismasol 2 (K 2) pour limiter le risque d'hypokaliémie secondaire.<br>Contrôler la kaliémie toutes les 2–4 h, et repasser à Phoxilium/Biphozyl (K 4) dès la correction.<br>Hemosol B0 et Prismasol 2 ne contiennent pas de phosphate : surveiller la phosphorémie."
-      + (useCitrate ? "<br>Le citrate reste en PPS (Regiocit, sans potassium) : seule la post-dilution change." : "");
+      + (useCitrate ? "<br>Le citrate reste en PPS (Regiocit, sans potassium) : seule la post-dilution change.<br><br><b>Sous citrate, compensation calcique à 80 %</b> avec Hemosol B0 ou Prismasol 2, qui contiennent 1,75 mmol/L de calcium (120 % avec Phoxilium). Programmer la machine avec le soluté utilisé.<br>B0 : limiter à un set (risque d'alcalose), puis repasser au Phoxilium. Supplémentation K/P des poches : voir le panneau dédié plus bas." : "");
   } else if(platform === 'fresenius'){
     if(useCitrate){
       cards.push(['Anticoagulation', "Citrate de sodium 4 % (pompe dédiée) + CaCl₂ séparé"]);
@@ -1761,6 +1848,7 @@ function renderBases(){
 
   <div class="panel">
     <h2>Surveillance (citrate)</h2>
+    <p class="small"><b>Prélèvements</b> :<br>• iCa patient sur le cathéter artériel ;<br>• iCa machine au site de prélèvement de la voie bleue, à l'épicrânienne, de façon perpendiculaire, après désinfection à l'alcool à 70°.<br>Contrôle à H½ et H1 au démarrage et après tout changement, y compris de type de poche.</p>
     <div class="table-scroll"><table style="min-width:560px;">
       <tr><th>Moment</th><th>iCa patient</th><th>iCa machine</th><th>GDS</th><th>Bilan standard</th><th>Ca<sub>tot</sub>/iCa</th><th>Lactate, bilan hépatique</th><th>PTM, ΔP, P<sub>aff</sub></th></tr>
       <tr><td>Avant branchement</td><td class="num">✔︎</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>+ 15 min</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td></td><td></td><td></td><td></td></tr><tr><td>H1</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td></td><td></td><td></td><td></td></tr><tr><td>Toutes les 6 h</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td></td><td></td><td></td><td class="num">✔︎</td></tr><tr><td>Toutes les 24 h</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td></tr><tr><td>Si complication*</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td></td><td class="num">✔︎</td><td class="num">✔︎</td><td></td></tr><tr><td>15 min après tout changement</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td></td><td></td><td></td><td></td></tr>
@@ -1813,7 +1901,7 @@ function renderSevrage(){
     <div class="table-scroll"><table>
       <tr><th>iCa ≥ 1,10 mmol/L</th><th>iCa &lt; 1,10 mmol/L</th></tr>
       <tr><td>Brancher.<br>Compensation CaCl₂ 10 % à 120 %, puis adapter pour un iCa patient de 1,1–1,2 mmol/L.<br>Contrôle de l'iCa patient à 15 min.</td>
-          <td>Retarder le branchement.<br>2 ampoules de gluconate de calcium 10 % sur VVC.<br>Nouveau contrôle à 15 min et prévenir le MAR.<br>Si toujours &lt; 1,10 : recommencer.</td></tr>
+          <td>Retarder le branchement.<br>Recalcifier : 2 ampoules de gluconate de calcium 10 % en IVD lente sur VVP ou VVC, ou CaCl₂ en IV lente sur KT central.<br>Nouveau contrôle à 15 min et prévenir le MAR.<br>Si toujours &lt; 1,10 : recommencer.</td></tr>
     </table></div>
     <h3>Montage</h3>
     <ul class="small">
@@ -1838,6 +1926,16 @@ function renderSevrage(){
   <div class="panel">
     <h2>Branchement : protocole de lancement</h2>
     <div class="algo"><div class="algo-head">Protocole de lancement</div><div class="algo-body"><div class="step"><div class="num">1</div><div class="txt">Brancher la ligne bleue (veineuse), puis la rouge (artérielle, avec le Y), puis déclamper.</div></div><div class="step"><div class="num">2</div><div class="txt">Démarrer avec un <b>Qsg de 80 mL/mn</b>, et <b>réinjection, pré-dilution, PPS et perte patient à 0</b> : pas de convection tant que le Qsg n'est pas atteint, pour éviter l'hémoconcentration dans le filtre.</div></div><div class="step"><div class="num">3</div><div class="txt">Monter le Qsg de <b>20 en 20 mL/mn</b>, en surveillant la pression afférente : continuer tant qu'elle reste entre 0 et −80 à −100 mmHg.</div></div><div class="step"><div class="num">4</div><div class="txt">Qsg cible :<br>• citrate : 120–180 mL/mn selon le poids (inutile de dépasser 200) ;<br>• HNF : 200 mL/mn.</div></div><div class="step"><div class="num">5</div><div class="txt">Si la pression afférente dépasse −100 mmHg avant la cible : appeler le MAR.<br>Chercher une hypovolémie et un cathéter positionnel ; changer le cathéter si le Qsg reste &lt; 120 mL/mn en citrate ou &lt; 150 mL/mn en HNF.</div></div><div class="step"><div class="num">6</div><div class="txt">Une fois le Qsg atteint : entrer la réinjection, la pré-dilution, la PPS et la perte patient.</div></div><div class="step"><div class="num">7</div><div class="txt">Vérifier la FF : &lt; 40 % en citrate, &lt; 25 % en HNF.<br>Si elle est dépassée : appeler le MAR. En HNF, passer à 1/3 de pré-dilution et 2/3 de post-dilution.</div></div><div class="step"><div class="num">8</div><div class="txt">Noter la ΔP et la PTM 15 min après la saisie des prescriptions : ce sont les valeurs de référence.</div></div></div></div>
+  </div>
+
+  <div class="panel">
+    <h2>En pratique</h2>
+    <ul class="small mb0">
+      <li><b>Branchement sur ECMO</b> (par le perfusionniste ou le MAR) : ligne <b>bleue</b> (retour) en <b>pré-oxygénateur</b> et ligne <b>rouge</b> en <b>post-oxygénateur</b>, pour que l'oxygénateur piège l'air et éviter l'embolie gazeuse.</li>
+      <li>Durée du set : 72 h ; changement selon l'efficacité de l'épuration.</li>
+      <li>Pansement du cathéter à la Bétadine dermique : l'alcool abîme le cathéter (alcool possible sur le set).</li>
+      <li>Débranchement : verrou au citrate 30 % (Taurolock), à <b>aspirer</b> au branchement suivant, sans jamais l'injecter.</li>
+    </ul>
   </div>
 
   <div class="panel">
@@ -2192,7 +2290,13 @@ function renderAlarmes(){
   <div class="banner info"><span class="ic">ℹ️</span><span>Alcalose métabolique, anomalies de la compensation calcique, accumulation/intoxication au citrate : ces situations relèvent de l'onglet dédié <b>« Complications du citrate »</b>, pas des alarmes machine ci-dessus.</span></div>
 
   <div class="panel">
-    <h2>Seuils de pression (protocole du service)</h2>
+    <h2>Pressions de la Prismax</h2>
+    <div class="table-scroll"><table style="min-width:460px;">
+      <tr><th>Pression d'entrée</th><th>Pression du filtre</th><th>Pression de retour</th><th>PTM</th><th>ΔP</th></tr>
+      <tr><td class="num">−25 à −150</td><td class="num">+100 à +300</td><td class="num">+25 à +150</td><td class="num">&lt; 300</td><td class="num">&lt; 200</td></tr>
+    </table></div>
+    <p class="hint">Valeurs normales en mmHg (protocole de la réanimation cardiaque du CHU de Rouen).</p>
+    <h3>Seuils d'alerte (protocole du service)</h3>
     <div class="table-scroll"><table style="min-width:460px;">
       <tr><th>Paramètre</th><th>Seuil</th><th>Conduite à tenir</th></tr>
       <tr><td>PTM (pression transmembranaire)</td><td class="num">&gt; 300 mmHg</td><td>Restitution et changement de filtre</td></tr>
@@ -2688,7 +2792,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.27-bêta';
+  var APP_VERSION='0.28-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
