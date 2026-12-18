@@ -496,7 +496,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.29-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.30-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -1317,6 +1317,10 @@ function onModeChange(newMode){
   const wasCiCa = LAST_MODE === 'cvvhd', isCiCa = newMode === 'cvvhd';
   if(isCiCa && !wasCiCa && parseFloat(el.value) === 3) el.value = 4;
   if(!isCiCa && wasCiCa && parseFloat(el.value) === 4) el.value = 3;
+  // Dose par défaut : 25 mL/kg/h de dialysat en CVVHD, 35 mL/kg/h d'effluent en CVVH (sauf si modifiée)
+  const d = document.getElementById('in-dose');
+  if(isCiCa && !wasCiCa && parseFloat(d.value) === 35) d.value = 25;
+  if(!isCiCa && wasCiCa && parseFloat(d.value) === 25) d.value = 35;
   LAST_MODE = newMode;
 }
 
@@ -1376,7 +1380,7 @@ function recompute(){
     ? '<b>CVVHD</b> : diffusion pure, sur <b>multiFiltrate</b>.<br>Au citrate, protocole Ci-Ca : citrate 4 % en petit volume et dialysat sans calcium, calcium réinjecté par la machine.'
     : '<b>HDI</b> : hémodialyse intermittente sur générateur.';
   document.getElementById('dose-help').innerHTML = mode==='cvvhd'
-    ? 'Cible : 30–35 mL/kg/h prescrits pour obtenir 20–25 mL/kg/h réellement délivrés.<br><br>En CVVHD, la dose correspond au <b>débit de dialysat</b> (+ perte patient) : Qd = dose × poids.'
+    ? 'Réglage du service : <b>25 mL/kg/h de dialysat</b>.<br><br>En dialyse, l\'épuration dépend du <b>débit de dialysat</b> : Qd = dose × poids.<br>À augmenter si l\'épuration est insuffisante (hyperkaliémie, acidose, catabolisme élevé).'
     : 'Cible : 30–35 mL/kg/h prescrits pour obtenir 20–25 mL/kg/h réellement délivrés.<br><br><b>Débit d\'effluent = débit de filtration = débit de convection</b> (pré + post + perte patient).';
   document.getElementById('qsg-fixed-help').innerHTML = mode==='cvvhd'
     ? 'CVVHD sans citrate : aucune recommandation ne fixe le débit sang.<br>Repère proposé : <b>200 mL/mn</b>, comme en CVVH sous HNF dans le service (150–250 mL/mn en pratique courante).<br><br>Un essai randomisé n\'a pas montré de durée de vie du circuit plus longue à 250 qu\'à 150 mL/mn (Fealy, <i>Crit Care Med</i> 2017).<br>Garder un débit sang au moins égal au double du débit de dialysat (See et Bellomo, <i>Crit Care</i> 2021).'
@@ -2865,7 +2869,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.29-bêta';
+  var APP_VERSION='0.30-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
