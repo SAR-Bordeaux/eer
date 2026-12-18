@@ -496,7 +496,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.25-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.27-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -678,7 +678,7 @@ const NUTRITION = {
     { nom:"Vitamine B6", dose:"250 mg" },
     { nom:"Vitamine C", dose:"100 mg" }
   ],
-  eercMode: "Le tout dans une seringue de 60 mL, avec une tubulure orange (volume total 56 mL), soit <b>2,3 mL/h sur 24 h</b>.<br>À ajouter pour toute hémofiltration (protocole du service).",
+  eercMode: "Le tout dans une seringue de 60 mL, avec une tubulure orange (volume total 56 mL), à passer <b>sur 3 h</b> (≈ 19 mL/h).<br>À ajouter pour toute hémofiltration (protocole du service).",
   dosages: "Pas de dosages plasmatiques en routine. Si EERc > 15 jours ou NPE prolongée : doser B1, B9, B12, Se, Cu, Fe."
 };
 
@@ -687,13 +687,13 @@ const DISCORDANCES = [
   {
     titre: "« CVVHD au citrate » sur Prismaflex/PrisMax : pas une vraie CVVHD",
     statut: "vigilance",
-    texte: "Le guide propose une CVVHD au citrate avec une cible de 3,8–4,1 mM, valeurs issues du protocole Ci-Ca de Fresenius (citrate trisodique 4 %, 136 mmol/L, en petit volume). Baxter ne propose pas de citrate concentré : sur PrisMax, le citrate passe par la PBP sous forme de Regiocit (18 mmol/L), soit environ 7,5 fois plus de volume. Ce volume entre avant le filtre et est ultrafiltré à travers la membrane pour tenir le bilan : il crée une hémofiltration en pré-dilution. Exemple : Qsg 150 mL/mn et cible 4 mM donnent environ 2 L/h de PBP, une FF d'environ 24 % et une clairance réduite d'environ 25 % par la dilution. Le mode affiché « CVVHD » comporte donc une part convective imposée par le citrate et non réglée. Dans le service : citrate en CVVH sur Prismaflex/PrisMax, CVVHD uniquement en Ci-Ca sur multiFiltrate. Utiliser le citrate 4 % Fresenius sur PrisMax sortirait de l'usage prévu par le fabricant : pompe externe non asservie, volume hors bilan, charge sodée, module calcium intégré inutilisable.",
+    texte: "Le guide propose une CVVHD au citrate avec une cible de 3,8–4,1 mM, valeurs issues du protocole Ci-Ca de Fresenius (citrate trisodique 4 %, 136 mmol/L, en petit volume). Baxter ne propose pas de citrate concentré : sur PrisMax, le citrate passe par la PPS sous forme de Regiocit (18 mmol/L), soit environ 7,5 fois plus de volume. Ce volume entre avant le filtre et est ultrafiltré à travers la membrane pour tenir le bilan : il crée une hémofiltration en pré-dilution. Exemple : Qsg 150 mL/mn et cible 4 mM donnent environ 2 L/h de PPS, une FF d'environ 24 % et une clairance réduite d'environ 25 % par la dilution. Le mode affiché « CVVHD » comporte donc une part convective imposée par le citrate et non réglée. Dans le service : citrate en CVVH sur Prismaflex/PrisMax, CVVHD uniquement en Ci-Ca sur multiFiltrate. Utiliser le citrate 4 % Fresenius sur PrisMax sortirait de l'usage prévu par le fabricant : pompe externe non asservie, volume hors bilan, charge sodée, module calcium intégré inutilisable.",
     source: "Fiche produit Regiocit (Baxter) ; protocole Ci-Ca CVVHD (Fresenius) ; formule de FF avec hématocrite et clairance machine du guide."
   },
   {
     titre: "Nutrition sous EER : cibles du guide vs RFE SFAR/HAS 2026 (protocole nutrition NAR 2026)",
     statut: "vigilance",
-    texte: "Le guide EER proposait des cibles propres à l'EER : 25 kcal/kg/j et 1,5–1,7 g/kg/j de protéines en EERc (30–35 kcal/kg/j en récupération), 1,3–1,5 g/kg/j en HDI. La RFE SFAR/HAS 2026, reprise dans le protocole nutrition NAR 2026, raisonne d'abord par phase clinique avec des plafonds qui incluent les apports non nutritionnels : ≤ 10 kcal/kg/j et ≤ 0,4 g/kg/j en choc, ≤ 20 kcal/kg/j et ≤ 0,9 g/kg/j en stabilisation. L'EER ne relève la cible protéique qu'en réhabilitation (1,5 g/kg/j en EERc comme en HDI). Le poids nutritionnel est le poids réel sec, ou le poids ajusté (PI 25 × T²) si IMC > 30. L'onglet Nutrition applique ces règles, et le calcul du citrate suit la formule RFE (50 % du citrate reçu par le patient). La supplémentation en micronutriments sous EERc est celle du protocole : Nutryelt 2 ampoules, Cernevit 2 flacons, sélénium 1 ampoule, zinc 10 mg, B1 100 mg, B6 250 mg, vitamine C 100 mg, en seringue de 60 mL à 2,3 mL/h.",
+    texte: "Le guide EER proposait des cibles propres à l'EER : 25 kcal/kg/j et 1,5–1,7 g/kg/j de protéines en EERc (30–35 kcal/kg/j en récupération), 1,3–1,5 g/kg/j en HDI. La RFE SFAR/HAS 2026, reprise dans le protocole nutrition NAR 2026, raisonne d'abord par phase clinique avec des plafonds qui incluent les apports non nutritionnels : ≤ 10 kcal/kg/j et ≤ 0,4 g/kg/j en choc, ≤ 20 kcal/kg/j et ≤ 0,9 g/kg/j en stabilisation. L'EER ne relève la cible protéique qu'en réhabilitation (1,5 g/kg/j en EERc comme en HDI). Le poids nutritionnel est le poids réel sec, ou le poids ajusté (PI 25 × T²) si IMC > 30. L'onglet Nutrition applique ces règles, et le calcul du citrate suit la formule RFE (50 % du citrate reçu par le patient). La supplémentation en micronutriments sous EERc est celle du protocole : Nutryelt 2 ampoules, Cernevit 2 flacons, sélénium 1 ampoule, zinc 10 mg, B1 100 mg, B6 250 mg, vitamine C 100 mg, en seringue de 60 mL sur 3 h.",
     source: "RFE SFAR/HAS 2026 (nutrition en soins critiques, R2.5.3–R2.5.4) ; protocole nutrition NAR 2026 (appli Nutrition, version du 24/09/2026)."
   },
   {
@@ -1025,7 +1025,7 @@ function renderPrescription(){
           <button data-v="cvvhd">CVVHD<span class="mach">multiFiltrate</span></button>
           <button data-v="hdi">HDI<span class="mach">Générateur</span></button>
         </div>
-        <div class="pedago"><b>CVVH</b> : convection pure (pré/post-dilution), sur <b>Prismaflex/PrisMax</b>, avec le citrate Regiocit en PBP.<br><br><b>CVVHD</b> : diffusion pure, faite sur <b>multiFiltrate</b> avec le Ci-Ca (citrate 4 % concentré en petit volume).<br>Pas de CVVHD au citrate sur Prismaflex : le Regiocit en PBP est ultrafiltré et crée de la convection.<br><br><b>HDI</b> : hémodialyse intermittente.</div>
+        <div class="pedago"><b>CVVH</b> : convection pure (pré/post-dilution), sur <b>Prismaflex/PrisMax</b>, avec le citrate Regiocit en PPS.<br><br><b>CVVHD</b> : diffusion pure, faite sur <b>multiFiltrate</b> avec le Ci-Ca (citrate 4 % concentré en petit volume).<br>Pas de CVVHD au citrate sur Prismaflex : le Regiocit en PPS est ultrafiltré et crée de la convection.<br><br><b>HDI</b> : hémodialyse intermittente.</div>
       </label>
     </div>
     <div class="grid3">
@@ -1037,15 +1037,25 @@ function renderPrescription(){
           <button data-v="aucune">Aucune</button>
         </div>
       </label>
+      <label class="field" id="wrap-post" style="display:none">
+        <span class="lbl">Post-dilution <span class="unit">mL/kg/h</span></span>
+        <input type="number" id="in-post" value="20" min="5" max="40" step="0.5">
+        <div class="pedago">CVVH au citrate (protocole du service) : on fixe la post-dilution à 20 mL/kg/h.<br>Le Qsg est calculé pour atteindre la FF cible ; la PPS citrate en découle, et la dose totale (PPS + post + perte patient) devient un résultat, ≈ 40 mL/kg/h.</div>
+      </label>
       <label class="field" id="wrap-dose">
         <span class="lbl">Dose prescrite <span class="unit">mL/kg/h</span></span>
-        <input type="number" id="in-dose" value="30" min="15" max="50" step="0.5">
+        <input type="number" id="in-dose" value="35" min="15" max="50" step="0.5">
         <div class="pedago">Cible : 30–35 mL/kg/h prescrits pour obtenir 20–25 mL/kg/h réellement délivrés.<br><br>En CVVH : <b>débit d'effluent = débit de filtration = débit d'ultrafiltration = débit de convection</b> (pré + post + perte patient).<br>En CVVHD, l'effluent est le dialysat (+ perte patient).</div>
+      </label>
+      <label class="field" id="wrap-qsg-hnf" style="display:none">
+        <span class="lbl">Débit sang <span class="unit">mL/mn</span></span>
+        <input type="number" id="in-qsg-hnf" value="200" min="80" max="350" step="10">
+        <div class="pedago">CVVH sous HNF (protocole du service) : débit sang de 200 mL/mn, à baisser si le cathéter ne le permet pas (en dessous de 150 mL/mn : changer le cathéter).<br>La FF est vérifiée avec la formule choisie : si elle dépasse le seuil, l'appli passe en 1/3 pré + 2/3 post.</div>
       </label>
       <label class="field" id="wrap-ff">
         <span class="lbl">FF cible <span class="unit">%</span></span>
         <input type="number" id="in-ff" value="40" min="5" max="50" step="1">
-        <div class="pedago">Cibles :<br>• &lt; 20–25 % en HNF ou sans anticoagulation ;<br>• &lt; 40–45 % en citrate (la pré-dilution citratée limite l'hémoconcentration intra-filtre).<br><br><span id="ff-formula-help"></span></div>
+        <div class="pedago">Repères du service :<br>• citrate : 40 % (formule avec Hte) ; la PPS citratée limite l'hémoconcentration dans le filtre ;<br>• HNF : 25 % maximum (formule simplifiée, comme dans le protocole) ;<br>• sans anticoagulation : 20–25 %.<br><br><span id="ff-formula-help"></span></div>
       </label>
     </div>
     <div class="grid3">
@@ -1175,8 +1185,8 @@ function renderPrescription(){
 
   <div class="panel" id="rappel-panel">
     <h3>Rappel — formule utilisée pour le débit sang</h3>
-    <div class="formula-box math"><div class="fx-label">Fraction de filtration (avec hématocrite)</div><div class="fx">FF = <span class="frac"><span>UF</span><span>Qsg × (1 − Hte) + pré</span></span></div><div class="fx-label">Débit sang pour une FF cible</div><div class="fx">Qsg = <span class="frac"><span>UF / FF − pré</span><span>1 − Hte</span></span></div><div class="fx-label">En citrate : pré = k × Qsg, avec k = dose / 18</div><div class="fx">Qsg = <span class="frac"><span>UF / FF</span><span>(1 − Hte) + k</span></span></div><div class="fx-label">Débit sang retenu</div><div class="fx" style="white-space:normal">Qsg = max ( <span>Qsg<sub>FF</sub></span> ; 100 mL/mn )</div><div class="fx-label">Qsg<sub>FF</sub> = Qsg calculé pour la FF cible.<br>Hte exprimé en fraction (ex. 0,30) ; UF = pré + post + perte patient.</div></div>
-    <p class="small"><span id="rappel-formula-used"></span><br>UF = ultrafiltration totale (pré + post + perte patient). Formule de la conférence de nomenclature (Neri et al., <i>Crit Care</i> 2016).</p>
+    <div class="formula-box math"><div class="fx-label">Fraction de filtration (avec hématocrite)</div><div class="fx">FF = <span class="frac"><span>UF</span><span>Qsg × (1 − Hte) + pré</span></span></div><div class="fx-label">Débit sang pour une FF cible</div><div class="fx">Qsg = <span class="frac"><span>UF / FF − pré</span><span>1 − Hte</span></span></div><div class="fx-label">En citrate : post-dilution fixée (20 mL/kg/h), PPS = k × Qsg avec k = dose / 18</div><div class="fx">Qsg = <span class="frac"><span>post + PP</span><span>FF × (1 − Hte + k) − k</span></span></div><div class="fx-label">Débit sang retenu</div><div class="fx" style="white-space:normal">Qsg = max ( <span>Qsg<sub>FF</sub></span> ; 100 mL/mn )</div><div class="fx-label">Qsg<sub>FF</sub> = Qsg calculé pour la FF cible.<br>Hte exprimé en fraction (ex. 0,30) ; UF = pré + post + perte patient.</div></div>
+    <p class="small"><span id="rappel-formula-used"></span><br>UF = ultrafiltration totale (pré + post + perte patient).<br>Formule avec hématocrite : conférence de nomenclature (Neri et al., <i>Crit Care</i> 2016).</p>
     <details class="acc">
       <summary>Formule simplifiée de l'annexe du guide (non utilisée par défaut ici)</summary>
       <div class="acc-body">
@@ -1203,7 +1213,7 @@ function attachPrescriptionEvents(){
   ['in-taille','in-poidsreel'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{ WSRC_USER=false; updatePoids(); recompute(); }));
   document.querySelectorAll('#seg-sexe button').forEach(btn=>btn.addEventListener('click',()=>{ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); updatePoids(); recompute(); }));
   document.getElementById('poids-calc').addEventListener('click',e=>{ const b=e.target.closest('[data-wsrc]'); if(!b) return; WSRC=b.dataset.wsrc; WSRC_USER=true; updatePoids(); recompute(); });
-  ['in-weight','in-hte','in-dose','in-ff','in-pp','in-citrate','in-verif-qsg','in-verif-pre','in-verif-post','in-verif-pp','in-ica-postfiltre','in-ica-patient'].forEach(id=>{
+  ['in-weight','in-hte','in-dose','in-post','in-qsg-hnf','in-ff','in-pp','in-citrate','in-verif-qsg','in-verif-pre','in-verif-post','in-verif-pp','in-ica-postfiltre','in-ica-patient'].forEach(id=>{
     document.getElementById(id).addEventListener('input', recompute);
   });
   document.getElementById('in-context').addEventListener('change', recompute);
@@ -1236,7 +1246,7 @@ function updatePoids(){
 
 const PLATFORM_BY_MODE = { cvvh:'prismaflex', cvvhd:'fresenius', hdi:'autre' };
 const PLATFORM_LABEL = {
-  prismaflex: '<b>Prismaflex / PrisMax</b> (Baxter) · citrate Regiocit en PBP',
+  prismaflex: '<b>Prismaflex / PrisMax</b> (Baxter) · citrate Regiocit en PPS',
   fresenius: '<b>multiFiltrate</b> (Fresenius) · Ci-Ca : citrate 4 % + CaCl₂',
   autre: '<b>Générateur d\'hémodialyse</b>'
 };
@@ -1249,6 +1259,11 @@ function onAnticoagChange(a){
   const wasCit = LAST_ANTICOAG === 'citrate', isCit = a === 'citrate';
   if(isCit && !wasCit && v === 25) el.value = 40;
   if(!isCit && wasCit && v === 40) el.value = 25;
+  // Formule de FF par défaut : simplifiée en HNF (seuils du protocole du service), avec Hte sinon
+  if(a !== LAST_ANTICOAG){
+    const want = a === 'hnf' ? 'simple' : 'hte';
+    document.querySelectorAll('#seg-ffform button').forEach(b=>b.classList.toggle('on', b.dataset.v === want));
+  }
   LAST_ANTICOAG = a;
 }
 function onModeChange(newMode){
@@ -1304,7 +1319,15 @@ function recompute(){
   // show/hide mode-specific blocks
   document.getElementById('hdi-panel').style.display = (mode==='hdi') ? '' : 'none';
   document.getElementById('wrap-anticoag').style.display = (mode==='hdi') ? 'none' : '';
-  document.getElementById('ff-formula-help').innerHTML = ffSimple
+  const postDriven = (mode==='cvvh' && getSeg('seg-anticoag')==='citrate');
+  document.getElementById('wrap-post').style.display = postDriven ? '' : 'none';
+  const hnfFixed = (mode==='cvvh' && getSeg('seg-anticoag')==='hnf');
+  document.getElementById('wrap-qsg-hnf').style.display = hnfFixed ? '' : 'none';
+  document.querySelector('#wrap-ff .lbl').innerHTML = hnfFixed ? 'FF maximale <span class="unit">%</span>' : 'FF cible <span class="unit">%</span>';
+  document.getElementById('wrap-dose').style.display = postDriven ? 'none' : '';
+  document.getElementById('ff-formula-help').innerHTML = hnfFixed
+    ? (ffSimple ? 'En HNF, le Qsg est fixé : la FF est seulement <b>vérifiée</b>, ici avec la formule simplifiée, FF = UF / (Qsg + pré).<br>C\'est la formule dans laquelle le seuil de 25 % du protocole a été défini.' : 'En HNF, le Qsg est fixé : la FF est seulement <b>vérifiée</b>, ici avec la formule avec hématocrite.<br>Attention : le seuil de 25 % du protocole a été défini avec la formule simplifiée ; avec l\'hématocrite, 25 % est beaucoup plus strict.')
+    : ffSimple
     ? 'Le Qsg est calculé avec la formule <b>simplifiée</b> (sélectionnée plus haut) : FF = UF / (Qsg + pré).<br>Elle sous-estime la FF réelle : pour une même FF cible, elle donne un Qsg plus bas que la formule avec hématocrite.'
     : 'Le Qsg est calculé avec la formule <b>avec hématocrite</b> (sélectionnée plus haut) : FF = UF / [Qsg × (1 − Hte) + pré].<br>Pour une même FF cible, elle demande un Qsg plus élevé que la formule simplifiée de l\'annexe du guide.';
   { const r=document.getElementById('rappel-formula-used'); if(r) r.innerHTML = ffSimple
@@ -1317,7 +1340,7 @@ function recompute(){
   document.getElementById('wrap-predil-strategy').style.display = (anticoag!=='citrate' && mode==='cvvh') ? '' : 'none';
   document.getElementById('wrap-ff').style.display = (mode!=='hdi' && mode!=='cvvhd') ? '' : 'none';
   document.getElementById('wrap-pp').style.display = (mode!=='hdi') ? '' : 'none';
-  document.getElementById('wrap-dose').style.display = (mode!=='hdi') ? '' : 'none';
+  document.getElementById('wrap-dose').style.display = (mode!=='hdi' && !postDriven) ? '' : 'none';
   document.getElementById('verif-panel').style.display = (mode==='cvvh') ? '' : 'none';
   document.getElementById('rappel-panel').style.display = (mode==='cvvh') ? '' : 'none';
   document.getElementById('citrate-ca-panel').style.display = (anticoag==='citrate' && mode!=='hdi') ? '' : 'none';
@@ -1366,7 +1389,7 @@ function recompute(){
     // Planchers de débit sang : 100 mL/mn (guide ; RCP Regiocit : Qsg 100–200 mL/mn) ;
     const QSG_MIN = 100 * 60;
     const qsgDiff = 0;
-    let qsgFF = 0, qsgReason = 'ff';
+    let qsgFF = 0, qsgReason = 'ff', citrateDenomBad = false, hnfAutoTiers = false, hnfStillHigh = false;
     const pick = (x)=>{ qsgFF = x; let q = x, r = 'ff'; if(QSG_MIN > q){ q = QSG_MIN; r = 'min'; } if(qsgDiff > q){ q = qsgDiff; r = 'diff'; } qsgReason = r; return q; };
 
     if(anticoag === 'citrate'){
@@ -1374,16 +1397,29 @@ function recompute(){
       // PPS = Qsg × [citrate]/18  (ex. Qsg 100 mL/mn, 3 mmol/L → 1 000 mL/h, table 1 de la notice Regiocit)
       const k = citrateTarget / 18;
       // FF = UF/[Qsg×(1−Hte) + pré] (Neri 2016), pré = k×Qsg, UF = pré + post + PP → Qsg = (UF/FF)/[(1−Hte)+k]
-      const denom = (1 - hte) + k;
-      qsgMlH = pick(denom > 0 ? (ufTotal / ff) / denom : 0);
+      // Protocole du service : post-dilution fixée (20 mL/kg/h) ; Qsg tel que FF = cible.
+      // FF × [Qsg(1−Hte) + kQsg] = kQsg + post + PP  →  Qsg = (post + PP) / [FF × (1 − Hte + k) − k]
+      const postFixed = (parseFloat(document.getElementById('in-post').value) || 20) * weight;
+      const denom = ff * ((1 - hte) + k) - k;
+      citrateDenomBad = !(denom > 0);
+      qsgMlH = pick(denom > 0 ? (postFixed + ppTarget) / denom : 0);
       if(qsgMlH < 0 || !isFinite(qsgMlH)) qsgMlH = 0;
       pre = qsgMlH * k;
-      postRaw = ufTotal - pre - ppTarget;
+      postRaw = postFixed;
       if(false){
         // la PPS (imposée par le Qsg) ne tient pas dans la part convective choisie : on prend sur le dialysat
         ufTotal = pre + ppTarget; qd = doseTotal - ufTotal; postRaw = 0; splitAdjusted = true;
       }
       post = Math.max(postRaw, 0);
+    } else if(anticoag === 'hnf'){
+      // Protocole HNF du service : Qsg fixé (200 mL/mn), pré = 0 ; si FF > seuil → 1/3 pré + 2/3 post
+      qsgMlH = (parseFloat(document.getElementById('in-qsg-hnf').value) || 200) * 60;
+      qsgReason = 'fixed';
+      const split = (tiers)=>{ pre = tiers ? ufTotal/3 : 0; post = Math.max(ufTotal - pre - ppTarget, 0); };
+      split(predilStrategy === 'tiers_pre');
+      const ffOf = ()=> (pre + post + ppTarget) / (qsgMlH*(1-hte) + pre);
+      if(predilStrategy !== 'tiers_pre' && ffOf() > ff){ split(true); hnfAutoTiers = true; }
+      hnfStillHigh = ffOf() > ff + 1e-9;
     } else {
       if(predilStrategy === 'tiers_pre'){
         pre = ufTotal / 3;
@@ -1409,28 +1445,33 @@ function recompute(){
       
       <div class="res-card"><div class="k">Pré-dilution${anticoag==='citrate'?' (PPS citrate)':''}</div><div class="v">${fmt(pre)}<span class="u">mL/h</span></div><div class="small muted">${fmt(pre/weight,1)} mL/kg/h</div></div>
       <div class="res-card"><div class="k">Post-dilution</div><div class="v">${fmt(post)}<span class="u">mL/h</span></div><div class="small muted">${fmt(post/weight,1)} mL/kg/h</div></div>
-      <div class="res-card"><div class="k">Débit effluent total</div><div class="v">${fmt(ufReal+qd)}<span class="u">mL/h</span></div></div>
-      <div class="res-card ${ffReal>45?'danger':''}"><div class="k">FF réalisée ${ffSimple?'sans Hte':'avec Hte'}${qsgReason!=='ff'?' (&lt; cible)':''}</div><div class="v">${fmt(ffReal,1)}<span class="u">%</span></div><div class="small muted">${ffSimple?'avec Hte':'sans Hte'} : ${fmt(ffOther,1)} %</div></div>
+      <div class="res-card"><div class="k">Débit effluent total</div><div class="v">${fmt(ufReal+qd)}<span class="u">mL/h</span></div><div class="small muted">${fmt((ufReal+qd)/weight,1)} mL/kg/h</div></div>
+      <div class="res-card ${ffReal>45?'danger':''}"><div class="k">FF réalisée ${ffSimple?'sans Hte':'avec Hte'}${qsgReason==='min'?' (&lt; cible)':''}</div><div class="v">${fmt(ffReal,1)}<span class="u">%</span></div><div class="small muted">${ffSimple?'avec Hte':'sans Hte'} : ${fmt(ffOther,1)} %</div></div>
       <div class="res-card ${ppWarn?'danger':(ppCaution?'warn':'')}"><div class="k">Perte patient</div><div class="v">${fmt(ppTarget)}<span class="u">mL/h</span></div></div>
     </div>
     <p class="pedago" style="margin-top:.6rem;">
       
       ${anticoag==='citrate'
-        ? `Pré-dilution (PPS) = Qsg × [citrate]/18 — la dose de citrate est exprimée en mmol par litre de sang (notice Regiocit : Qsg 100 mL/mn → 1 000 mL/h pour 3 mmol/L).<br>Avec Qsg = ${fmt(qsgMlMn)} mL/mn et dose ${fmt(citrateTarget,2)} mmol/L : PPS = ${fmt(qsgMlMn)} mL/mn × 60 × ${fmt(citrateTarget,2)}/18 = ${fmt(pre)} mL/h.<br>Post-dilution = part convective visée − PPS − perte patient.<br>La valeur de PPS reste une estimation à recaler sur celle réellement affichée par la machine une fois branchée (post = effluent − PPS réel).`
-        : (predilStrategy==='tiers_pre'
+        ? `PPS = Qsg × dose de citrate / 18.<br>La dose est exprimée en mmol par litre de sang, et le Regiocit contient 18 mmol/L (notice Regiocit : Qsg 100 mL/mn → 1 000 mL/h pour 3 mmol/L).<br><br>Avec Qsg = ${fmt(qsgMlMn)} mL/mn et dose ${fmt(citrateTarget,2)} mmol/L : PPS = ${fmt(qsgMlMn)} mL/mn × 60 × ${fmt(citrateTarget,2)}/18 = ${fmt(pre)} mL/h.<br><br>Post-dilution = ${fmt(post/weight,1)} mL/kg/h × ${fmt(weight,1)} kg = ${fmt(post)} mL/h (fixée, protocole du service).<br>La valeur de PPS reste une estimation à recaler sur celle réellement affichée par la machine une fois branchée.`
+        : anticoag==='hnf'
+          ? `Débit sang fixé à ${fmt(qsgMlMn)} mL/mn (protocole HNF du service).<br>Dose ${fmt(doseTarget,1)} mL/kg/h × ${fmt(weight,1)} kg = ${fmt(ufTotal)} mL/h.<br>${hnfAutoTiers ? `Tout en post, la FF aurait dépassé ${fmt(ffTarget,0)} % : passage automatique en <b>1/3 pré + 2/3 post</b> (pré = ${fmt(pre)} mL/h, post = ${fmt(post)} mL/h).` : (pre>0 ? `Répartition 1/3 pré + 2/3 post : pré = ${fmt(pre)} mL/h, post = ${fmt(post)} mL/h.` : `Tout en post : post = dose − perte patient = ${fmt(post)} mL/h.`)}`
+          : (predilStrategy==='tiers_pre'
             ? `Répartition 1/3 pré + 2/3 post : Pré-dilution = part convective / 3 ; Post-dilution = part convective − pré − perte patient.`
             : `Répartition « tout en post » : Pré-dilution = 0 ; Post-dilution = part convective − perte patient.`)
       }<br><br>
-      ${anticoag==='citrate'
-        ? (ffSimple ? `Qsg selon la FF cible (sans Hte) = (UF/FF) / (1 + k), k = [citrate]/18 = ${fmt(citrateTarget/18,3)} → ${fmt(qsgFF/60)} mL/mn` : `Qsg selon la FF cible = (UF/FF) / [ (1−Hte) + k ], k = [citrate]/18 = ${fmt(citrateTarget/18,3)} → ${fmt(qsgFF/60)} mL/mn`)
+      ${anticoag==='hnf' ? `FF ${ffSimple?'simplifiée':'avec Hte'} = ${fmt(ffReal,1)} % (seuil ${fmt(ffTarget,0)} %).<br>` : anticoag==='citrate'
+        ? `Qsg selon la FF cible = (post + PP) / [ FF × (1${ffSimple?'':' − Hte'} + k) − k ], avec k = dose/18 = ${fmt(citrateTarget/18,3)}<br>= (${fmt(post)} + ${fmt(ppTarget)}) / [ ${fmt(ff,2)} × (${ffSimple?'1':fmt(1-hte,2)} + ${fmt(citrateTarget/18,3)}) − ${fmt(citrateTarget/18,3)} ] = ${fmt(qsgFF)} mL/h → ${fmt(qsgFF/60)} mL/mn.<br>Dose totale obtenue : ${fmt(ufReal)} mL/h, soit <b>${fmt(ufReal/weight,1)} mL/kg/h</b>.`
         : (ffSimple ? `Qsg selon la FF cible (sans Hte) = UF/FF − pré → ${fmt(qsgFF/60)} mL/mn` : `Qsg selon la FF cible = [ UF/FF − pré ] / (1−Hte) → ${fmt(qsgFF/60)} mL/mn`)}<br>
-      ${qsgReason==='ff' ? `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b>.` : (qsgReason==='min' ? `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b> = plancher de 100 mL/mn (guide${anticoag==='citrate'?' ; RCP Regiocit 100–200 mL/mn':''}). La FF réalisée est donc inférieure à la cible, qui joue le rôle de maximum.` : `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b> = Qd/20 (règle du guide : Qd ≤ Qsg/3 pour saturer le dialysat). La FF réalisée est donc inférieure à la cible, qui joue le rôle de maximum.`)}<br>
-      ${ffSimple ? `Formule choisie : FF = UF / (Qsg + pré), simplifiée. Elle compte les globules rouges comme du plasma filtrable et sous-estime donc la FF réelle (ici ${fmt(ffOther,1)} % avec Hte ${fmt(hteReal*100,0)} %).` : `FF = UF / [ Qsg×(1−Hte) + pré ] (Neri et al., Crit Care 2016) : la pré-dilution, acellulaire, s'ajoute en totalité au débit plasmatique entrant dans le filtre.`}
+      ${qsgReason==='fixed' ? '' : qsgReason==='ff' ? `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b>.` : (qsgReason==='min' ? `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b> = plancher de 100 mL/mn (guide${anticoag==='citrate'?' ; RCP Regiocit 100–200 mL/mn':''}). La FF réalisée est donc inférieure à la cible, qui joue le rôle de maximum.` : `Qsg retenu : <b>${fmt(qsgMlMn)} mL/mn</b> = Qd/20 (règle du guide : Qd ≤ Qsg/3 pour saturer le dialysat). La FF réalisée est donc inférieure à la cible, qui joue le rôle de maximum.`)}<br>
+      ${ffSimple ? `Formule choisie : FF = UF / (Qsg + pré), simplifiée.<br>Elle compte les globules rouges comme du plasma filtrable et sous-estime donc la FF réelle (ici ${fmt(ffOther,1)} % avec un Hte de ${fmt(hteReal*100,0)} %).${anticoag==='hnf'?'<br>Les seuils HNF du service (25 %) sont définis avec cette formule.':''}` : `FF = UF / [ Qsg×(1−Hte) + pré ] (Neri et al., Crit Care 2016) : la pré-dilution, acellulaire, s'ajoute en totalité au débit plasmatique entrant dans le filtre.`}
     </p>`;
     if(ffSimple && ffOther > (anticoag==='citrate' ? 45 : 25)){
-      html += `<div class="banner warn"><span class="ic">⚠️</span><span>Calculée avec l'hématocrite (${fmt(hteReal*100,0)} %), la FF réelle de ce réglage est de <b>${fmt(ffOther,1)} %</b>, au-dessus de la cible ${anticoag==='citrate'?'citrate (&lt; 40–45 %)':'HNF / sans anticoagulation (&lt; 20–25 %)'} : risque de colmatage.</span></div>`;
+      if(anticoag!=='hnf') html += `<div class="banner warn"><span class="ic">⚠️</span><span>Calculée avec l'hématocrite (${fmt(hteReal*100,0)} %), la FF réelle de ce réglage est de <b>${fmt(ffOther,1)} %</b>, au-dessus de la cible ${anticoag==='citrate'?'citrate (&lt; 40–45 %)':'HNF / sans anticoagulation (&lt; 20–25 %)'} : risque de colmatage.</span></div>`;
     }
 
+    if(hnfStillHigh){
+      html += `<div class="banner danger"><span class="ic">⚠️</span><span>Même en 1/3 pré + 2/3 post, la FF (${fmt(ffReal,1)} %) dépasse le seuil de ${fmt(ffTarget,0)} %.<br>Augmenter le débit sang si le cathéter le permet, ou réduire la dose. Appeler le MAR.</span></div>`;
+    }
     if(splitAdjusted){
       html += `<div class="banner warn"><span class="ic">⚠️</span><span>Au Qsg retenu (${fmt(qsgMlMn)} mL/mn), la PPS citrate (${fmt(pre)} mL/h) ne tient pas dans la part convective demandée (${fmt(100-qdSplitPct,0)} % de la dose) : la répartition a été ajustée automatiquement (post-dilution 0, dialysat = dose − PPS − perte patient = ${fmt(qd)} mL/h).</span></div>`;
     }
@@ -1452,18 +1493,19 @@ function recompute(){
   if(mode==='cvvh' || mode==='cvvhd'){
     let assoc = '<h3 style="margin-top:1rem;">Prescriptions associées</h3>';
     if(mode==='cvvh' && anticoag==='citrate'){
-      const rows=[['50–60 kg','120'],['60–70 kg','140'],['70–80 kg','160'],['&gt; 80 kg','180']];
+      const rows=[['50–60 kg','120','1 200'],['60–70 kg','140','1 400'],['70–80 kg','160','1 600'],['&gt; 80 kg','180','2 000']];
       const idx = weight<60?0:(weight<70?1:(weight<80?2:3));
-      assoc += `<p class="small"><b>Repère de débit sang selon le poids</b> (protocole citrate du service) :</p>
+      assoc += `<p class="small"><b>Repères selon le poids</b> (protocole citrate du service) :</p>
       <div class="table-scroll"><table><tr><th>Poids</th>${rows.map((r,i)=>`<th${i===idx?' style="color:var(--teal-bright)"':''}>${r[0]}</th>`).join('')}</tr>
-      <tr><td>Qsg</td>${rows.map((r,i)=>`<td class="num"${i===idx?' style="font-weight:700;color:var(--teal-bright)"':''}>${r[1]} mL/mn</td>`).join('')}</tr></table></div>
+      <tr><td>Qsg</td>${rows.map((r,i)=>`<td class="num"${i===idx?' style="font-weight:700;color:var(--teal-bright)"':''}>${r[1]} mL/mn</td>`).join('')}</tr>
+      <tr><td>Post-dilution (Phoxilium)</td>${rows.map((r,i)=>`<td class="num"${i===idx?' style="font-weight:700;color:var(--teal-bright)"':''}>${r[2]} mL/h</td>`).join('')}</tr></table></div>
       <p class="hint">Repère à confronter au Qsg calculé ci-dessus, qui part de la FF cible.<br>Inutile de dépasser 200 mL/mn en citrate.</p>`;
     }
     if(anticoag==='hnf'){
       assoc += `<div class="res-card accent" style="margin:.4rem 0;"><div class="k">Héparine non fractionnée</div><div class="v" style="font-size:1rem;">Seringue de 10 000 UI dans 24 mL</div></div>
       <p class="small">Objectif <b>anti-Xa ≈ 0,2 UI/mL</b> (repère du cours du service), à préciser sur la prescription.<br>Surveiller l'anti-Xa et noter le débit d'héparine (mL/h) sur la feuille horaire.</p>`;
     }
-    assoc += `<p class="small"><b>Micronutriments</b> : voir l'onglet Nutrition &amp; EER (seringue de 60 mL à 2,3 mL/h).</p>
+    assoc += `<p class="small"><b>Micronutriments</b> : voir l'onglet Nutrition &amp; EER (seringue de 60 mL sur 3 h).</p>
     <p class="small"><b>Température</b> : réchauffeur sur le circuit (± réchauffeur externe) et objectif de température prescrit.<br>Surveillance par sonde thermique centrale (rectale ou œsophagienne) : l'EER refroidit le patient et majore la dette énergétique.</p>`;
     html += assoc;
   }
@@ -1508,6 +1550,15 @@ function recomputeVerif(weight, hte, ffTarget, mode, anticoag, citrateTarget){
   }
 }
 
+function adaptTablesHTML(pf, pt){
+  const PT=[['&lt; 0,85',"Arrêt du citrate, maintenir l'EER",1,v=>v<0.85],['0,85 – 0,90','+ 20 %',1,v=>v>=0.85&&v<0.90],['0,90 – 1,00','+ 10 %',0,v=>v>=0.90&&v<1.00],['1,00 – 1,10','+ 5 %',0,v=>v>=1.00&&v<1.10],['1,10 – 1,20','Pas de changement (cible)',2,v=>v>=1.10&&v<=1.20],['1,20 – 1,30','− 5 %',0,v=>v>1.20&&v<=1.30],['1,30 – 1,40','− 10 %',0,v=>v>1.30&&v<=1.40],['1,40 – 1,50','− 20 %',1,v=>v>1.40&&v<=1.50],['&gt; 1,50','Arrêt de la supplémentation',1,v=>v>1.50]];
+  const PF=[['&lt; 0,1','Appeler le MAR',1,v=>v<0.1],['0,1 – 0,2','− 0,4',0,v=>v>=0.1&&v<0.2],['0,2 – 0,3','− 0,2',0,v=>v>=0.2&&v<0.3],['0,3 – 0,4','Pas de changement (cible)',2,v=>v>=0.3&&v<=0.4],['0,4 – 0,5','+ 0,2',0,v=>v>0.4&&v<=0.5],['&gt; 0,5','+ 0,4',1,v=>v>0.5]];
+  const tb=(rows,val,h1,h2)=>`<div class="table-scroll"><table><tr><th>${h1}</th><th>${h2}</th><th></th></tr>${rows.map(r=>{const on=!isNaN(val)&&r[3](val);return `<tr${on?' style="outline:2px solid var(--teal-bright);outline-offset:-2px"':''}><td class="num"${r[2]===1?' style="color:var(--red-strong);font-weight:600"':(r[2]===2?' style="color:var(--teal-bright);font-weight:600"':'')}>${r[0]}</td><td>${r[1]}</td><td>${r[2]===1?'<b style="color:var(--red-strong)">Appel MAR</b>':(r[2]===2?'<b>CIBLE</b>':'')}</td></tr>`}).join('')}</table></div>`;
+  return `<h3 style="margin-top:.8rem;">Tableaux d'adaptation (protocole du service)</h3>
+    ${tb(PT,pt,'iCa patient (mmol/L)','Supplémentation calcique')}
+    ${tb(PF,pf,'iCa machine (mmol/L)','Dose de citrate (mmol/L)')}`;
+}
+
 function computeCitrateAdaptation(mode){
   const isCvvhd = mode === 'cvvhd';
   const pf = parseFloat(document.getElementById('in-ica-postfiltre').value);
@@ -1528,7 +1579,8 @@ function computeCitrateAdaptation(mode){
       else if(pf >= 0.20){ d='− 0,1 mmol/L'; }
       else { d='− 0,2 mmol/L'; alert=true; }
     } else {
-      if(pf < 0.1){ d='− 0,4 mmol/L'; alert=true; }
+      if(pf < 0.1){ d='appeler le MAR'; alert=true; }
+      else if(pf < 0.2){ d='− 0,4 mmol/L'; }
       else if(pf < 0.3){ d='− 0,2 mmol/L'; }
       else if(pf <= 0.4){ d='pas de changement'; cible=true; }
       else if(pf <= 0.5){ d='+ 0,2 mmol/L'; }
@@ -1548,7 +1600,7 @@ function computeCitrateAdaptation(mode){
       else { d='+ 0,4 mmol/L'; alert=true; }
     } else {
       if(pt < 0.85){ d="arrêt du citrate, maintenir l'EER"; alert=true; }
-      else if(pt < 0.90){ d='+ 20 %'; }
+      else if(pt < 0.90){ d='+ 20 %'; alert=true; }
       else if(pt < 1.00){ d='+ 10 %'; }
       else if(pt < 1.10){ d='+ 5 %'; }
       else if(pt <= 1.20){ d='pas de changement'; cible=true; }
@@ -1562,14 +1614,15 @@ function computeCitrateAdaptation(mode){
   }
 
   document.getElementById('citrate-ca-result').innerHTML = html ? `<div class="reslist" style="margin-top:.8rem;">${html}</div>` : '';
+  document.getElementById('citrate-ca-result').innerHTML += isCvvhd ? '' : adaptTablesHTML(pf, pt);
 
   const preConnectWarn = (!isNaN(pt) && pt < 1.1)
-    ? `<br><br>⚠️ <b>Avant tout branchement</b> (et non en cours de traitement) : si la calcémie ionisée patient est &lt; 1,1 mmol/L, corriger avant de débuter par <b>2 g de gluconate de calcium en IVD lente</b>, sur voie veineuse périphérique (VVP) ou centrale (VVC).`
-    : `<br><br><b>Avant tout branchement</b>, vérifier la calcémie ionisée patient : si &lt; 1,1 mmol/L, corriger avant de débuter par <b>2 g de gluconate de calcium en IVD lente</b>, sur voie veineuse périphérique (VVP) ou centrale (VVC).`;
+    ? `<br><br>⚠️ <b>Avant tout branchement</b> (et non en cours de traitement) : si la calcémie ionisée patient est &lt; 1,1 mmol/L, corriger avant de débuter par <b>2 g de gluconate de calcium en IVD lente</b>, sur VVC (ou à défaut sur une veine périphérique de bon calibre).`
+    : `<br><br><b>Avant tout branchement</b>, vérifier la calcémie ionisée patient : si &lt; 1,1 mmol/L, corriger avant de débuter par <b>2 g de gluconate de calcium en IVD lente</b>, sur VVC (ou à défaut sur une veine périphérique de bon calibre).`;
 
   document.getElementById('citrate-ca-protocol-note').innerHTML = (isCvvhd
-    ? "Tables d'adaptation CVVHD : protocole Ci-Ca (Fresenius) — cible iCa post-filtre 0,25–0,34 mM, cible iCa patient 1,12–1,20 mM."
-    : "Tables d'adaptation CVVH (Prismaflex/PrisMax, Regiocit) : protocole du service — cible iCa post-filtre 0,3–0,4 mM, cible iCa patient 1,10–1,20 mM.") + preConnectWarn;
+    ? "Tables d'adaptation CVVHD : protocole Ci-Ca (Fresenius) — cible iCa post-filtre 0,25–0,34 mmol/L, cible iCa patient 1,12–1,20 mmol/L."
+    : "Tables d'adaptation CVVH (Prismaflex/PrisMax, Regiocit) : protocole du service — cible iCa post-filtre 0,3–0,4 mmol/L, cible iCa patient 1,10–1,20 mmol/L.") + preConnectWarn;
 }
 
 
@@ -1648,8 +1701,8 @@ function renderSuggestion(anticoag, hyperk, context, mode, platform, predilStrat
       cards.push(['Pré-dilution (PPS)', pre]);
       cards.push(['Post-dilution', conv]);
     }
-    if(hyperk) soluNote = "Hyperkaliémie menaçante : Hemosol B0 (K 0) pour la baisse la plus rapide, Prismasol 2 (K 2) si l'on veut limiter le risque d'hypokaliémie secondaire ; contrôler la kaliémie toutes les 2–4 h et passer à Phoxilium/Biphozyl (K 4) dès correction. Hemosol B0 et Prismasol 2 ne contiennent pas de phosphate : surveiller la phosphorémie."
-      + (useCitrate ? " Le citrate reste en PPS (Regiocit, sans potassium) : seule la post-dilution change." : "");
+    if(hyperk) soluNote = "<b>Hyperkaliémie menaçante</b><br>• Hemosol B0 (K 0) pour la baisse la plus rapide ;<br>• Prismasol 2 (K 2) pour limiter le risque d'hypokaliémie secondaire.<br>Contrôler la kaliémie toutes les 2–4 h, et repasser à Phoxilium/Biphozyl (K 4) dès la correction.<br>Hemosol B0 et Prismasol 2 ne contiennent pas de phosphate : surveiller la phosphorémie."
+      + (useCitrate ? "<br>Le citrate reste en PPS (Regiocit, sans potassium) : seule la post-dilution change." : "");
   } else if(platform === 'fresenius'){
     if(useCitrate){
       cards.push(['Anticoagulation', "Citrate de sodium 4 % (pompe dédiée) + CaCl₂ séparé"]);
@@ -1784,7 +1837,7 @@ function renderSevrage(){
 
   <div class="panel">
     <h2>Branchement : protocole de lancement</h2>
-    <div class="algo"><div class="algo-head">Protocole de lancement</div><div class="algo-body"><div class="step"><div class="num">1</div><div class="txt">Brancher la ligne bleue (veineuse), puis la rouge (artérielle, avec le Y), puis déclamper.</div></div><div class="step"><div class="num">2</div><div class="txt">Démarrer avec un <b>Qsg de 80 mL/mn</b>, et <b>réinjection, pré-dilution, PPS et perte patient à 0</b> : pas de convection tant que le Qsg n'est pas atteint, pour éviter l'hémoconcentration dans le filtre.</div></div><div class="step"><div class="num">3</div><div class="txt">Monter le Qsg de <b>20 en 20 mL/mn</b>, en surveillant la pression afférente : continuer tant qu'elle reste entre 0 et −80 à −100 mmHg.</div></div><div class="step"><div class="num">4</div><div class="txt">Qsg cible :<br>• citrate : 120–180 mL/mn selon le poids (inutile de dépasser 200) ;<br>• HNF : 200 mL/mn.</div></div><div class="step"><div class="num">5</div><div class="txt">Si la pression afférente dépasse −100 mmHg avant la cible : appeler le MAR.<br>Chercher une hypovolémie et un cathéter positionnel ; changer le cathéter sur guide si le Qsg reste &lt; 120 mL/mn en citrate ou &lt; 150 mL/mn en HNF.</div></div><div class="step"><div class="num">6</div><div class="txt">Une fois le Qsg atteint : entrer la réinjection, la pré-dilution, la PPS et la perte patient.</div></div><div class="step"><div class="num">7</div><div class="txt">Vérifier la FF : &lt; 40 % en citrate, &lt; 25 % en HNF.<br>Si elle est dépassée : appeler le MAR. En HNF, passer à 1/3 de pré-dilution et 2/3 de post-dilution.</div></div><div class="step"><div class="num">8</div><div class="txt">Noter la ΔP et la PTM 15 min après la saisie des prescriptions : ce sont les valeurs de référence.</div></div></div></div>
+    <div class="algo"><div class="algo-head">Protocole de lancement</div><div class="algo-body"><div class="step"><div class="num">1</div><div class="txt">Brancher la ligne bleue (veineuse), puis la rouge (artérielle, avec le Y), puis déclamper.</div></div><div class="step"><div class="num">2</div><div class="txt">Démarrer avec un <b>Qsg de 80 mL/mn</b>, et <b>réinjection, pré-dilution, PPS et perte patient à 0</b> : pas de convection tant que le Qsg n'est pas atteint, pour éviter l'hémoconcentration dans le filtre.</div></div><div class="step"><div class="num">3</div><div class="txt">Monter le Qsg de <b>20 en 20 mL/mn</b>, en surveillant la pression afférente : continuer tant qu'elle reste entre 0 et −80 à −100 mmHg.</div></div><div class="step"><div class="num">4</div><div class="txt">Qsg cible :<br>• citrate : 120–180 mL/mn selon le poids (inutile de dépasser 200) ;<br>• HNF : 200 mL/mn.</div></div><div class="step"><div class="num">5</div><div class="txt">Si la pression afférente dépasse −100 mmHg avant la cible : appeler le MAR.<br>Chercher une hypovolémie et un cathéter positionnel ; changer le cathéter si le Qsg reste &lt; 120 mL/mn en citrate ou &lt; 150 mL/mn en HNF.</div></div><div class="step"><div class="num">6</div><div class="txt">Une fois le Qsg atteint : entrer la réinjection, la pré-dilution, la PPS et la perte patient.</div></div><div class="step"><div class="num">7</div><div class="txt">Vérifier la FF : &lt; 40 % en citrate, &lt; 25 % en HNF.<br>Si elle est dépassée : appeler le MAR. En HNF, passer à 1/3 de pré-dilution et 2/3 de post-dilution.</div></div><div class="step"><div class="num">8</div><div class="txt">Noter la ΔP et la PTM 15 min après la saisie des prescriptions : ce sont les valeurs de référence.</div></div></div></div>
   </div>
 
   <div class="panel">
@@ -2042,7 +2095,7 @@ function renderCitrate(){
     <h2>Adaptations selon le mode d'EER</h2>
     <table>
       <tr><th>Mode</th><th>Machine · citrate</th><th>Dose de citrate initiale (mmol/L de sang)</th><th>Compensation calcique initiale</th></tr>
-      <tr><td>CVVH</td><td>Prismaflex/PrisMax · Regiocit 18 mM en PBP</td><td class="num">2,5 – 3 mM</td><td class="num">110 – 120 %</td></tr>
+      <tr><td>CVVH</td><td>Prismaflex/PrisMax · Regiocit 18 mM en PPS</td><td class="num">2,5 – 3 mM</td><td class="num">110 – 120 %</td></tr>
       <tr><td>CVVHD</td><td>multiFiltrate · citrate 4 % (Ci-Ca)</td><td class="num">3,8 – 4,1 mM</td><td class="num">1,7 – 1,9 mmol par litre d'effluent</td></tr>
     </table>
     <p class="small">En CVVH, le Regiocit (18 mM) est perfusé en grand volume sur la PPS : il participe au débit convectif, et augmenter la dose de citrate augmente aussi la pré-dilution et la FF.<br><br>En CVVHD Ci-Ca, le citrate 4 % (136 mM) est perfusé en petit volume : il ne crée pas de convection, et une dose plus élevée est possible sans effet sur la FF.</p>
@@ -2635,7 +2688,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.25-bêta';
+  var APP_VERSION='0.27-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
