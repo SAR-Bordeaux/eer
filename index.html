@@ -496,7 +496,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.24-bêta du 17/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.25-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -670,11 +670,15 @@ const NUTRITION = {
     { nom:"Sélénium", dose:"100 µg/j pendant 5 j (max 2 sem.)", condition:"Patient grave" }
   ],
   eerc: [
-    { nom:"Cernevit", dose:"10 mL/j" },
-    { nom:"Nutryelt", dose:"20 mL/j" },
-    { nom:"Vitamine B1", dose:"200 mg/j" },
-    { nom:"Sélénium", dose:"100 µg/j" }
+    { nom:"Nutryelt", dose:"2 ampoules" },
+    { nom:"Cernevit", dose:"2 flacons (chacun reconstitué dans 5 mL)" },
+    { nom:"Sélénium", dose:"1 ampoule" },
+    { nom:"Zinc", dose:"10 mg" },
+    { nom:"Vitamine B1", dose:"100 mg" },
+    { nom:"Vitamine B6", dose:"250 mg" },
+    { nom:"Vitamine C", dose:"100 mg" }
   ],
+  eercMode: "Le tout dans une seringue de 60 mL, avec une tubulure orange (volume total 56 mL), soit <b>2,3 mL/h sur 24 h</b>.<br>À ajouter pour toute hémofiltration (protocole du service).",
   dosages: "Pas de dosages plasmatiques en routine. Si EERc > 15 jours ou NPE prolongée : doser B1, B9, B12, Se, Cu, Fe."
 };
 
@@ -689,7 +693,7 @@ const DISCORDANCES = [
   {
     titre: "Nutrition sous EER : cibles du guide vs RFE SFAR/HAS 2026 (protocole nutrition NAR 2026)",
     statut: "vigilance",
-    texte: "Le guide EER proposait des cibles propres à l'EER : 25 kcal/kg/j et 1,5–1,7 g/kg/j de protéines en EERc (30–35 kcal/kg/j en récupération), 1,3–1,5 g/kg/j en HDI. La RFE SFAR/HAS 2026, reprise dans le protocole nutrition NAR 2026, raisonne d'abord par phase clinique avec des plafonds qui incluent les apports non nutritionnels : ≤ 10 kcal/kg/j et ≤ 0,4 g/kg/j en choc, ≤ 20 kcal/kg/j et ≤ 0,9 g/kg/j en stabilisation. L'EER ne relève la cible protéique qu'en réhabilitation (1,5 g/kg/j en EERc comme en HDI). Le poids nutritionnel est le poids réel sec, ou le poids ajusté (PI 25 × T²) si IMC > 30. L'onglet Nutrition applique ces règles, et le calcul du citrate suit la formule RFE (50 % du citrate reçu par le patient). La supplémentation en micronutriments sous EERc est celle du protocole : Cernevit 10 mL/j, Nutryelt 20 mL/j, B1 200 mg/j, sélénium 100 µg/j.",
+    texte: "Le guide EER proposait des cibles propres à l'EER : 25 kcal/kg/j et 1,5–1,7 g/kg/j de protéines en EERc (30–35 kcal/kg/j en récupération), 1,3–1,5 g/kg/j en HDI. La RFE SFAR/HAS 2026, reprise dans le protocole nutrition NAR 2026, raisonne d'abord par phase clinique avec des plafonds qui incluent les apports non nutritionnels : ≤ 10 kcal/kg/j et ≤ 0,4 g/kg/j en choc, ≤ 20 kcal/kg/j et ≤ 0,9 g/kg/j en stabilisation. L'EER ne relève la cible protéique qu'en réhabilitation (1,5 g/kg/j en EERc comme en HDI). Le poids nutritionnel est le poids réel sec, ou le poids ajusté (PI 25 × T²) si IMC > 30. L'onglet Nutrition applique ces règles, et le calcul du citrate suit la formule RFE (50 % du citrate reçu par le patient). La supplémentation en micronutriments sous EERc est celle du protocole : Nutryelt 2 ampoules, Cernevit 2 flacons, sélénium 1 ampoule, zinc 10 mg, B1 100 mg, B6 250 mg, vitamine C 100 mg, en seringue de 60 mL à 2,3 mL/h.",
     source: "RFE SFAR/HAS 2026 (nutrition en soins critiques, R2.5.3–R2.5.4) ; protocole nutrition NAR 2026 (appli Nutrition, version du 24/09/2026)."
   },
   {
@@ -863,7 +867,32 @@ const CITRATE_COMPLICATIONS = [
       "Signes cliniques évocateurs (à rechercher activement, ils ne sont pas systématiques) : tétanie, spasmes, convulsions, hypocoagulabilité systémique inexpliquée, hypotension réfractaire, troubles du rythme cardiaque pouvant aller jusqu'à l'arrêt cardiaque si l'hypocalcémie ionisée est sévère.",
       "Confirmation biologique (critères SARCA) : ratio Ca<sub>tot</sub>/Ca<sub>i</sub> &gt; 2,5, OU ratio &gt; 2,25 associé à au moins un des éléments suivants : besoins croissants en compensation calcique, calcémie ionisée systémique en baisse, acidose métabolique associée.",
       "Piège biologique classique : le calcium total est <b>augmenté</b> (il inclut le calcium chélaté au citrate) alors que le calcium ionisé est <b>diminué</b> — ne pas se fier au calcium total seul pour juger de la calcémie utile.",
-      "Conduite à tenir : <b>arrêter le citrate</b> (relais HNF ou aucune anticoagulation selon contexte) tout en <b>poursuivant l'EER</b> pour épurer les complexes citrate-calcium déjà formés — l'arrêt complet de l'EER retarderait leur élimination."
+      "Conduite à tenir : <b>arrêter le citrate</b> (relais HNF ou aucune anticoagulation selon contexte) tout en <b>poursuivant l'EER</b> pour épurer les complexes citrate-calcium déjà formés — l'arrêt complet de l'EER retarderait leur élimination.",
+      "Autres signes en faveur (protocole du service) : calcémie totale &gt; 3 mmol/L, acidose métabolique à trou anionique augmenté avec lactate normal.",
+      "<b>Piège</b> : vouloir normaliser à tout prix la calcémie ionisée expose à une <b>hypercalcémie retardée</b>, quand les complexes citrate-calcium accumulés seront métabolisés.<br>Le traitement est la baisse ou l'arrêt du citrate, pas l'escalade de la compensation calcique."
+    ]
+  },
+  {
+    titre:"Hypophosphatémie",
+    steps:[
+      "Fréquente en EER prolongée : le phosphore est épuré dans l'effluent.",
+      "Conséquences : sevrage respiratoire difficile, majoration du risque d'alcalose.",
+      "Prévention : soluté de réinjection contenant du phosphore (Phoxilium, Biphozyl).",
+      "Si supplémentation nécessaire : éviter le Phocytan, qui apporte du sodium (risque d'hypernatrémie et d'alcalose ; peu adapté à l'insuffisant rénal ou cardiaque)."
+    ]
+  },
+  {
+    titre:"Hypomagnésémie",
+    steps:[
+      "Le citrate chélate aussi le magnésium, à un moindre degré que le calcium.",
+      "Apport systématique de <b>2 g/j de chlorure de magnésium</b> (protocole du service)."
+    ]
+  },
+  {
+    titre:"Hypochlorémie",
+    steps:[
+      "Le citrate apporte du sodium sans chlore : le SID augmente, d'où l'alcalose.",
+      "Une chlorémie normale est indispensable pour s'y opposer : surveiller le chlore et apporter du chlore si besoin."
     ]
   }
 ];
@@ -1420,6 +1449,25 @@ function recompute(){
     }
   }
 
+  if(mode==='cvvh' || mode==='cvvhd'){
+    let assoc = '<h3 style="margin-top:1rem;">Prescriptions associées</h3>';
+    if(mode==='cvvh' && anticoag==='citrate'){
+      const rows=[['50–60 kg','120'],['60–70 kg','140'],['70–80 kg','160'],['&gt; 80 kg','180']];
+      const idx = weight<60?0:(weight<70?1:(weight<80?2:3));
+      assoc += `<p class="small"><b>Repère de débit sang selon le poids</b> (protocole citrate du service) :</p>
+      <div class="table-scroll"><table><tr><th>Poids</th>${rows.map((r,i)=>`<th${i===idx?' style="color:var(--teal-bright)"':''}>${r[0]}</th>`).join('')}</tr>
+      <tr><td>Qsg</td>${rows.map((r,i)=>`<td class="num"${i===idx?' style="font-weight:700;color:var(--teal-bright)"':''}>${r[1]} mL/mn</td>`).join('')}</tr></table></div>
+      <p class="hint">Repère à confronter au Qsg calculé ci-dessus, qui part de la FF cible.<br>Inutile de dépasser 200 mL/mn en citrate.</p>`;
+    }
+    if(anticoag==='hnf'){
+      assoc += `<div class="res-card accent" style="margin:.4rem 0;"><div class="k">Héparine non fractionnée</div><div class="v" style="font-size:1rem;">Seringue de 10 000 UI dans 24 mL</div></div>
+      <p class="small">Objectif <b>anti-Xa ≈ 0,2 UI/mL</b> (repère du cours du service), à préciser sur la prescription.<br>Surveiller l'anti-Xa et noter le débit d'héparine (mL/h) sur la feuille horaire.</p>`;
+    }
+    assoc += `<p class="small"><b>Micronutriments</b> : voir l'onglet Nutrition &amp; EER (seringue de 60 mL à 2,3 mL/h).</p>
+    <p class="small"><b>Température</b> : réchauffeur sur le circuit (± réchauffeur externe) et objectif de température prescrit.<br>Surveillance par sonde thermique centrale (rectale ou œsophagienne) : l'EER refroidit le patient et majore la dette énergétique.</p>`;
+    html += assoc;
+  }
+
   document.getElementById('results-panel').innerHTML = html;
   renderSuggestion(anticoag, hyperk, document.getElementById('in-context').value, mode, platform, predilStrategy);
   recomputeVerif(weight, hteReal, ffTarget, mode, anticoag, citrateTarget);
@@ -1516,8 +1564,8 @@ function computeCitrateAdaptation(mode){
   document.getElementById('citrate-ca-result').innerHTML = html ? `<div class="reslist" style="margin-top:.8rem;">${html}</div>` : '';
 
   const preConnectWarn = (!isNaN(pt) && pt < 1.1)
-    ? `<br><br>⚠️ <b>Avant tout branchement</b> (et non en cours de traitement) : si la calcémie ionisée patient est &lt; 1,1 mmol/L, corriger avant de débuter par <b>2 g de gluconate de calcium en IVD</b>, sur voie veineuse périphérique (VVP) ou centrale (VVC).`
-    : `<br><br><b>Avant tout branchement</b>, vérifier la calcémie ionisée patient : si &lt; 1,1 mmol/L, corriger avant de débuter par <b>2 g de gluconate de calcium en IVD</b>, sur voie veineuse périphérique (VVP) ou centrale (VVC).`;
+    ? `<br><br>⚠️ <b>Avant tout branchement</b> (et non en cours de traitement) : si la calcémie ionisée patient est &lt; 1,1 mmol/L, corriger avant de débuter par <b>2 g de gluconate de calcium en IVD lente</b>, sur voie veineuse périphérique (VVP) ou centrale (VVC).`
+    : `<br><br><b>Avant tout branchement</b>, vérifier la calcémie ionisée patient : si &lt; 1,1 mmol/L, corriger avant de débuter par <b>2 g de gluconate de calcium en IVD lente</b>, sur voie veineuse périphérique (VVP) ou centrale (VVC).`;
 
   document.getElementById('citrate-ca-protocol-note').innerHTML = (isCvvhd
     ? "Tables d'adaptation CVVHD : protocole Ci-Ca (Fresenius) — cible iCa post-filtre 0,25–0,34 mM, cible iCa patient 1,12–1,20 mM."
@@ -1634,6 +1682,12 @@ function renderBases(){
     <h2>Cathéter (KTD)</h2>
     <p class="small">Canon de fusil réniforme. Ordre de préférence : <b>Jugulaire droite</b> (15 cm, 11–13F) &gt; <b>Fémorale</b> (25 cm, 13–15F) &gt; <b>Jugulaire gauche</b> (20 cm, 11–13F).</p>
     <p class="small">Pas de sous-clavière sauf dernier recours (≈ 40 % de sténoses, préjudiciable si FAV ultérieure). Jamais d'inversion des voies : recirculation ↑ (30 %), risque embolique.</p>
+    <p class="small">Diamètre <b>≥ 12 French</b> : d'après la loi de Poiseuille, le débit dépend du rayon à la puissance 4.<br>VVC et cathéter de dialyse dans des <b>territoires différents</b> (risque d'aspiration des amines par le KTD).</p>
+    <p class="small">Causes d'une baisse du débit sang :</p>
+    <ul class="small">
+      <li>cathéter dans la moitié des cas : thrombus, plicature, diamètre trop petit, cathéter trop court, orifice au contact de la paroi, cathéter positionnel ;</li>
+      <li>hypovolémie.</li>
+    </ul>
     <p class="small mb0">Test de perméabilité des deux voies avant chaque branchement.</p>
   </div>
 
@@ -1643,7 +1697,9 @@ function renderBases(){
       <span class="ic">⛔</span>
       <span>
         <b>Faillite du cycle de Krebs :</b> insuffisance hépatocellulaire sévère (surtout si hypoglycémies ++), lactate &gt; 6 mM (repère de service) ou ne s'améliorant pas, intoxication metformine ou paracétamol, syndrome de PRIS.<br>
-        <b>Hypercapnie non contrôlée.</b>
+        <b>Hypercapnie non contrôlée.</b><br><br>
+        <b>Contre-indication absolue</b> (protocole du service) : insuffisance hépatocellulaire avec facteur V &lt; 20 %.<br>
+        <b>Contre-indications relatives</b> : facteur V entre 20 et 50 %, défaillance multiviscérale.
       </span>
     </div>
     <p class="small">Le <b>choc</b> et l'<b>insuffisance hépatique</b> ne sont pas des contre-indications absolues : citrate possible à dose réduite, avec surveillance rapprochée du lactate et du rapport Ca total/Ca ionisé (recommandations germano-autrichiennes 2026, grade 0 ; consensus Delphi 2026). L'<b>éviter</b> en cas d'acidose lactique marquée et qui s'aggrave, associée au choc et à une insuffisance hépatique sévère (grade B). Si accumulation : passer à une EER sans anticoagulation ou sous héparine, avec tampon bicarbonate (grade A).</p>
@@ -1651,14 +1707,34 @@ function renderBases(){
   </div>
 
   <div class="panel">
-    <h2>Surveillance</h2>
-    <div class="table-scroll"><table style="min-width:480px;">
-      <tr><th>Paramètre</th><th>Rythme</th></tr>
-      <tr><td>GDS machine et patient</td><td>Toutes les 30 mn jusqu'à stabilité (3–4h), puis toutes les 6h à l'équilibre</td></tr>
-      <tr><td>Ionogramme plasmatique</td><td>≥ 1/jour</td></tr>
-      <tr><td>Ratio Ca<sub>tot</sub>/Ca<sub>i</sub> (&lt; 2,5)</td><td>1/jour — rapproché à /4h si lactatémie ne baisse pas ou insuffisance hépatocellulaire</td></tr>
+    <h2>Surveillance (citrate)</h2>
+    <div class="table-scroll"><table style="min-width:560px;">
+      <tr><th>Moment</th><th>iCa patient</th><th>iCa machine</th><th>GDS</th><th>Bilan standard</th><th>Ca<sub>tot</sub>/iCa</th><th>Lactate, bilan hépatique</th><th>PTM, ΔP, P<sub>aff</sub></th></tr>
+      <tr><td>Avant branchement</td><td class="num">✔︎</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>+ 15 min</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td></td><td></td><td></td><td></td></tr><tr><td>H1</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td></td><td></td><td></td><td></td></tr><tr><td>Toutes les 6 h</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td></td><td></td><td></td><td class="num">✔︎</td></tr><tr><td>Toutes les 24 h</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td></tr><tr><td>Si complication*</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td></td><td class="num">✔︎</td><td class="num">✔︎</td><td></td></tr><tr><td>15 min après tout changement</td><td class="num">✔︎</td><td class="num">✔︎</td><td class="num">✔︎</td><td></td><td></td><td></td><td></td></tr>
     </table></div>
-    <p class="hint">Prudence si le ratio reste &lt; 2,5 mais augmente, ou si Ca<sub>tot</sub> &gt; 3 mM, ou compensation calcique &gt; 130 %.</p>
+    <p class="hint">* Complication : hypotension inexpliquée, pH &lt; 7,35, 3 augmentations successives de la compensation calcique, compensation &gt; 150 %, Ca<sub>tot</sub>/iCa &gt; 2,5.<br>Ionogramme plasmatique au moins 1 fois par jour.</p>
+    <div class="banner danger">
+      <span class="ic">📞</span>
+      <span><b>Appeler le médecin</b> si :<br>
+        • compensation calcique hors 80–140 %, ou 3 augmentations successives ;<br>
+        • iCa patient &lt; 0,85 mmol/L : 2 ampoules de gluconate de calcium en IVD lente sur VVC (hypocalcémie persistante = signe d'accumulation) ;<br>
+        • iCa machine &lt; 0,1 ou &gt; 0,5 mmol/L ;<br>
+        • dose de citrate hors 2,5–4,5 mmol/L ;<br>
+        • pH ≤ 7,35 ou ≥ 7,45.
+      </span>
+    </div>
+    <p class="small">Si acidose (pH ≤ 7,35) : lactate et rapport Ca<sub>tot</sub>/iCa ; si rapport ≥ 2,5 = accumulation : arrêt du citrate, poursuite de l'EER.<br>Si alcalose (pH ≥ 7,45) : surcharge en citrate, diminuer le débit sang ou augmenter la restitution.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Spécificités du cérébrolésé</h2>
+    <ul class="small mb0">
+      <li><b>EER continue (CVVH)</b> en neuro-réanimation, par décision collégiale : meilleure stabilité hémodynamique et de l'osmolalité (recommandations chez le traumatisé crânien, extrapolées aux cérébrolésés).</li>
+      <li><b>Pas de morphine</b> sous EER : la morphine-6-glucuronide, métabolite actif, s'accumule. Préférer le sufentanil (continu ou PCA).</li>
+      <li><b>Hypernatrémie initiale</b> : enrichir les poches en sodium, quel que soit le mode, pour éviter une baisse trop rapide de la natrémie et un œdème cérébral.</li>
+      <li><b>Urée très élevée</b> : épuration lente (débit d'effluent réduit au début), sinon risque de syndrome de déséquilibre osmotique et d'œdème cérébral.</li>
+      <li><b>Amorçage</b> : pas d'héparine dans le liquide d'amorçage si contre-indication (voir l'onglet Démarrage &amp; sevrage).</li>
+    </ul>
   </div>
 
   <div class="panel">
@@ -1680,25 +1756,72 @@ function renderSevrage(){
   return `
   <div class="panel">
     <h2>Avant le branchement</h2>
+    <h3>Calcémie ionisée patient (indispensable si citrate)</h3>
+    <div class="table-scroll"><table>
+      <tr><th>iCa ≥ 1,10 mmol/L</th><th>iCa &lt; 1,10 mmol/L</th></tr>
+      <tr><td>Brancher.<br>Compensation CaCl₂ 10 % à 120 %, puis adapter pour un iCa patient de 1,1–1,2 mmol/L.<br>Contrôle de l'iCa patient à 15 min.</td>
+          <td>Retarder le branchement.<br>2 ampoules de gluconate de calcium 10 % sur VVC.<br>Nouveau contrôle à 15 min et prévenir le MAR.<br>Si toujours &lt; 1,10 : recommencer.</td></tr>
+    </table></div>
+    <h3>Montage</h3>
     <ul class="small">
-      <li>Calcémie ionisée <b>normale</b> avant branchement : obligatoire, indispensable si citrate.</li>
+      <li>Montage par l'IDE, vérifié par le médecin.</li>
+      <li>Connexion des lignes en stérile par le médecin, servi par l'IDE (gants, masque, charlotte).</li>
+      <li>Prescriptions entrées sur la machine par l'IDE, sous le contrôle du médecin.</li>
       <li>Deux personnes nécessaires ; médecin présent au premier branchement.</li>
-      <li>Test de perméabilité des deux voies du cathéter.</li>
+      <li>Ligne <b>veineuse (bleue)</b> : aucun robinet ni Y, risque d'embolie gazeuse par aspiration en cas de déconnexion.<br>Le Y est sur la ligne <b>artérielle (rouge)</b>.</li>
+    </ul>
+    <h3>Amorçage</h3>
+    <ul class="small">
+      <li>En HNF : 2 L de NaCl 0,9 % + 10 000 UI d'héparine.</li>
+      <li><b>Pas d'héparine dans l'amorçage</b> si contre-indication : cérébrolésé à risque hémorragique, thrombopénie induite par l'héparine (TIH), saignement actif… Amorcer au NaCl 0,9 % seul.</li>
+    </ul>
+    <h3>Cathéter</h3>
+    <ul class="small mb0">
+      <li>Purger chaque voie énergiquement avec une seringue Luer-lock de 20 mL, pour décoller les dépôts.</li>
+      <li>Vérifier la perméabilité des deux voies.</li>
     </ul>
   </div>
 
   <div class="panel">
-    <h2>Branchement</h2>
+    <h2>Branchement : protocole de lancement</h2>
+    <div class="algo"><div class="algo-head">Protocole de lancement</div><div class="algo-body"><div class="step"><div class="num">1</div><div class="txt">Brancher la ligne bleue (veineuse), puis la rouge (artérielle, avec le Y), puis déclamper.</div></div><div class="step"><div class="num">2</div><div class="txt">Démarrer avec un <b>Qsg de 80 mL/mn</b>, et <b>réinjection, pré-dilution, PPS et perte patient à 0</b> : pas de convection tant que le Qsg n'est pas atteint, pour éviter l'hémoconcentration dans le filtre.</div></div><div class="step"><div class="num">3</div><div class="txt">Monter le Qsg de <b>20 en 20 mL/mn</b>, en surveillant la pression afférente : continuer tant qu'elle reste entre 0 et −80 à −100 mmHg.</div></div><div class="step"><div class="num">4</div><div class="txt">Qsg cible :<br>• citrate : 120–180 mL/mn selon le poids (inutile de dépasser 200) ;<br>• HNF : 200 mL/mn.</div></div><div class="step"><div class="num">5</div><div class="txt">Si la pression afférente dépasse −100 mmHg avant la cible : appeler le MAR.<br>Chercher une hypovolémie et un cathéter positionnel ; changer le cathéter sur guide si le Qsg reste &lt; 120 mL/mn en citrate ou &lt; 150 mL/mn en HNF.</div></div><div class="step"><div class="num">6</div><div class="txt">Une fois le Qsg atteint : entrer la réinjection, la pré-dilution, la PPS et la perte patient.</div></div><div class="step"><div class="num">7</div><div class="txt">Vérifier la FF : &lt; 40 % en citrate, &lt; 25 % en HNF.<br>Si elle est dépassée : appeler le MAR. En HNF, passer à 1/3 de pré-dilution et 2/3 de post-dilution.</div></div><div class="step"><div class="num">8</div><div class="txt">Noter la ΔP et la PTM 15 min après la saisie des prescriptions : ce sont les valeurs de référence.</div></div></div></div>
+  </div>
+
+  <div class="panel">
+    <h2>Hypotension au branchement</h2>
+    <div class="banner warn"><span class="ic">⚠️</span><span>Une hypotension au branchement est <b>anormale</b> : en chercher la cause.</span></div>
     <ul class="small mb0">
-      <li>Pas de convection au démarrage : ni substitution, ni perte patient.</li>
-      <li>Qsg de départ 80 mL/mn, puis monter par paliers de 20 mL/mn jusqu'à la cible.</li>
-      <li>En hémofiltration : démarrer la convection une fois le Qsg cible atteint, pour éviter l'hémoconcentration dans le filtre.</li>
+      <li>Cause la plus fréquente : cathéter de dialyse et VVC dans le même territoire (par exemple les deux en cave supérieure) ; le KTD aspire les amines.</li>
+      <li>Hypocalcémie, qui entraîne une vasodilatation.</li>
     </ul>
   </div>
 
   <div class="panel">
     <h2>Quand démarrer l'EER</h2>
     <div class="banner info"><span class="ic">▶️</span><span>Ne pas trop attendre les complications aiguës menaçantes : hyperkaliémie menaçante, acidose sévère, OAP réfractaire…</span></div>
+    <h3>Indications (protocole du service)</h3>
+    <div class="table-scroll"><table style="min-width:440px;">
+      <tr><th>Situation</th><th>Absolue</th><th>Relative</th></tr>
+      <tr><td>Syndrome urémique</td><td>Urée &gt; 35,7 mmol/L, encéphalopathie urémique</td><td></td></tr>
+      <tr><td>Hyperkaliémie</td><td>&gt; 6 mmol/L avec signes ECG</td><td>&gt; 6 mmol/L sans signe ECG</td></tr>
+      <tr><td>Hypermagnésémie</td><td>&gt; 4 mmol/L avec anurie ou signes neurologiques (ROT abolis)</td><td>&gt; 4 mmol/L sans signe</td></tr>
+      <tr><td>Acidose métabolique</td><td>pH &lt; 7,15, ou intoxication à la metformine</td><td>pH ≥ 7,15</td></tr>
+      <tr><td>Surcharge hydrique</td><td>OAP résistant aux diurétiques</td><td>Faible réponse aux diurétiques</td></tr>
+      <tr><td>Insuffisance rénale</td><td></td><td>Selon diurèse et créatinine</td></tr>
+    </table></div>
+    <h3>En l'absence d'indication absolue</h3>
+    <ul class="small">
+      <li>Optimiser la réanimation (débit cardiaque, pression artérielle).</li>
+      <li>Évaluer la sévérité et l'évolution de l'IRA, la gravité du patient et la réponse au traitement.</li>
+      <li>KDIGO 3 : discuter l'EER.</li>
+      <li>KDIGO 2 : EER si dégradation rapide de l'IRA, hypercatabolisme, surcharge réfractaire, hypercapnie permissive, ou faible chance de récupération rapide.</li>
+    </ul>
+    <div class="table-scroll"><table style="min-width:440px;">
+      <tr><th>Stade KDIGO</th><th>Créatinine</th><th>Diurèse</th></tr>
+      <tr><td>1</td><td>× 1,5–1,9 la base, ou + 26,5 µmol/L</td><td>&lt; 0,5 mL/kg/h pendant 6–12 h</td></tr>
+      <tr><td>2</td><td>× 2,0–2,9 la base</td><td>&lt; 0,5 mL/kg/h pendant ≥ 12 h</td></tr>
+      <tr><td>3</td><td>× 3 la base, ou ≥ 353,6 µmol/L, ou EER</td><td>&lt; 0,3 mL/kg/h pendant ≥ 24 h, ou anurie ≥ 12 h</td></tr>
+    </table></div>
     <p class="hint">Les essais randomisés récents (AKIKI, STARRT-AKI, AKIKI-2 — détail dans l'onglet Repères littérature) montrent qu'une stratégie d'attente guidée par ces critères classiques n'est pas associée à une surmortalité par rapport à une initiation plus précoce.</p>
   </div>
 
@@ -1941,6 +2064,19 @@ function renderCitrate(){
     </div>
   </details>
 
+  <div class="panel">
+    <h2>Chlorure ou gluconate de calcium ?</h2>
+    <p class="small">Chaque molécule ne contient qu'<b>un seul</b> atome de calcium : CaCl₂ (un Ca, deux Cl) comme gluconate de calcium (un Ca, deux gluconates).<br>La différence vient de la <b>masse molaire</b> : le gluconate est une molécule très lourde, il apporte donc environ 3 fois moins de calcium à poids égal.</p>
+    <div class="table-scroll"><table>
+      <tr><th>Ampoule de 10 mL à 10 % (1 g)</th><th>CaCl₂</th><th>Gluconate de Ca</th></tr>
+      <tr><td>Calcium par ampoule</td><td class="num">≈ 6,8 mmol (270 mg)</td><td class="num">≈ 2,2 mmol (90 mg)</td></tr>
+      <tr><td>Calcium par mL</td><td class="num">≈ 0,68 mmol</td><td class="num">≈ 0,22 mmol</td></tr>
+      <tr><td>Administration</td><td>IV <b>très lente</b> : 10 mL en 10 à 15 min, patient allongé, sur une veine de gros calibre, au mieux une voie centrale.<br>Très irritant : nécrose en cas d'extravasation.</td><td>IVD <b>lente</b> possible, y compris sur voie périphérique (pas plus de 2 mL/mn, soit au moins 5 min par ampoule).</td></tr>
+      <tr><td>Usage en EER au citrate</td><td>Compensation continue sur la machine (voie dédiée) : solution concentrée, petit volume.</td><td>Bolus de correction : 2 ampoules (≈ 4,5 mmol) avant branchement ou si iCa &lt; 0,85.</td></tr>
+    </table></div>
+    <p class="small mb0">Ne jamais remplacer le CaCl₂ par du gluconate dans la compensation machine : à débit égal, l'apport de calcium serait divisé par 3.<br>Le gluconate n'a pas besoin du foie pour libérer son calcium : il se dissocie directement dans le plasma.</p>
+  </div>
+
   <details class="chapter">
     <summary>Complications métaboliques</summary>
     <div class="chapter-body">
@@ -2003,6 +2139,16 @@ function renderAlarmes(){
   <div class="banner info"><span class="ic">ℹ️</span><span>Alcalose métabolique, anomalies de la compensation calcique, accumulation/intoxication au citrate : ces situations relèvent de l'onglet dédié <b>« Complications du citrate »</b>, pas des alarmes machine ci-dessus.</span></div>
 
   <div class="panel">
+    <h2>Seuils de pression (protocole du service)</h2>
+    <div class="table-scroll"><table style="min-width:460px;">
+      <tr><th>Paramètre</th><th>Seuil</th><th>Conduite à tenir</th></tr>
+      <tr><td>PTM (pression transmembranaire)</td><td class="num">&gt; 300 mmHg</td><td>Restitution et changement de filtre</td></tr>
+      <tr><td>ΔP (perte de charge)</td><td class="num">&gt; 200 mmHg</td><td>Restitution et changement de filtre</td></tr>
+      <tr><td>Pression afférente (sortie artérielle du KTD)</td><td class="num">au-delà de −100 mmHg</td><td>Chercher une hypovolémie (échographie cardiaque) ; changer le cathéter si plicature ou thrombus</td></tr>
+    </table></div>
+  </div>
+
+  <div class="panel">
     <h2>PTM vs ΔP — ne pas confondre</h2>
     <div class="grid2">
       <div>
@@ -2048,10 +2194,11 @@ function renderNutrition(){
   <div class="panel">
     <h2>Micronutriments</h2>
     <p class="small"><b>Pertes liées à l'EER :</b> ${NUTRITION.pertes}</p>
-    <h3>Supplémentation spécifique EERc</h3>
+    <h3>Supplémentation spécifique EERc (protocole du service, par 24 h)</h3>
     <div class="reslist">
       ${NUTRITION.eerc.map(m=>`<div class="res-card accent"><div class="k">${m.nom}</div><div class="v" style="font-size:1.05rem;">${m.dose}</div></div>`).join('')}
     </div>
+    <p class="small" style="margin-top:.6rem;">${NUTRITION.eercMode}</p>
     <p class="small" style="margin-top:.6rem;">${NUTRITION.dosages}</p>
     <div class="pedago">
       <h3>Pour comparaison — routine hors EER (IVL 2 h)</h3>
@@ -2488,7 +2635,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.24-bêta';
+  var APP_VERSION='0.25-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
