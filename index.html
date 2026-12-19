@@ -456,6 +456,12 @@ body.eer-cvvh :is(.m-cvvhd,.m-hdi), body.eer-cvvhd :is(.m-cvvh,.m-hdi), body.eer
 #eer-chooser .opt span{ display:block; font-size:.82rem; color:var(--ink-dim); margin-top:.15rem; }
 details.panel-fold > summary{ list-style:none; cursor:pointer; font-family: var(--serif); font-weight:400; font-size:1.15rem; color: var(--ink); display:flex; justify-content:space-between; align-items:center; gap:.8rem; }
 details.panel-fold > summary::-webkit-details-marker{ display:none; }
+details.algo-fold > summary, details.discord-fold > summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:.8rem; }
+details.algo-fold > summary::-webkit-details-marker, details.discord-fold > summary::-webkit-details-marker{ display:none; }
+details.algo-fold > summary:after, details.discord-fold > summary:after{ content:'+'; color: var(--teal-bright); font-size:1.2rem; flex:none; font-weight:400; }
+details.algo-fold[open] > summary:after, details.discord-fold[open] > summary:after{ content:'–'; }
+details.discord-fold[open] > summary{ margin-bottom:.3rem; }
+details.algo-fold:not([open]) > summary{ border-bottom:none; }
 details.panel-fold > summary:after{ content:'+'; color: var(--teal-bright); font-size:1.3rem; flex:none; }
 details.panel-fold[open] > summary:after{ content:'–'; }
 details.panel-fold[open] > summary{ margin-bottom:.9rem; }
@@ -554,7 +560,7 @@ mark{ background: rgba(217,164,65,.25); color:var(--amber-ink); padding:0 .15rem
   <div class="logos"><img src="chu-bordeaux.jpg" alt="CHU de Bordeaux"><img src="icon-192.png" alt="Logo de l'appli EER"></div>
   <b style="color:var(--red-strong)">Version bêta en cours de modification — ne pas utiliser pour la prise en charge des patients.</b><br>
   Outil d'aide à la décision, ne remplace pas le jugement clinique.<br>
-  Version 0.34-bêta du 18/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
+  Version 0.36-bêta du 19/12/2026 · <a href="#" class="sar-maj">🔄 Mettre à jour</a> · <a href="#" class="sar-theme">🌓 Thème : Auto</a>
 </footer>
 
 <script>
@@ -851,6 +857,12 @@ const DISCORDANCES = [
     source: "Liu et al., JAMA 2026 — doi:10.1001/jama.2025.21530"
   },
   {
+    titre: "ICRAKI : HDI ou EER continue en première intention",
+    statut: "ok",
+    texte: "Essai randomisé de non-infériorité, 38 réanimations françaises, 554 patients ventilés et/ou sous catécholamines, avec une indication d'EER pour IRA. L'essai a été arrêté précocement pour une surmortalité sous HDI.<br><br><b>Critère principal (MAKE-90)</b> : 78,1 % sous HDI contre 71,6 % sous EER continue ; la non-infériorité de l'HDI n'est pas démontrée.<br><b>Mortalité à J90</b> : 63,1 % contre 53,5 % (HR ajusté 1,30 ; IC 95 % 1,04–1,63).<br><br>Conforte l'EER continue en première intention chez le patient de réanimation instable. Les cérébrolésés et l'hypertension intracrânienne étaient exclus : pour eux, l'EER continue reste le choix par défaut pour d'autres raisons (stabilité de l'osmolalité et de la PIC).<br>Limites : arrêt à 554 patients sur 1 000 prévus, essai ouvert, dose d'HDI délivrée inférieure à la cible (Kt/V médian 1,1).",
+    source: "Gaudry et al., N Engl J Med 2026 (ICRAKI) — doi:10.1056/NEJMoa2608397"
+  },
+  {
     modes:"m-cont", titre: "ADQI 36 / ELSO : IRA, bilan hydrique et EER continue sous ECMO",
     statut: "ok",
     texte: "Conférence de consensus internationale : épidémiologie, gestion hydrique, indications et bonnes pratiques de l'EER continue pendant l'ECMO, pharmacocinétique. Référence à consulter pour les patients sous ECMO.",
@@ -1069,6 +1081,26 @@ function foldPanels(){
     const sm=document.createElement('summary'); sm.innerHTML=h.innerHTML; h.remove(); d.appendChild(sm);
     while(p.firstChild) d.appendChild(p.firstChild);
     p.replaceWith(d);
+  });
+  // Fiches (algorithmes) et points de littérature : même principe
+  document.querySelectorAll('#views section:not(#view-prescription) .algo').forEach(a=>{
+    const h=a.querySelector(':scope > .algo-head'); if(!h) return;
+    const d=document.createElement('details'); d.className=a.className+' algo-fold';
+    const sm=document.createElement('summary'); sm.className='algo-head'; sm.innerHTML=h.innerHTML; h.remove(); d.appendChild(sm);
+    while(a.firstChild) d.appendChild(a.firstChild); a.replaceWith(d);
+  });
+  document.querySelectorAll('#views section:not(#view-prescription) .discord').forEach(a=>{
+    const h=a.querySelector(':scope > .title'); if(!h || a.closest('.grid2')) return;
+    const d=document.createElement('details'); d.className=a.className+' discord-fold';
+    const sm=document.createElement('summary'); sm.className='title'; sm.innerHTML=h.innerHTML; h.remove(); d.appendChild(sm);
+    while(a.firstChild) d.appendChild(a.firstChild); a.replaceWith(d);
+  });
+  document.querySelectorAll('#views section:not(#view-prescription) .panel').forEach(p=>{
+    const h=p.firstElementChild; if(!h || h.tagName!=='H3' || p.tagName==='DETAILS') return;
+    const d=document.createElement('details'); d.className=p.className+' panel-fold'; if(p.id) d.id=p.id;
+    if(p.querySelector('input,select')) d.open=true;
+    const sm=document.createElement('summary'); sm.innerHTML=h.innerHTML; h.remove(); d.appendChild(sm);
+    while(p.firstChild) d.appendChild(p.firstChild); p.replaceWith(d);
   });
 }
 
@@ -3255,8 +3287,8 @@ function renderMedicaments(){
   </div>
 
   <div class="panel">
-    <div class="banner warn"><span class="ic">⚠️</span><span>Point de vigilance signalé par la confrontation littérature : voir l'entrée « Vancomycine » ci-dessous, en désaccord avec sa classification dans le guide source.</span></div>
     <h2>Molécules fréquemment utilisées en réanimation</h2>
+    <div class="banner warn"><span class="ic">⚠️</span><span>Point de vigilance signalé par la confrontation littérature : voir l'entrée « Vancomycine » ci-dessous, en désaccord avec sa classification dans le guide source.</span></div>
     <div class="grid2">
       <div>
         <h3>Épurées (&gt; 30 %)</h3>
@@ -3343,7 +3375,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 <!-- Mise à jour : comparer APP_VERSION à version.json (à incrémenter ensemble à chaque publication) -->
 <script>
 (function(){
-  var APP_VERSION='0.34-bêta';
+  var APP_VERSION='0.36-bêta';
   function recharger(v){ location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now())+location.hash); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('.sar-maj'); if(!a) return; e.preventDefault(); recharger(); });
   function verifier(){
